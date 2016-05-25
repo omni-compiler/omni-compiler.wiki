@@ -18,7 +18,7 @@ Issueを操作するにはGitHubのアカウントが必要である．そのた
 * 担当者が明確な場合は、@を使ってそのIssueの担当者を指定する
 * Issue作成時には、下記の3種類のタグのすべてをつける
     * 優先度：高・中・小
-    * 箇所：C_Front・F_Front・C_Runtime・F_Runtime・C_Trans・F_Trans・Unknown
+    * 箇所：C_Front・F_Front・C_Runtime・F_Runtime・C_Trans・F_Trans・Build_System・Unknown
     * 種別：バグ・新規開発・機能強化
 * バグ報告のIssueの場合、下記の情報を記述する
     * どのマシンで試したか
