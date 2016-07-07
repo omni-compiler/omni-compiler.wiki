@@ -7,6 +7,8 @@ Issueを用いてomni compilerの下記に関するチケット管理を行う�
 
 Issueを操作するにはGitHubのアカウントが必要である．そのため，まずGitHubにアカウントを作成し，そのアカウントを管理者（中尾）に連絡する．
 
+原則として，Issueを作成した人が，そのIssueを閉じること．
+
 ## Issueの作成方法
 1. [Issueのページ](https://github.com/omni-compiler/omni-compiler/issues)を開く
 2. 「New Issue」をクリックし，内容を記述する
