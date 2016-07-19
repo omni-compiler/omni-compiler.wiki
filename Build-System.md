@@ -3,7 +3,7 @@
 Build the omni compiler that supports XcalableMP, OpenACC, and XcalableACC.
 
 ### Outline
-- To build and install the omni-compiler, a user runs "configure", "make", and "make install".
+- To build and install the omni compiler, a user runs "configure", "make", and "make install".
 - To compile and execute test programs, a user runs "make tests" and "make run-tests".
     - To compile and execute large scale test programs which require a long time, a user runs "make large-tests" and "make run-large-tests".
 
