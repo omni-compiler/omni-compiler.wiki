@@ -16,8 +16,8 @@ Please see http://omni-compiler.org/manual.html
 - And, the "configure" generates "Makefile" from "Makefile.in".
 
 ### How to modify the build system
-- "Makefile.in" or "configure.in" is modified if you needed.
-- Run "autogen.sh" in top directory, and generate "Makefile" and configure automatically.
+- "Makefile.in" and "configure.in" are modified if you needed.
+- Run "autogen.sh" in top directory, and generate "configure" automatically.
 
 ### How to add a target system
 The build system requires to set the following variables in the "configure.in".
