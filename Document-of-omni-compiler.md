@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 This page and its links describe runtime interfaces, algorithms, and memo of the omni compiler.
 
 ## Global Function
