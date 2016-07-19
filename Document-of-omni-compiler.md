@@ -1,11 +1,6 @@
 ## Introduction
 This page and its links describe runtime interfaces, algorithms, and memo of the omni compiler.
 
-## Global Function
-- [[Build System]]
-- Compile Driver
-    - omnitraverse
-
 ## Frontend/Backend
 - C-Frontend
 - F-Frontend
@@ -16,3 +11,8 @@ This page and its links describe runtime interfaces, algorithms, and memo of the
 
 ## C-Runtime(libxmp)
 - nodes
+
+## Misc
+- [[Build System]]
+- Compile Driver
+    - omnitraverse
