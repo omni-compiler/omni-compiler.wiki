@@ -1,25 +1,25 @@
-# External Design
-## Objective
+## External Design
+### Objective
 Build the omni compiler that supports XcalableMP, OpenACC, and XcalableACC.
 
-## Outline
+### Outline
 - To build and install the compilers, a user runs "configure", "make", and "make install".
 - To compile and execute test programs, a user runs "make tests" and "make run-tests".
     - To compile and execute large scale test programs which require a long time, a user runs "make large-tests" and "make run-large-tests".
 
-## Options of configure
+### Options of configure
 Please see http://omni-compiler.org/manual.html
 
-# Internal design
-## Outline
+## Internal design
+### Outline
 - This build system also uses "autoconf" which generates configure from configure.in.
 - And, the "configure" generates Makefile from Makefile.in
 
-## How to modify the build system
+### How to modify the build system
 - Makefile.in or configure.in is modified if you needed.
 - Run "autogen.sh" in top directory, and generate Makefile and configure automatically.
 
-## How to add a target system
+### How to add a target system
 The build system requires to set the following variables in the "configure.in".
 ```
 # OpenMP
@@ -89,6 +89,6 @@ OMNI_NTV_CFLAGS needs an option for C99 support.
 OMNI_LNK_CFLAGS and OMNI_LNK_FCFLAGS need an option for OpenMP.
 ```
 
-# Related files
+## Related files
 - configure.in in top directory
 - Makefile.in in all directory
