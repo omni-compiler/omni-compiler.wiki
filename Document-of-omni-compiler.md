@@ -12,7 +12,7 @@ This page and its links describe runtime interfaces, algorithms, and memo of the
 - C-Backend
 - F-Backend
 
-# Translator
+## Translator
 
-# C-Runtime(libxmp)
+## C-Runtime(libxmp)
 - nodes
