@@ -1,2 +1,2 @@
 - [[Issueについて]]
-- [[Document of Runtime]]
+- [[Document of omni-compiler]]
