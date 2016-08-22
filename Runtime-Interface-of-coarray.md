@@ -17,6 +17,7 @@ Allocate memory and create descriptor for Coarray
 
 ### Syntax
 - XMP/C
+```
  void _XMP_coarray_malloc_info_1(long coarray_elmts1, size_t elmt_size)
  void _XMP_coarray_malloc_info_2(long coarray_elmts1, long coarray_elmts2, size_t elmt_size)
  ..
@@ -31,8 +32,9 @@ Allocate memory and create descriptor for Coarray
                          int image_elmts5, int image_elmts6)
  
  void _XMP_coarray_malloc_do(void **coarray_disc, void *src)
-
+```
 - XMP/Fortran
+```
  void _XMP_coarray_malloc_info_1_f(long *coarray_elmts1, size_t *elmt_size)
  void _XMP_coarray_malloc_info_2_f(long *coarray_elmts1, long *coarray_elmts2, size_t *elmt_size)
  ..
@@ -47,7 +49,7 @@ Allocate memory and create descriptor for Coarray
                          int *image_elmts5, int *image_elmts6)
  
  void _XMP_coarray_malloc_do_f(void **coarray_disc, void *src)
-
+```
 ### Arguments
 - long coarray_elmts : Coarrayの各次元の要素数
 - size_t elmt_size : Coarrayの1要素のバイト数
