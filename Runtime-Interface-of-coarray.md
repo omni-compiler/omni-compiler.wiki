@@ -51,17 +51,19 @@ Allocate memory and create descriptor for Coarray
  void _XMP_coarray_malloc_do_f(void **coarray_disc, void *src)
 ```
 ### Arguments
-- long coarray_elmts : Coarrayの各次元の要素数
-- size_t elmt_size : Coarrayの1要素のバイト数
-- int image_elmts : image集合の次元数
-- void **coarray_desc : Coarrayのディスクリプタのアドレスのアドレス
-- void **src : Coarrayの実体を指すアドレスのアドレス
+- long coarray_elmts : Number of elements of Coarray
+- size_t elmt_size : Number of Bytes of one element of Coarray
+- int image_elmts : Number of dimensions of image set
+- void **coarray_desc : Address of address of descriptor of Coarray
+- void **src : Address of address of Coarray
 
 ### Example of translation
 * Before translation
+```
  int a:[*], b[5]:[3][*], c[100][10][4]:[5][3][*];
-
+```
 * After translation
+```
  void * _XMP_COARRAY_DESC_a;
  void * _XMP_COARRAY_DESC_b;
  void * _XMP_COARRAY_DESC_c;
@@ -80,7 +82,7 @@ Allocate memory and create descriptor for Coarray
  _XMP_coarray_malloc_info_3(100, 10, 4, sizeof(int));
  _XMP_coarray_malloc_image_info_3(5, 3);
  _XMP_coarray_malloc_do(&(_XMP_COARRAY_DESC_c), &(_XMP_COARRAY_ADDR_c));
-
+```
 * Onesided communication (shortcut version)
 ### Function
 Static program analysis, which runs translator, creates put/get functions when both sides are coarrays and continuous.
@@ -89,33 +91,37 @@ Static program analysis, which runs translator, creates put/get functions when b
 
 ### Syntax
 * XMP/C
+```
  void _XMP_coarray_shortcut_put(int node, void *dst, void *src, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
  void _XMP_coarray_shortcut_get(int node, void *dst, void *src, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
-
+```
 * XMP/Fortran
+```
  void _XMP_coarray_shortcut_put_f(int *node, void *dst, void *src, long *dst_offset, long *src_offset, long *dst_transfer_elmts, long *src_transfer_elmts)
  void _XMP_coarray_shortcut_get_f(int *node, void *dst, void *src, long *dst_offset, long *src_offset, long *dst_transfer_elmts, long *src_transfer_elmts)
-
+```
 ### Arguments
-- int node : node number
-- void *dst, *src : pointers of dst and src
-- long dst_offset, src_offset : offsets of dst and src
-- long dst_transfer_elmts, src_transfer_elmts: number of elements of dst and src
+* int node : node number
+* void *dst, *src : pointers of dst and src
+* long dst_offset, src_offset : offsets of dst and src
+* long dst_transfer_elmts, src_transfer_elmts: number of elements of dst and src
 
 ### Example of translation
 * Before translation
+```
  int a[100]:[*], b[10][20]:[*];
  ..
   a[50]:[4] = b[1][2];      // put
   b[9][1:8] = a[2:8]:[5];  // get
   b[9][1:8] = a[2]:[5];    // get
-
+```
 * After translation (Only part of put/get)
+```
  _XMP_coarray_shortcut_put(4, _XMP_COARRAY_DESC_a, _XMP_COARRAY_DESC_b, 50*size(int), 22*size(int), 1, 1);
  _XMP_coarray_shortcut_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9) * (20)) + (1)*size(int), 2*size(int), 8, 8);
  _XMP_coarray_shortcut_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9) * (20)) + (1)*size(int), 2*size(int), 8, 1);
-
-* 片側通信 [#pa8841f9]
+```
+* One sided communication
 ### Function
 Execute put/get.
 
@@ -126,6 +132,7 @@ Execute put/get.
 
 ### Syntax
 - XMP/C 
+```
  void _XMP_coarray_rdma_coarray_set_1(long start1, long length1, long stride1)
  void _XMP_coarray_rdma_coarray_set_2(long start1, long length1, long stride1, long start2, long length2, long stride2)
  ..
@@ -152,8 +159,9 @@ Execute put/get.
                                 int image_num5, int image_num6, int image_num7)
  
  void _XMP_coarray_rdma_do(int rdma_code, void *remote_coarray_desc, void *local_array, void *local_coarray_desc)
-
+```
 - XMP/Fortran
+```
  void _XMP_coarray_rdma_coarray_set_1_f(long *start1, long *length1, long *stride1)
  void _XMP_coarray_rdma_coarray_set_2_f(long *start1, long *length1, long *stride1, long *start2, long *length2, long *stride2)
  ..
@@ -180,7 +188,7 @@ Execute put/get.
                                 int *image_num5, int *image_num6, int *image_num7)
  
  void _XMP_coarray_rdma_do_f(int *rdma_code, void *remote_coarray_desc, void *local_array, void *local_coarray_desc)
-
+```
 ### Arguments
 - long start, length, stride  :  When coarray is scalar, (start, length, stride) = (0, 1, 1)
 - long elmts  :  Number of elements. 各次元の要素数．When coarray is scalar, the value is 1
@@ -194,6 +202,7 @@ Execute put/get.
 
 ### Example of translation
 * Before translation
+```
  int a[100]:[*], b[10][7]:[5][*];
  int d[90][30], tmp;
  
@@ -216,7 +225,7 @@ Execute put/get.
  _XMP_coarray_rdma_array_set_1(3, 2, 2, 100, sizeof(int));
  _XMP_coarray_rdma_image_set_2(5, 1);
  _XMP_coarray_rdma_do(700, _XMP_COARRAY_DESC_b, _XMP_COARRAY_ADDR_a, _XMP_COARRAY_DESC_a);
-
+```
 ## Synchromization
 ### Function
 Synchronization of Coarray (sync_memory, sync_all, sync_image).
@@ -229,19 +238,21 @@ Synchronization of Coarray (sync_memory, sync_all, sync_image).
 
 ### Syntax
 - XMP/C
+```
  void xmp_sync_memory(int* status)
  void xmp_sync_all(int* status)
  void xmp_sync_image(int image, int* status)
  void xmp_sync_images(int num, int* image set, int* status)
  void xmp_sync_images_all(int* status)
-
+```
 - XMP/Fortran
+```
  void xmp_sync_memory(int* status)
  void xmp_sync_all(int* status)
  void xmp_sync_image_f(int *image, int* status)
  void xmp_sync_images_f(int *num, int* image_set, int* status)
  void xmp_sync_images_all(int* status)
-
+```
 ### Arguments
 * int status  :  status of communication
 * int image  :  target image
