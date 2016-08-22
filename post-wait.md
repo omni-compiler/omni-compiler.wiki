@@ -13,9 +13,9 @@
 
 ## External design
 A simple example of a post/wait action is as follows:
-+ Process A issues a wait request and enters a spin-wait loop with polling
-+ Process B issues a post request to process A
-+ When process A receives the post request from process B, process A escapes from the spin-wait loop
+1. Process A issues a wait request and enters a spin-wait loop with polling
+2. Process B issues a post request to process A
+3. When process A receives the post request from process B, process A escapes from the spin-wait loop
 
 [[https://github.com/omni-compiler/omni-compiler/wiki/images/post-wait.png]]
 
