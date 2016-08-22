@@ -83,7 +83,8 @@ Allocate memory and create descriptor for Coarray
  _XMP_coarray_malloc_image_info_3(5, 3);
  _XMP_coarray_malloc_do(&(_XMP_COARRAY_DESC_c), &(_XMP_COARRAY_ADDR_c));
 ```
-* Onesided communication (shortcut version)
+
+## Onesided communication (shortcut version)
 ### Function
 Static program analysis, which runs translator, creates put/get functions when both sides are coarrays and continuous.
 * void _XMP_coarray_shortcut_put() : execute put
