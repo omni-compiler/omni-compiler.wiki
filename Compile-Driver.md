@@ -1,10 +1,10 @@
-# External Design
-## Objective
+## External Design
+### Objective
 * Call processes (frontend, translator, and so on) to compile
 * Send options in the command to each processes adequately
 
-# Internal design
-## Outline
+## Internal design
+### Outline
 The compile driver calls following processes.
 
 1. preprocess
@@ -26,7 +26,7 @@ Note that, In XMP/Fortran,
 * when input file's name is "*.F90" or "*.F", the preprocess runs. 
 * when "-cpp" option is added in xmpf90 command, the preprocess always runs.
 
-# Set parameters
+## Set parameters
 In XMP/C, for example, the command is "xmpcc -I/usr/lib --tmp a.c b.c c.o --Wl-foo -omp lib.a  -o a.out",
 
 1. The compile driver extracts driver options, such as "--tmp", "--Wl-foo", and "-omp".
@@ -48,7 +48,7 @@ In XMP/Fortran, for example, the command is "xmpf90 -I/usr/lib a.f b.F c.f90 d.F
 
 The above options are used in the same way as the XMP/C.
 
-# Related files
+## Related files
 * Compile Driver
     * Driver/bin/xmpcc.in : Template of xmpcc. The build system translates "xmpcc.in" to "xmpcc."
     * Driver/bin/xmpf90.in : Template of xmpf90. The build system translates "xmpf90.in" to "xmpf90."
