@@ -13,6 +13,7 @@
 
 ## External design
 A simple example of a post/wait action is as follows:
+
 1. Process A issues a wait request and enters a spin-wait loop with polling
 2. Process B issues a post request to process A
 3. When process A receives the post request from process B, process A escapes from the spin-wait loop
@@ -55,7 +56,8 @@ In order to implement the post-wait directives, the following two structures are
 
 1. Check existence of the post request in the table specified by the wait directive
 2. Do spin-wait until a post request comes 
-3.4. If the table is full of post requests, bigger table is rebuilt
+3. If the table is full of post requests, 
+4. bigger table is rebuilt
 5. Register an arrived post request to the table
 6. Delete the post request specified by the wait directive from the table
 
