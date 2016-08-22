@@ -9,7 +9,7 @@
     * Create coarray descriptor and set it to information
 * Execute one-sided operation (e.g. a[0:50]:[2] = b[0:50];)
     * Put and Get operations occur
-    * If target image is the my image, local copy occurs
+    * If target image is my image, local copy occurs
 * Execute synchronization (e.g. xmp_sync_memory())
 
 ### Details of execution of Local copy
