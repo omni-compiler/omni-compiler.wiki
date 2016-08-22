@@ -1,18 +1,18 @@
-# はじめに
+## はじめに
 * この文章は仕様書のテンプレートです。下記項目の順に書いてください
 * 項目を追加・削除しても構いません
 
-# 外部設計（External design）
+## 外部設計（External design）
 システム概要や機能一覧を「利用者」の視点で記述したもの
 
-# 内部設計（Internal design）
+## 内部設計（Internal design）
 システム概要や機能一覧を「実装者」の視点で記述したもの
 
-# トランスレータとのインタフェース（Interface between translator and runtime）
+## トランスレータとのインタフェース（Interface between translator and runtime）
 * ランタイムとトランスレータとのインタフェースを記述する。
     * 例えば、XMPプログラムのある箇所をトランスレータがどのように変形するか、など。
 * Fortran用ランタイムからC言語用ランタイムを呼び出す場合は、そのインタフェースも記載する。
 
-# 関係するファイル（Related files）
-# 制限事項（Limitation）
-# 未実装箇所（Not implemented）
+## 関係するファイル（Related files）
+## 制限事項（Limitation）
+## 未実装箇所（Not implemented）
