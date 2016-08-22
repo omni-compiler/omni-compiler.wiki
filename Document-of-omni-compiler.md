@@ -12,6 +12,7 @@ Before writing each page, please read [[template of specification]].
 
 ## C-Runtime(libxmp)
 - nodes
+- [[post/wait]]
 
 ## Misc
 - [[Build System]]
