@@ -11,9 +11,9 @@ Before writing each page, please read [[template of specification]].
 ## Translator
 
 ## C-Runtime (libxmp)
-- nodes
 - [[post/wait]]
 - [[coarray]]
+- [[gmove]]
 
 ## Misc
 - [[Build System]]
