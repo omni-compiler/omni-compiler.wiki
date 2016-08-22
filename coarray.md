@@ -1,7 +1,7 @@
 ## External design
 * Execute one-sided communication and its synchronization
 * On the K computer and FX10, coarray operations are implemented by Fujitsu RDMA
-* On systems except for the K computer and FX10, coarray operations are implemented by GASNet
+* On systems except for the K computer and FX10, coarray operations are implemented by GASNet or MPI3
 
 ## Internal design
 ### Outline
@@ -41,6 +41,5 @@ None
 
 ## Not implemented
 * Please read omni-compiler/docs/STATUS_COARRAY.md
-* Implementation by using MPI3
 * Both sides are coarrays with image set
  a:[1] = b:[2];
