@@ -191,7 +191,7 @@ Execute put/get.
 ```
 ### Arguments
 - long start, length, stride  :  When coarray is scalar, (start, length, stride) = (0, 1, 1)
-- long elmts  :  Number of elements. 各次元の要素数．When coarray is scalar, the value is 1
+- long elmts  :  Number of elements. When coarray is scalar, the value is 1
 - long distance  :  Distance between each dimension. e.g. the first (most left) dimension of "int a[10][20][30]",
 20x30*(sizeof(int)) = 2400. When coarray is scalar, the value is 1
 - int image_num  :  image number
