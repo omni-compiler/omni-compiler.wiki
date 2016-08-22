@@ -66,14 +66,17 @@ In order to implement the post-wait directives, the following two structures are
     * xmp_gasnet_post_wait.c : Implementation of GASNet
     * xmp_fjrdma_post_wait.c : Implementation of Fujitsu RDMA
 
-# Limitation
+## Runtime Interface
+[[Runtime of post/wait]]
+
+## Limitation
 * In the implementation by using Fujitsu RDMA, integer value of "tag" must be 0 <= "tag" <= 14
 
-# Memo
+## Memo
 * These implementations are referred to the lock/unlock algorithm of the Berkeley UPC
 * Fujitsu RDMA allows users to select four NICs
     * Two of them are used in the implementation of coarray, the others are used in the implementation of post/wait
 
-# Not implemented
+# #Not implemented
 * Implementation by using MPI
 * Collaboration with task/tasks directives
