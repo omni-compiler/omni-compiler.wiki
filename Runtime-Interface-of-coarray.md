@@ -86,7 +86,7 @@ Allocate memory and create descriptor for Coarray
 
 ## Onesided communication (shortcut version)
 ### Function
-Static program analysis, which runs translator, creates put/get functions when both sides are coarrays and continuous.
+Static program analysis, which runs in translator, creates put/get functions when both sides are coarrays and continuous.
 * void _XMP_coarray_shortcut_put() : execute put
 * void _XMP_coarray_shortcut_get() : execute get
 
