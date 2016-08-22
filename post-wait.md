@@ -17,7 +17,7 @@ A simple example of a post/wait action is as follows:
 + Process B issues a post request to process A
 + When process A receives the post request from process B, process A escapes from the spin-wait loop
 
-&ref(post-wait.png);
+[[https://github.com/omni-compiler/omni-compiler/wiki/images/post-wait.png]]
 
 ## Internal design
 ### Important structures
@@ -51,6 +51,7 @@ In order to implement the post-wait directives, the following two structures are
 * A flow of the wait directive using Fujitsu RDMA is as follows
 * A flow using GASNet is almost the same as the flow using Fujitsu RDMA
 
+[[https://github.com/omni-compiler/omni-compiler/wiki/images/flow.png]]
 
 1. Check existence of the post request in the table specified by the wait directive
 2. Do spin-wait until a post request comes 
