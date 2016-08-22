@@ -10,9 +10,10 @@ Before writing each page, please read [[template of specification]].
 
 ## Translator
 
-## C-Runtime(libxmp)
+## C-Runtime (libxmp)
 - nodes
 - [[post/wait]]
+- [[coarray]]
 
 ## Misc
 - [[Build System]]
