@@ -50,7 +50,6 @@ compile_all_test.sh:
 
 This script executes `F_Front`, `F_Back` and `gfortran` as a native fortran
 compiler.
-
 It's output is:
 
 ```
@@ -64,6 +63,15 @@ $ ./compile_all_test.sh
                                             # and binary outputs the expected text
 [...]
 ```
+
+The script places outputs of execution into the `compile` directory
+under the root directory of the working directory.
+
+If test data contains `test.f90`, the script generetes:
+- `test.f90.xml` -- `F_Front` output
+- `test.f90.dec.f90` -- `F_Back` output
+- `test.f90.o` -- the native compiler output
+- `test.f90.out` -- error output of `F_Front`, `F_Back`, and the native compiler
 
 `compile_all_test.sh` skips executing the native compiler if it find
 `<test data file name>.skip.native`.
