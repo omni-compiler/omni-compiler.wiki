@@ -1,2 +1,2 @@
-- [[Issueについて]]
+- [[How to use Issue (Japanese)|Issueについて]]
 - [[Document of omni-compiler]]
