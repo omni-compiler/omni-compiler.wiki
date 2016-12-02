@@ -31,7 +31,7 @@
     * xmp_onesided_fjrdma.c
     * xmp_onesided_gasnet.c
 
-### Memory allocation of Coarray, and execute PUT/GET
+### Memory allocation of Coarray, execute PUT/GET, and synchronization
 * xmp_coarray.c
     * xmp_coarray_mpi.c
     * xmp_coarray_fjrdma.c
