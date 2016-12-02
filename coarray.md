@@ -25,19 +25,19 @@
 [[Runtime Interface of coarray]]
 
 # Related files
-## Onesided communication functions for initialization and finalization (include functions for post/wait, lock/unlock)
+### Onesided communication functions for initialization and finalization (include functions for post/wait, lock/unlock)
 * xmp_onesided.c: Wrapper functions for following files.
     * xmp_onesided_mpi.c
     * xmp_onesided_fjrdma.c
     * xmp_onesided_gasnet.c
 
-## Memory allocation of Coarray, and execute PUT/GET
+### Memory allocation of Coarray, and execute PUT/GET
 * xmp_coarray.c
     * xmp_coarray_mpi.c
     * xmp_coarray_fjrdma.c
     * xmp_coarray_gasnet.c
 
-## Other files
+### Other files
 * xmp_coarray_utils.c
 * xmp_coarray_local.c
 * xmp_coarray_local_utils.c
