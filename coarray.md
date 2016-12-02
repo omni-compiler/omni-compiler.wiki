@@ -7,7 +7,7 @@
 ### Outline
 * To declare coarray (e.g. int a[100]:[*])
     * Create coarray descriptor and set it to information
-* To refer or define coarray (e.g. a[0:50]:[2] = b[0:50];)
+* To define or refer coarray (e.g. a[0:50]:[2] = b[0:50];)
     * If target image in co-dimension is my image, execute local copy
     * If target image in co-dimension is not my image, execute PUT or GET
 * To synchronize coarray
