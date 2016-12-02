@@ -5,12 +5,13 @@
 
 ## Internal design
 ### Outline
-* To define coarray (e.g. int a[100]:[*])
+* To declare coarray (e.g. int a[100]:[*])
     * Create coarray descriptor and set it to information
-* To execute one-sided operation (e.g. a[0:50]:[2] = b[0:50];)
+* To refer or define coarray (e.g. a[0:50]:[2] = b[0:50];)
     * If target image in co-dimension is my image, execute local copy
     * If target image in co-dimension is not my image, execute PUT or GET
-* To execute synchronization (e.g. xmp_sync_memory())
+* To synchronize coarray
+    * SYNC ALL, SYNC IMAGES, SYNC MEMORY
 
 ### Details of execution of Local copy
 1. Check continuousness of array in both left and right sides 
