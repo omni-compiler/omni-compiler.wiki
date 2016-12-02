@@ -5,7 +5,7 @@
 
 ## Internal design
 ### Outline
-* To define information of coarray (e.g. int a[100]:[*])
+* To define coarray (e.g. int a[100]:[*])
     * Create coarray descriptor and set it to information
 * To execute one-sided operation (e.g. a[0:50]:[2] = b[0:50];)
     * If target image in co-dimension is my image, execute local copy
