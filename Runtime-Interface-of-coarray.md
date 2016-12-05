@@ -13,7 +13,7 @@ Important data type is following.
 Allocate memory and create descriptor for Coarray
 * _XMP_coarray_malloc_info_X() : Input array information of coarray (_X is number of dims.)
 * _XMP_coarray_malloc_image_info_X() : Input image information of coarray (_X is number of dims.)
-* _XMP_coarray_malloc_do() : Execute allocation of memory and creatation of descriptor
+* _XMP_coarray_malloc_do() : Execute allocation of memory and creation of descriptor
 
 ### Syntax
 - XMP/C
