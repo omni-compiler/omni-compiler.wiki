@@ -80,11 +80,7 @@ Static program analysis, which runs in translator, creates put/get functions whe
  void _XMP_coarray_shortcut_put(int node, void *dst, void *src, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
  void _XMP_coarray_shortcut_get(int node, void *dst, void *src, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
 ```
-* XMP/Fortran
-```
- void _XMP_coarray_shortcut_put_f(int *node, void *dst, void *src, long *dst_offset, long *src_offset, long *dst_transfer_elmts, long *src_transfer_elmts)
- void _XMP_coarray_shortcut_get_f(int *node, void *dst, void *src, long *dst_offset, long *src_offset, long *dst_transfer_elmts, long *src_transfer_elmts)
-```
+
 ### Arguments
 * int node : node number
 * void *dst, *src : pointers of dst and src
