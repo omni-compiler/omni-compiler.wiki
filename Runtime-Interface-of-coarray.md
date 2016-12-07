@@ -99,16 +99,16 @@ Static program analysis, which runs in translator, creates put/get functions whe
 * After translation (Only part of put/get)
 ```
  _XMP_coarray_shortcut_put(4, _XMP_COARRAY_DESC_a, _XMP_COARRAY_DESC_b, 50*size(int), 22*size(int), 1, 1);
- _XMP_coarray_shortcut_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9) * (20)) + (1)*size(int), 2*size(int), 8, 8);
- _XMP_coarray_shortcut_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9) * (20)) + (1)*size(int), 2*size(int), 8, 1);
+ _XMP_coarray_shortcut_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9 * 20) + 1)*size(int), 2*size(int), 8, 8);
+ _XMP_coarray_shortcut_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9 * 20) + 1)*size(int), 2*size(int), 8, 1);
 ```
 * One sided communication
 ### Function
 Execute put/get.
 
-- _XMP_coarray_rdma_coarray_set_X()  :  Input array information of coarray (_X is number of dimension)
-- _XMP_coarray_rdma_array_set_X()  :  Input array information of not coarray (_X is number of dimension)
-- _XMP_coarray_rdma_image_set_X()  :  Input image information of coarray (_X is number of dimension)
+- _XMP_coarray_rdma_coarray_set_X()  :  Set coarray information (_X is number of dimension)
+- _XMP_coarray_rdma_array_set_X()  :  Set array information (_X is number of dimension)
+- _XMP_coarray_rdma_image_set_X()  :  Set image information (_X is number of dimension)
 - _XMP_coarray_rdma_do()  :  execute onesided communication
 
 ### Syntax
@@ -168,7 +168,7 @@ Execute put/get.
  _XMP_coarray_rdma_do(701, _XMP_COARRAY_DESC_a, &(tmp), ((void *)0));
  
  _XMP_coarray_rdma_coarray_set_2(2, 4, 2, 3, 3, 1);
- _XMP_coarray_rdma_array_set_2(3, 4, 1, 90, (30) * (sizeof(int)), 0, 3, 2, 30, sizeof(int) );
+ _XMP_coarray_rdma_array_set_2(3, 4, 1, 90, 0, 3, 2, 30, sizeof(int) );
  _XMP_coarray_rdma_image_set_2(2, 1);
  _XMP_coarray_rdma_do(701, _XMP_COARRAY_DESC_b, d, ((void *)0));
  
