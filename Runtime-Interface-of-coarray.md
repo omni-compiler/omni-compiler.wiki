@@ -33,23 +33,7 @@ Allocate memory and create descriptor for Coarray
  
  void _XMP_coarray_malloc_do(void **coarray_disc, void *src)
 ```
-- XMP/Fortran
-```
- void _XMP_coarray_malloc_info_1_f(long *coarray_elmts1, size_t *elmt_size)
- void _XMP_coarray_malloc_info_2_f(long *coarray_elmts1, long *coarray_elmts2, size_t *elmt_size)
- ..
- void _XMP_coarray_malloc_info_7_f(long *coarray_elmts1, long *coarray_elmts2, long *coarray_elmts3, long *coarray_elmts4, 
-                      long *coarray_elmts5, long *coarray_elmts6, long *coarray_elmts7, size_t *elmt_size)
- 
- void _XMP_coarray_malloc_image_info_1_f()
- void _XMP_coarray_malloc_image_info_2_f(int *image_elmts1)
- void _XMP_coarray_malloc_image_info_3_f(int *image_elmts1, int *image_elmts2)
- ..
- void _XMP_coarray_malloc_image_info_7_f(int *image_elmts1, int *image_elmts2, int *image_elmts3, int *image_elmts4, 
-                         int *image_elmts5, int *image_elmts6)
- 
- void _XMP_coarray_malloc_do_f(void **coarray_disc, void *src)
-```
+
 ### Arguments
 - long coarray_elmts : Number of elements of Coarray
 - size_t elmt_size : Number of Bytes of one element of Coarray
@@ -141,17 +125,17 @@ Execute put/get.
                                long start3, long length3, long stride3, long start4, long length4, long stride4, long start5, long length5, long stride5, 
                                long start6, long length6, long stride6, long start7, long length7, long stride7)
  
- void _XMP_coarray_rdma_array_set_1(long start1, long length1, long stride1, long elmts1, long distance1)
- void _XMP_coarray_rdma_array_set_2(long start1, long length1, long stride1, long elmts1, long distance1, 
-                               long start2, long length2, long stride2, long elmts2, long distance2)
+ void _XMP_coarray_rdma_array_set_1(long start1, long length1, long stride1, long elmts1, size_t elmt)
+ void _XMP_coarray_rdma_array_set_2(long start1, long length1, long stride1, long elmts1, 
+                               long start2, long length2, long stride2, long elmts2, size_t elmt)
  ..
- void _XMP_coarray_rdma_array_set_7(long start1, long length1, long stride1, long elmts1, long distance1, 
-                               long start2, long length2, long stride2, long elmts2, long distance2, 
-                               long start3, long length3, long stride3, long elmts3, long distance3, 
-                               long start4, long length4, long stride4, long elmts4, long distance4, 
-                               long start5, long length5, long stride5, long elmts5, long distance5, 
-                               long start6, long length6, long stride6, long elmts6, long distance6, 
-                               long start7, long length7, long stride7, long elmts7, long distance7)
+ void _XMP_coarray_rdma_array_set_7(long start1, long length1, long stride1, long elmts1, 
+                               long start2, long length2, long stride2, long elmts2, 
+                               long start3, long length3, long stride3, long elmts3, 
+                               long start4, long length4, long stride4, long elmts4, 
+                               long start5, long length5, long stride5, long elmts5, 
+                               long start6, long length6, long stride6, long elmts6, 
+                               long start7, long length7, long stride7, long elmts7, size_t elmt)
  
  void _XMP_coarray_rdma_image_set_1(int image_num1)
  void _XMP_coarray_rdma_image_set_2(int image_num1, int image_num2)
@@ -161,40 +145,10 @@ Execute put/get.
  
  void _XMP_coarray_rdma_do(int rdma_code, void *remote_coarray_desc, void *local_array, void *local_coarray_desc)
 ```
-- XMP/Fortran
-```
- void _XMP_coarray_rdma_coarray_set_1_f(long *start1, long *length1, long *stride1)
- void _XMP_coarray_rdma_coarray_set_2_f(long *start1, long *length1, long *stride1, long *start2, long *length2, long *stride2)
- ..
- void _XMP_coarray_rdma_coarray_set_7_f(long *start1, long *length1, long *stride1, long *start2, long *length2, long *stride2, 
-                               long *start3, long *length3, long *stride3, long *start4, long *length4, long *stride4, long *start5, long *length5, long *stride5, 
-                               long *start6, long *length6, long *stride6, long *start7, long *length7, long *stride7)
- 
- void _XMP_coarray_rdma_array_set_1_f(long *start1, long *length1, long *stride1, long *elmts1, long *distance1)
- void _XMP_coarray_rdma_array_set_2_f(long *start1, long *length1, long *stride1, long *elmts1, long *distance1, 
-                               long *start2, long *length2, long *stride2, long *elmts2, long *distance2)
- ..
- void _XMP_coarray_rdma_array_set_7_f(long *start1, long *length1, long *stride1, long *elmts1, long *distance1, 
-                               long *start2, long *length2, long *stride2, long *elmts2, long *distance2, 
-                               long *start3, long *length3, long *stride3, long *elmts3, long *distance3, 
-                               long *start4, long *length4, long *stride4, long *elmts4, long *distance4, 
-                               long *start5, long *length5, long *stride5, long *elmts5, long *distance5, 
-                               long *start6, long *length6, long *stride6, long *elmts6, long *distance6, 
-                               long *start7, long *length7, long *stride7, long *elmts7, long *distance7)
- 
- void _XMP_coarray_rdma_image_set_1_f(int image_num1)
- void _XMP_coarray_rdma_image_set_2_f(int image_num1, int image_num2)
- ..
- void _XMP_coarray_rdma_image_set_7_f(int *image_num1, int *image_num2, int *image_num3, int *image_num4,
-                                int *image_num5, int *image_num6, int *image_num7)
- 
- void _XMP_coarray_rdma_do_f(int *rdma_code, void *remote_coarray_desc, void *local_array, void *local_coarray_desc)
-```
 ### Arguments
 - long start, length, stride  :  When coarray is scalar, (start, length, stride) = (0, 1, 1)
 - long elmts  :  Number of elements. When coarray is scalar, the value is 1
-- long distance  :  Distance between each dimension. e.g. the first (most left) dimension of "int a[10][20][30]",
-20x30*(sizeof(int)) = 2400. When coarray is scalar, the value is 1
+- size_t elmt  :  Element size
 - int image_num  :  image number
 - int rdma_code  :  "get" is 700，"put" is 701
 - void *remote_coarray_desc  :  Address of descriptor of Coarray
@@ -246,14 +200,7 @@ Synchronization of Coarray (sync_memory, sync_all, sync_image).
  void xmp_sync_images(int num, int* image set, int* status)
  void xmp_sync_images_all(int* status)
 ```
-- XMP/Fortran
-```
- void xmp_sync_memory(int* status)
- void xmp_sync_all(int* status)
- void xmp_sync_image_f(int *image, int* status)
- void xmp_sync_images_f(int *num, int* image_set, int* status)
- void xmp_sync_images_all(int* status)
-```
+
 ### Arguments
 * int status  :  status of communication
 * int image  :  target image
