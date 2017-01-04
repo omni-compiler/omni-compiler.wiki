@@ -13,7 +13,7 @@ Important data type is following.
 Allocate memory and create descriptor for Coarray
 * _XMP_coarray_malloc_info_X() : Input array information of coarray (_X is number of dims.)
 * _XMP_coarray_malloc_image_info_X() : Input image information of coarray (_X is number of dims.)
-* _XMP_coarray_malloc_do() : Execute allocation of memory and creation of descriptor
+* _XMP_coarray_malloc() : Execute allocation of memory and creation of descriptor
 
 ### Syntax
 - XMP/C
@@ -31,7 +31,7 @@ Allocate memory and create descriptor for Coarray
  void _XMP_coarray_malloc_image_info_7(int image_elmts1, int image_elmts2, int image_elmts3, int image_elmts4, 
                          int image_elmts5, int image_elmts6)
  
- void _XMP_coarray_malloc_do(void **coarray_disc, void *src)
+ void _XMP_coarray_malloc(void **coarray_disc, void *src)
 ```
 
 ### Arguments
@@ -57,28 +57,28 @@ Allocate memory and create descriptor for Coarray
  
  _XMP_coarray_malloc_info_1(1, sizeof(int));
  _XMP_coarray_malloc_image_info_1();
- _XMP_coarray_malloc_do(&(_XMP_COARRAY_DESC_a), &(_XMP_COARRAY_ADDR_a));
+ _XMP_coarray_malloc(&(_XMP_COARRAY_DESC_a), &(_XMP_COARRAY_ADDR_a));
  
  _XMP_coarray_malloc_info_1(5, sizeof(int));
  _XMP_coarray_malloc_image_info_2(3);
- _XMP_coarray_malloc_do(&(_XMP_COARRAY_DESC_b), &(_XMP_COARRAY_ADDR_b));
+ _XMP_coarray_malloc(&(_XMP_COARRAY_DESC_b), &(_XMP_COARRAY_ADDR_b));
  
  _XMP_coarray_malloc_info_3(100, 10, 4, sizeof(int));
  _XMP_coarray_malloc_image_info_3(5, 3);
- _XMP_coarray_malloc_do(&(_XMP_COARRAY_DESC_c), &(_XMP_COARRAY_ADDR_c));
+ _XMP_coarray_malloc(&(_XMP_COARRAY_DESC_c), &(_XMP_COARRAY_ADDR_c));
 ```
 
 ## Onesided communication (shortcut version)
 ### Function
 Static program analysis, which runs in translator, creates put/get functions when both sides are coarrays and continuous.
-* void _XMP_coarray_shortcut_put() : execute put
-* void _XMP_coarray_shortcut_get() : execute get
+* void _XMP_coarray_continuous_put() : execute put
+* void _XMP_coarray_continuous_get() : execute get
 
 ### Syntax
 * XMP/C
 ```
- void _XMP_coarray_shortcut_put(int node, void *dst, void *src, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
- void _XMP_coarray_shortcut_get(int node, void *dst, void *src, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
+ void _XMP_coarray_continuous_put(int node, void *dst, void *src, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
+ void _XMP_coarray_continuous_get(int node, void *dst, void *src, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
 ```
 
 ### Arguments
@@ -98,9 +98,9 @@ Static program analysis, which runs in translator, creates put/get functions whe
 ```
 * After translation (Only part of put/get)
 ```
- _XMP_coarray_shortcut_put(4, _XMP_COARRAY_DESC_a, _XMP_COARRAY_DESC_b, 50*size(int), 22*size(int), 1, 1);
- _XMP_coarray_shortcut_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9 * 20) + 1)*size(int), 2*size(int), 8, 8);
- _XMP_coarray_shortcut_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9 * 20) + 1)*size(int), 2*size(int), 8, 1);
+ _XMP_coarray_continuous_put(4, _XMP_COARRAY_DESC_a, _XMP_COARRAY_DESC_b, 50*size(int), 22*size(int), 1, 1);
+ _XMP_coarray_continuous_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9 * 20) + 1)*size(int), 2*size(int), 8, 8);
+ _XMP_coarray_continuous_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9 * 20) + 1)*size(int), 2*size(int), 8, 1);
 ```
 * One sided communication
 ### Function
@@ -109,7 +109,8 @@ Execute put/get.
 - _XMP_coarray_rdma_coarray_set_X()  :  Set coarray information (_X is number of dimension)
 - _XMP_coarray_rdma_array_set_X()  :  Set array information (_X is number of dimension)
 - _XMP_coarray_rdma_image_set_X()  :  Set image information (_X is number of dimension)
-- _XMP_coarray_rdma_do()  :  execute onesided communication
+- _XMP_coarray_put()  :  execute put
+- _XMP_coarray_get()  :  execute get
 
 ### Syntax
 - XMP/C 
@@ -139,14 +140,14 @@ Execute put/get.
  void _XMP_coarray_rdma_image_set_7(int image_num1, int image_num2, int image_num3, int image_num4,
                                 int image_num5, int image_num6, int image_num7)
  
- void _XMP_coarray_rdma_do(int rdma_code, void *remote_coarray_desc, void *local_array, void *local_coarray_desc)
+ void _XMP_coarray_put(void *remote_coarray_desc, void *local_array, void *local_coarray_desc)
+ void _XMP_coarray_get(void *remote_coarray_desc, void *local_array, void *local_coarray_desc)
 ```
 ### Arguments
 - long start, length, stride  :  When coarray is scalar, (start, length, stride) = (0, 1, 1)
 - long elmts  :  Number of elements. When coarray is scalar, the value is 1
 - size_t elmt  :  Element size
 - int image_num  :  image number
-- int rdma_code  :  "get" is 700，"put" is 701
 - void *remote_coarray_desc  :  Address of descriptor of Coarray
 - void *local_array  :  Address of local array
 - void *local_coarray_desc  :  If local array is also coarray, address if descriptor of coarray. When local array is not coarray, the value is NULL（(void *)0)
@@ -165,17 +166,17 @@ Execute put/get.
  _XMP_coarray_rdma_coarray_set_1(50, 1, 1);
  _XMP_coarray_rdma_array_set_1(0, 1, 1, 1, sizeof(int) );
  _XMP_coarray_rdma_image_set_1(4);
- _XMP_coarray_rdma_do(701, _XMP_COARRAY_DESC_a, &(tmp), ((void *)0));
+ _XMP_coarray_put(_XMP_COARRAY_DESC_a, &(tmp), ((void *)0));
  
  _XMP_coarray_rdma_coarray_set_2(2, 4, 2, 3, 3, 1);
  _XMP_coarray_rdma_array_set_2(3, 4, 1, 90, 0, 3, 2, 30, sizeof(int) );
  _XMP_coarray_rdma_image_set_2(2, 1);
- _XMP_coarray_rdma_do(701, _XMP_COARRAY_DESC_b, d, ((void *)0));
+ _XMP_coarray_put(_XMP_COARRAY_DESC_b, d, ((void *)0));
  
  _XMP_coarray_rdma_coarray_set_2(2, 1, 1, 3, 2, 2);
  _XMP_coarray_rdma_array_set_1(3, 2, 2, 100, sizeof(int));
  _XMP_coarray_rdma_image_set_2(5, 1);
- _XMP_coarray_rdma_do(700, _XMP_COARRAY_DESC_b, _XMP_COARRAY_ADDR_a, _XMP_COARRAY_DESC_a);
+ _XMP_coarray_get(_XMP_COARRAY_DESC_b, _XMP_COARRAY_ADDR_a, _XMP_COARRAY_DESC_a);
 ```
 ## Synchromization
 ### Function
