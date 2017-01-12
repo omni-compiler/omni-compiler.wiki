@@ -70,20 +70,21 @@ Allocate memory and create descriptor for Coarray
 
 ## Onesided communication (Continuous version)
 ### Function
-Static program analysis, which runs in translator, creates put/get functions when both sides are coarrays and continuous.
+Static program analysis, which runs in translator, creates put/get functions when both sides are continuous.
 * void _XMP_coarray_continuous_put() : execute put
 * void _XMP_coarray_continuous_get() : execute get
 
 ### Syntax
 * XMP/C
 ```
- void _XMP_coarray_continuous_put(int node, void *dst, void *src, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
- void _XMP_coarray_continuous_get(int node, void *dst, void *src, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
+ void _XMP_coarray_continuous_put(int node, void *dst_desc, void *src_desc, const void *src_ptr, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
+ void _XMP_coarray_continuous_get(int node, void *dst_desc, void *dst_ptr, void *src_desc, long dst_offset, long src_offset, long dst_transfer_elmts, long src_transfer_elmts)
 ```
 
 ### Arguments
 * int node : node number
-* void *dst, *src : pointers of dst and src
+* void *dst_desc, *src_desc : descriptors of dst and src
+* void *dst_ptr, *src_ptr : Pointers of dst and src
 * long dst_offset, src_offset : offsets of dst and src
 * long dst_transfer_elmts, src_transfer_elmts: number of elements of dst and src
 
@@ -98,9 +99,9 @@ Static program analysis, which runs in translator, creates put/get functions whe
 ```
 * After translation (Only part of put/get)
 ```
- _XMP_coarray_continuous_put(4, _XMP_COARRAY_DESC_a, _XMP_COARRAY_DESC_b, 50*size(int), 22*size(int), 1, 1);
- _XMP_coarray_continuous_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9 * 20) + 1)*size(int), 2*size(int), 8, 8);
- _XMP_coarray_continuous_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_DESC_a, ((9 * 20) + 1)*size(int), 2*size(int), 8, 1);
+ _XMP_coarray_continuous_put(4, _XMP_COARRAY_DESC_a, _XMP_COARRAY_DESC_b, _XMP_COARRAY_ADDR_b, 50*size(int), 22*size(int), 1, 1);
+ _XMP_coarray_continuous_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_ADDR_b, _XMP_COARRAY_DESC_a, ((9 * 20) + 1)*size(int), 2*size(int), 8, 8);
+ _XMP_coarray_continuous_get(5, _XMP_COARRAY_DESC_b, _XMP_COARRAY_ADDR_b, _XMP_COARRAY_DESC_a, ((9 * 20) + 1)*size(int), 2*size(int), 8, 1);
 ```
 * One sided communication
 ### Function
