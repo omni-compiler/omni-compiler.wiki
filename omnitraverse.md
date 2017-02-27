@@ -27,8 +27,7 @@ The caller is executed before the execution of user program and calls all target
 Typically, a target routine can be an initialization function/subroutine which should be called before the
 execution of the user program.
 
-![Example of translation with initialization codes](https://github.com/omni-compiler/omni-compiler.wiki.git/images/omnitraverse_trans.png)
-
+![Example of translation with initialization codes](https://github.com/omni-compiler/omni-compiler/wiki/images/omnitraverse_trans.png)
 
 # 3. Naming Convention
 ## 3.1 Name of init routine
