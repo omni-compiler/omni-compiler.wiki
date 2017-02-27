@@ -20,49 +20,53 @@ omni_traverse.sh is a bash script which is called from the driver just before ca
 ### Description
 Omni_traverse searches IN_FILEs for definitions of **target procedures** and generates a function/subroutine written
 in the base language, in which all target procedures are called.
-Omni_traverse regards the function/subroutine having the following name as the target procedure:
+Omni_traverse regards the function/subroutine whose name starts with the following string as the target procedure:
 ```
-        PREFIX_traverse_KEYWORD_
+PREFIX_traverse_KEYWORD_
 ```
 Where PREFIX is specified by the --prefix option and KEYWORD is a reserved word for each purpose of using omni_traverse.
 
 The generated code contains the following codes (as default).
 * If options "--F --prefix xmpf" are specified and detected target procedures are:
 ```
-        xmpf_traverse_keyword1_foo
-        xmpf_traverse_keyword2_foo
-        xmpf_traverse_keyword1_bar
+xmpf_traverse_keyword1_foo
+xmpf_traverse_keyword2_foo
+xmpf_traverse_keyword1_bar
 ```
 the output code will be:
 ```
-        subroutine xmpf_traverse_keyword1
-          call xmpf_traverse_keyword1_foo
-          call xmpf_traverse_keyword1_bar
-        end surboutine
+subroutine xmpf_traverse_keyword1
+  call xmpf_traverse_keyword1_foo
+  call xmpf_traverse_keyword1_bar
+end surboutine
 
-        subroutine xmpf_traverse_keyword2
-          call xmpf_traverse_keyword2_foo
-        end surboutine
+subroutine xmpf_traverse_keyword2
+  call xmpf_traverse_keyword2_foo
+end surboutine
 ```
 
 * If options "--C --prefix xmp" are specified and detected target procedures are the same as above, 
 the output code will be:
 ```
-        void xmp_traverse_keyword1(void);
-        void xmp_traverse_keyword2(void);
+extern void xmp_traverse_keyword1(void);
+extern void xmp_traverse_keyword2(void);
 
-        void xmp_traverse_keyword1() {
-          xmp_traverse_keyword1_foo();
-          xmp_traverse_keyword1_bar();
-        }
+void xmp_traverse_keyword1() {
+  xmp_traverse_keyword1_foo();
+  xmp_traverse_keyword1_bar();
+}
 
-        void xmp_traverse_keyword2() {
-          xmp_traverse_keyword2_foo();
-        }
+void xmp_traverse_keyword2() {
+  xmp_traverse_keyword2_foo();
+}
 ```
 
 ## 2. Typical Use
 Omni_traverse is expected to be executed in the Omni XMP compiler just before the call of linker.
+The output code of omni_traverse 
+
+A KEYWORD should be reserved for each purpose of using omni_traverse. 
+
 Translators can generate any target procedures whose KEYWORD is named according to the purpose.
 
 Translators can generate any target procedures that should be executed before the execution of user program and 
