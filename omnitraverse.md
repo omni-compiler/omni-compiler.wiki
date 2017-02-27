@@ -19,21 +19,18 @@ omni_traverse.sh is a bash script.
 
 # 2. Function
 
-## 2.1 Search init routine to be called
-Omni_traverse searches all initialization subroutines/functions (init routines) for the input files.
-A subroutine/function whose name starts with
-```
-    PREFIX_traverse_KEYWORD_
-```
-is regarded as the init routine.
-Where, KEYWORD is a unique name in the users of omni_traverse.
+Omni_traverse searches names of all *target routines* appearing in the input files (2.1), then
+generates the *caller* that calls all init-routines as an output file (2.2).
+Target routines are not called from anywhere in the user-defined program. 
+The caller is executed before the execution of user program and calls all target routines.
 
-## 2.2 Generate caller for init routines
-Omni_traverse then generates initializer written in the native language that calls all init routines.
-The native language is selected by the option --F or --C.
-Initializer is called before the call of the user-defined main program.
+Typically, a target routine can be an initialization function/subroutine which should be called before the
+execution of the user program.
 
-# 3. Convention
+Figure
+
+
+# 3. Naming Convention
 ## 3.1 Name of init routine
 The name of init routine should be 
 ```
@@ -42,7 +39,7 @@ The name of init routine should be
 where:
 * PREFIX should be xmpf (for Fortran) or xmp (for C),
 * KEYWORD is a reserved word among the users of omni_traverse. It should be an alphabet character followed by a sequence of alphanumeric characters (e.g., initcoarray)  **[a-zA-Z][a-zA-Z0-9]+**
-* PROCNAME is defined by the user and should be a sequence of alphanumeric and underscore characters.  **[a-zA-Z0-9_]+**
+* PROCNAME should be a sequence of alphanumeric and underscore characters.  **[a-zA-Z0-9_]+**
 
 ### An example of PROCNAME
 An init routine for coarray variables (KEYWORD: initcoarray) is generated for each external and internal 
