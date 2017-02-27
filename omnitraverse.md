@@ -1,21 +1,72 @@
-# 1. Interface
-omni_traverse.sh is a bash script.
+## 1. External Design
+omni_traverse.sh is a bash script which is called from the driver just before calling the linker.
 
-## 1.1 Synopsis
+### Usage
 ```
- ${INSTALL_DIR}/libexec/omni_traverse.sh {--F|--C} --prefix PREFIX --nm NM [ -o OUTFILE ] INFILE
+ ${INSTALL_DIR}/libexec/omni_traverse.sh {--F|--C} --prefix PREFIX --nm NM [ -o OUT_FILE ] IN_FILE...
 ```
-## 1.2 Examples 
+* --F _or_ --C           : selects whether the base language is Fortran or C.
+* --prefix PREFIX        : specifies the prefix character string that the names of target procedures commonly start with.
+* --nm NM                : specifies the name of nm(1) command to be used in the environment.
+* -o OUT_FILE (optional) : specifies the name of the output file or stdout if not specified.
+* IN_FILE (one or more)  : specifies the name of the input file that is an object (.o) or an archive (.a) to be linked.  
+
+#### Examples of usage
 ```
  omni_traverse.sh --F --prefix xmpf --nm nmpx -o /tmp/omni_traverse_1234.f90 a.o b.o c.a
  omni_traverse.sh --C --prefix xmp --nm nm -o /tmp/omni_traverse_5678.c a.o b.o c.a
 ```
-## 1.3 Arguments
-* --F *or* --C : select output code written in Fortran or in C.
-* PREFIX : prefix characters of the target function/subroutine names.
-* NM : name of nm(1) command to be used for the input files.
-* OUTFILE : name of the output file or stdout if it is absent.
-* INFILE : name of the input file that is an object (.o) or archive (.a) file compiled by the native compiler.  
+
+### Description
+Omni_traverse searches IN_FILEs for definitions of **target procedures** and generates a function/subroutine written
+in the base language, in which all target procedures are called.
+Omni_traverse regards the function/subroutine having the following name as the target procedure:
+```
+        PREFIX_traverse_KEYWORD_
+```
+Where PREFIX is specified by the --prefix option and KEYWORD is a reserved word for each purpose of using omni_traverse.
+
+The generated code contains the following codes (as default).
+* If options "--F --prefix xmpf" are specified and detected target procedures are:
+```
+        xmpf_traverse_keyword1_foo
+        xmpf_traverse_keyword2_foo
+        xmpf_traverse_keyword1_bar
+```
+the output code will be:
+```
+        subroutine xmpf_traverse_keyword1
+          call xmpf_traverse_keyword1_foo
+          call xmpf_traverse_keyword1_bar
+        end surboutine
+
+        subroutine xmpf_traverse_keyword2
+          call xmpf_traverse_keyword2_foo
+        end surboutine
+```
+
+* If options "--C --prefix xmp" are specified and detected target procedures are the same as above, 
+the output code will be:
+```
+        void xmp_traverse_keyword1(void);
+        void xmp_traverse_keyword2(void);
+
+        void xmp_traverse_keyword1() {
+          xmp_traverse_keyword1_foo();
+          xmp_traverse_keyword1_bar();
+        }
+
+        void xmp_traverse_keyword2() {
+          xmp_traverse_keyword2_foo();
+        }
+```
+
+## 2. Typical Use
+Omni_traverse is expected to be executed in the Omni XMP compiler just before the call of linker.
+Translators can generate any target procedures whose KEYWORD is named according to the purpose.
+
+Translators can generate any target procedures that should be executed before the execution of user program and 
+then 
 
 # 2. Function
 
