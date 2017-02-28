@@ -6,10 +6,10 @@
  ${INSTALL_DIR}/libexec/omni_traverse.sh {--F|--C} --prefix PREFIX --nm NM [ -o OUT_FILE ] IN_FILE...
 ```
 * --F _or_ --C           : selects whether the base language is Fortran or C.
-* --prefix PREFIX        : specifies the prefix character string that the names of target procedures commonly start with.
-* --nm NM                : specifies the name of nm(1) command to be used in the environment.
-* -o OUT_FILE (optional) : specifies the name of the output file or stdout if not specified.
-* IN_FILE (one or more)  : specifies the name of the input file that is an object (.o) or an archive (.a) to be linked.  
+* --prefix **PREFIX**        : specifies the prefix character string that the names of target procedures commonly start with.
+* --nm **NM**                : specifies the name of nm(1) command to be used in the environment.
+* -o **OUT_FILE** (optional) : specifies the name of the output file or stdout if not specified.
+* **IN_FILE** (one or more)  : specifies the name of the input file that is an object (.o) or an archive (.a) to be linked.  
 
 #### Examples of usage
 ```
@@ -74,7 +74,7 @@ Typically it can be used for initialization before the execution of the user pro
 Or, it can also be used for finalization.
 
 As a real example, the figure shown bellow illustrates the initialization of coarray variables in Fortran.
-The KEYWORD is "initcoarray" and 
+The KEYWORD is "initcoarray" and the following characters "
 
 ![Example of translation with initialization codes](https://github.com/omni-compiler/omni-compiler/wiki/images/omnitraverse_trans.png)
 
