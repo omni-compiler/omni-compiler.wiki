@@ -64,13 +64,14 @@ void xmp_traverse_keyword2() {
 ```
 
 ### 1.3 How to Use
-Omni_traverse is expected to be executed in the Omni XMP compiler between the compilation by the native compiler and execution of the linker. All **.o** and **.a** files that may contain any target procedures should be listed as IN_FILEs for
-omni_traverse. OUT_FILE should be added to the list of linkage.
+Omni_traverse is expected to be executed in the Omni XMP compiler between the compilation by the native compiler and execution of the linker. All **.o** and **.a** files that may contain any target procedures should be listed 
+as IN_FILEs for omni_traverse. OUT_FILE should be added to the list of linkage.
 
 Each procedure defined in OUT_FILE should be called somewhere in the execution program.
 As a real example, the figure shown bellow illustrates the initialization of coarray variables in Fortran.
 The KEYWORD is "coarrayinit" and 
 
+![Example of translation with initialization codes](https://github.com/omni-compiler/omni-compiler/wiki/images/omnitraverse_trans.pptx)
 
 The output code of omni_traverse 
 
