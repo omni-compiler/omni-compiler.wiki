@@ -64,23 +64,21 @@ void xmp_traverse_keyword2() {
 ```
 
 ### 1.3 How to Use
-Omni_traverse is expected to be executed in the Omni XMP compiler between the compilation by the native compiler and execution of the linker. All **.o** and **.a** files that may contain any target procedures should be listed 
-as IN_FILEs for omni_traverse. OUT_FILE should be added to the list of linkage.
+Omni_traverse is expected to be executed in the Omni XMP compiler after the compilation by the native compiler 
+and before the linking. All **.o** and **.a** files that may contain any target procedures should 
+be listed as IN_FILEs for omni_traverse. OUT_FILE should be added to the list of linkage.
 
-Each procedure defined in OUT_FILE should be called somewhere in the execution program.
+Translators can generate any target procedures whose common KEYWORD is corresponding to the same purpose.
+The procedure for each KEYWORD defined in OUT_FILE should be called somewhere in the execution program. 
+Typically it can be used for initialization before the execution of the user program.
+Or, it can also be used for finalization.
+
 As a real example, the figure shown bellow illustrates the initialization of coarray variables in Fortran.
-The KEYWORD is "coarrayinit" and 
+The KEYWORD is "initcoarray" and 
 
 ![Example of translation with initialization codes](https://github.com/omni-compiler/omni-compiler/wiki/images/omnitraverse_trans.png)
 
-The output code of omni_traverse 
 
-A KEYWORD should be reserved for each purpose of using omni_traverse. 
-
-Translators can generate any target procedures whose KEYWORD is named according to the purpose.
-
-Translators can generate any target procedures that should be executed before the execution of user program and 
-then 
 
 # 2. Function
 
@@ -89,10 +87,6 @@ generates the *caller* that calls all init-routines as an output file (2.2).
 Target routines are not called from anywhere in the user-defined program. 
 The caller is executed before the execution of user program and calls all target routines.
 
-Typically, a target routine can be an initialization function/subroutine which should be called before the
-execution of the user program.
-
-![Example of translation with initialization codes](https://github.com/omni-compiler/omni-compiler/wiki/images/omnitraverse_trans.png)
 
 # 3. Naming Convention
 ## 3.1 Name of init routine
