@@ -71,7 +71,7 @@ Each procedure defined in OUT_FILE should be called somewhere in the execution p
 As a real example, the figure shown bellow illustrates the initialization of coarray variables in Fortran.
 The KEYWORD is "coarrayinit" and 
 
-![Example of translation with initialization codes](https://github.com/omni-compiler/omni-compiler/wiki/images/omnitraverse_trans.pptx)
+![Example of translation with initialization codes](https://github.com/omni-compiler/omni-compiler/wiki/images/omnitraverse_trans.png)
 
 The output code of omni_traverse 
 
