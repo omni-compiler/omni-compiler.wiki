@@ -3,13 +3,20 @@
 
 ### 1.1 Usage
 ```
- ${INSTALL_DIR}/libexec/omni_traverse.sh {--F|--C} --prefix PREFIX --nm NM [ -o OUT_FILE ] IN_FILE...
+ ${INSTALL_DIR}/libexec/omni_traverse.sh arguments ...
 ```
-* --F _or_ --C           : selects whether the base language is Fortran or C.
-* --prefix **PREFIX**        : specifies the prefix character string that the names of target procedures commonly start with.
-* --nm **NM**                : specifies the name of nm(1) command to be used in the environment.
-* -o **OUT_FILE** (optional) : specifies the name of the output file or stdout if not specified.
-* **IN_FILE** (one or more)  : specifies the name of the input file that is an object (.o) or an archive (.a) to be linked.  
+Necessary arguments:
+* --F _or_ --C           : select whether the base language is Fortran or C
+* --prefix **PREFIX**        : specify the prefix character string that the names of target procedures commonly start with
+* --nm **NM**                : specify the name of nm(1) command to be used in the environment
+* **IN_FILE** (one or more)  : specify the name of the input file that is an object (.o) or an archive (.a) to be linked  
+
+Optional arguments:
+* --nm_opt             : specify options for nm(1) command
+* --sr                 : use special mangling rule for Hitachi SR
+* -o **OUT_FILE**            : specify the name of the output file or stdout if not specified
+* --verbose            : verbose mode for debugging
+* --help               : display the usage
 
 #### Examples of usage
 ```
@@ -86,12 +93,29 @@ Omni_traverse detects the names of initialization procedures and generates the c
 ![Example of translation with initialization codes](https://github.com/omni-compiler/omni-compiler/wiki/images/omnitraverse_trans.png)
 
 ## 2. Internal Design
+The source program is 235 lines of bash script (including comment lines).
 
-Omni_traverse searches names of all *target routines* appearing in the input files (2.1), then
-generates the *caller* that calls all init-routines as an output file (2.2).
-Target routines are not called from anywhere in the user-defined program. 
-The caller is executed before the execution of user program and calls all target routines.
+#### (1) Detect caller routine names
+Using nm(1) command or the alternative command for cross compiling, 
+the names of caller routines are listed.
+Condition:
+* The symbol is referred but undefined anywhere in the program.
+* The name matches PREFIX_traverse_* (e.g., xmpf_traverse_initcoarray)
 
+#### (2) Detect target procedure names
+Using nm(1) command or the alternative command for cross compiling, 
+the names of target procedures are listed.
+Condition:
+* The symbol is in the init section or in the text section.
+* The name matches PREFIX_traverse_*_?* (e.g., xmpf_traverse_initcoarray_foo)
+
+#### (3) Classify the target procedures by keywords
+The keywords (e.g., initcoarray) are detected from the names of caller routines (e.g., xmpf_traverse_initcoarray).
+And then the names of target procedures are divided by the corresponding keywords.
+
+#### (4) Generate the output file
+For each keyword, the caller function/subroutine, which is calling all corresponding target procedures,
+is generated in the output file.
 
 ## 3. Naming Convention
 ### 3.1 Name of init routine
