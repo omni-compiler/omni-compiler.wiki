@@ -3,10 +3,10 @@ This page and its links describe runtime interfaces, algorithms, and memo of the
 Before writing each page, please read [[template of specification]].
 
 ## Frontend/Backend
-- C-Frontend
-- F-Frontend
-- C-Backend
-- F-Backend
+- [[C-Frontend]]
+- [[F-Frontend]]
+- [[C-Backend]]
+- [[F-Backend]]
 
 ## Translator
 - Tips
