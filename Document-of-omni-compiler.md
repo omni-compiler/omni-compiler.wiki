@@ -9,11 +9,19 @@ Before writing each page, please read [[template of specification]].
 - F-Backend
 
 ## Translator
+- Tips
+    - [[Transformation of loop statement when the number of nodes is static]]
+    - [[Splitting when the node set is multidimensional at initialization]]
 
 ## C-Runtime (libxmp)
-- [[post/wait]]
-- [[coarray]]
 - [[gmove]]
+- [[reflect]]
+- [[bcast]]
+- [[reduction]]
+- [[barrier]]
+- [[coarray]]
+- [[post/wait]]
+- [[lock/unlock]]
 
 ## Misc
 - [[Build System]]
