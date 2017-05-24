@@ -11,7 +11,7 @@ Before writing each page, please read [[template of specification]].
 ## Translator
 - Tips
     - [[Transformation of loop statement when the number of nodes is static]]
-    - [[Splitting node set when the node set is multidimensional at initialization]]
+    - [[Splitting node set when the node set is multidimensional]]
 
 ## C-Runtime (libxmp)
 - [[gmove]]
