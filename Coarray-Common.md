@@ -1,43 +1,72 @@
 ## Contents
 Part 1. Object Interface Specifications（オブジェクト・インタフェース仕様）
-1. Runtime Resources and Environments
-2. Initialization and Finalization
-3. Declaration and Inquily of Coarray
-4. (De)allocation and (De)registration of Coarray
-5. PUT and GET Communications
-6. Argument Passing
-7. Image Control Statements
-8. Atomic and Collective Functions
-9. Inquire Functions
-10. Error Trap and Handling
+1. Initialization and Finalization
+2. Declaration and Inquily of Coarray
+3. (De)allocation and (De)registration of Coarray
+4. PUT and GET Communications
+5. Argument Passing
+6. Image Control Statements
+7. Atomic and Collective Functions
+8. Inquire Functions
+9. Error Trap and Handling
+10. Runtime Environment Variables
+11. Notes
 
 Part 2. Conversion Specifications（変換仕様）
 
 ***
 # Part 1. Object Interface Specifications
 
-## 1. Runtime Resources and Environments
+## 1.1 Initialization and Finalization
+```
+[C] void _XMP_coarray_init()
+[C] void _XMP_coarray_finalize()
+```
+NOTE: These are not called from the object but from the built-in procedure that are called just before and after the user program.
 
-## 2. Initialization and Finalization
+**[RS method]** A large size of memory is allocated and registered. The size can be changed with an environment variable as follows:
+> % XMP_ONESIDED_HEAP_SIZE=70M
 
-## 3. Declaration and Inquily of Coarray
+## 1.2 Declaration and Inquily of Coarray
 
-## 4. (De)allocation and (De)registration of Coarray
+### 1.2.1 Allocation of the memory pool [RS method]
+```
+[F] subroutine xmpf_coarray_malloc_pool
+```
+Allocate and reg
 
-## 5. PUT and GET Communications
+## 1.3 (De)allocation and (De)registration of Coarray
 
-## 6. Argument Passing
+## 1.4 PUT and GET Communications
 
-## 7. Image Control Statements
+## 1.5 Argument Passing
 
-## 8. Atomic and Collective Subroutines/Functions
+## 1.6 Image Control Statements
 
-## 9. Inquire Functions
+## 1.7 Atomic and Collective Subroutines/Functions
 
-## 10. Error Trap and Handling
-pending.
+## 1.8 Inquire Functions
 
+## 1.9 Error Trap and Handling
+pending
 
+## 1.10 Runtime Environment Variables
 
+## 1.11 Notes
 
+***
+
+# Part 2. Conversion Specifications（変換仕様）
+
+## 2.1 Initialization before Program Execution
+Omni translator converts user's main program into a subroutine called `xmpf_main`.
+The built-in main routine written in `xmpf_main.F90` executes initialization codes as shown bellow before the execution of `xmpf_main`.
+```
+      call xmpf_init_all_                !! contains execution of _XMP_coarray_init()
+
+      call xmpf_traverse_countcoarray
+      call xmpf_coarray_malloc_pool
+      call xmpf_traverse_initcoarray
+      call xmpf_sync_all_auto
+```
 
