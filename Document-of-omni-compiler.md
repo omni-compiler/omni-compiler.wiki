@@ -27,3 +27,4 @@ Before writing each page, please read [[template of specification]].
 - [[Build System]]
 - [[Compile Driver]]
     - [[omnitraverse]]
+- [Coarray Common](https://github.com/omni-compiler/omni-compiler/wiki/coarray_common)
