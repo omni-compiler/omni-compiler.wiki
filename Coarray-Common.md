@@ -27,28 +27,49 @@ NOTE: These are not called from the object but from the built-in procedure that 
 **[RS method]** A large size of memory is allocated and registered. The size can be changed with an environment variable as follows:
 > % XMP_ONESIDED_HEAP_SIZE=70M
 
-## 1.2 Declaration and Inquily of Coarray
 
-### Getting the total size of static coarrays [RS method]
+## 1.2 Allocation and Registration of Static Coarrays
+
+### 1.2.1 Getting the total size of static coarrays **[RS method]**
 ```
 [F] subroutine xmpf_coarray_count_size(count, element)
     integer, intent(in) :: count, element
 [C] void xmpf_coarray_count_size(size_t count, size_t element)
 ```
 Adds the input size `count * element` to the size of the memory pool.
-This subroutine/function should be called before the program execution for every static coarray in the program.
+This subroutine/function should be called for every static coarray in the whole program.
 
-### Allocation of the memory pool [RS method]
-`libxmpf/src/xmpf_coarray_alloc.c`
+### 1.2.2 Allocation of the memory pool
 ```
 [F] subroutine xmpf_coarray_malloc_pool()
 [C] void xmp_coarray_malloc_pool()
 ```
 Allocates the memory pool and registers it to the communication library.
-This subroutine/function should be called once in the program before the program execution.
-The size of the memory pool is using `XMPF_get_localBufSize()`,
+This subroutine/function should be called once in the program before execution of the program.
+The size of the memory pool is the total of the following data sizes:
+* **[RS method]** the total size of the static coarrays, that was added up by calling `xmpf_coarray_count_size`, 
+* the size of the static local buffer for one-side communication, and
+* the size of the control data.
 
-Allocate and reg
+### 1.2.3 Allocation and registration of static coarrays
+**[RS method]** **[RA method]**
+```
+[F] subroutine xmpf_coarray_alloc_static(descptr, addr, count, element, namelen, name)
+    integer(kind=8), intent(out) :: descptr
+    integer(kind=8), intent(out) :: addr
+    integer, intent(in) :: count, element
+    integer, intent(in) :: namelen
+    character(len=*), intent(in) :: name
+[C] void xmp_coarray_alloc_static(void *descptr, char *addr, size_t count, size_t element, size_t namelen, char *name)
+```
+**[RS method]**
+Shares the size `count * element` from the memory pool for the coarray, and returns `addr` (the local address) and `descptr` (the address of the internal information).
+
+**[RA method]**
+Allocates the coarray object with the size `count * element`, registers it to the communication library, and returns `addr` (the local address) and `descptr` (the address of the internal information).
+
+`name` (the name of the coarray variable) and `namelen` (the string length of `name`) are recorded only for debugging mssage.
+
 
 ## 1.3 (De)allocation and (De)registration of Coarray
 
