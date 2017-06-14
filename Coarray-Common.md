@@ -29,10 +29,25 @@ NOTE: These are not called from the object but from the built-in procedure that 
 
 ## 1.2 Declaration and Inquily of Coarray
 
-### 1.2.1 Allocation of the memory pool [RS method]
+### Getting the total size of static coarrays [RS method]
 ```
-[F] subroutine xmpf_coarray_malloc_pool
+[F] subroutine xmpf_coarray_count_size(count, element)
+    integer, intent(in) :: count, element
+[C] void xmpf_coarray_count_size(size_t count, size_t element)
 ```
+Adds the input size `count * element` to the size of the memory pool.
+This subroutine/function should be called before the program execution for every static coarray in the program.
+
+### Allocation of the memory pool [RS method]
+`libxmpf/src/xmpf_coarray_alloc.c`
+```
+[F] subroutine xmpf_coarray_malloc_pool()
+[C] void xmp_coarray_malloc_pool()
+```
+Allocates the memory pool and registers it to the communication library.
+This subroutine/function should be called once in the program before the program execution.
+The size of the memory pool is using `XMPF_get_localBufSize()`,
+
 Allocate and reg
 
 ## 1.3 (De)allocation and (De)registration of Coarray
