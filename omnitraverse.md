@@ -1,3 +1,5 @@
+/Users/mnakao/Desktop/スクリーンショット 2017-06-15 14.09.48.png
+
 ## 1. External Design
 **omni_traverse.sh** is a bash script which is called from the driver just before calling the linker.
 
@@ -137,5 +139,4 @@ each of which may contain underscore characters. Therefore, the name of PROCNAME
      xmpf_traverse_initcoarray_[[m1]<module_name>]_[[m2]<external_proc_name>]_[m3]<internal_proc_name>
 ```
 Where, m1, m2 and m3 are the number of underscores that each name contains if any.
-
 
