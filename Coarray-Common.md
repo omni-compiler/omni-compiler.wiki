@@ -75,6 +75,7 @@ RESTRICTION
 DESCRIPTION
 * This subroutine/function should be called once in the program before execution of the program.
 * The size of the memory pool is the total of the following data sizes:
+
 ** [RS method] [RA method] the total size of the static coarrays, that was added up by calling `xmpf_coarray_count_size`, 
 ** the size of the static local buffer for one-side communication, and
 ** the size of the control data.
