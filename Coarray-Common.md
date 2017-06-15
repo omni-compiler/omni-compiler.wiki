@@ -139,11 +139,11 @@ TBA
 
 ***
 
-# Chapter 2. Conversion Specifications（変換仕様）
+# Chapter 2. Conversion Specifications
 
 ## 2.1 Overview
 
-
+![An Example of Coarray Allocation](https://github.com/omni-compiler/omni-compiler/wiki/Coarray-Common/images/CoarrayAllocation.png)
 
 ## 2.2 Initialization before Program Execution
 Omni translator converts user's main program into a subroutine called `xmpf_main`.
