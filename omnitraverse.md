@@ -1,5 +1,3 @@
-/Users/mnakao/Desktop/スクリーンショット 2017-06-15 14.09.48.png
-
 ## 1. External Design
 **omni_traverse.sh** is a bash script which is called from the driver just before calling the linker.
 
