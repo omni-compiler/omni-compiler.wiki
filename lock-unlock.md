@@ -13,7 +13,7 @@ A simple example of a lock/unlock action is as follows:
 1. The lock construct makes "lock-object" locked.
 2. A node waits at the lock construct until the "lock-object" is unlocked by a different node. 
 
-[[https://github.com/omni-compiler/omni-compiler/wiki/images/lock-unlock.png]]
+[[https://github.com/omni-compiler/omni-compiler/wiki/images/lock-unlock-flow.png]]
 
 ## Internal design
 ### Important structures
