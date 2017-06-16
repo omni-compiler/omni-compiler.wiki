@@ -26,6 +26,8 @@ Over MPI-3, RS method is currently adopted and other methods are also candidates
 
 ![Example of Coarray Conversion](./images/CoarrayConversion.png)
 
+[Features of three methods](./images/MethodFeatures.png)
+
 
 ## 2. Initialization before Program Execution
 Omni translator converts user's main program into a subroutine called `xmpf_main`.
