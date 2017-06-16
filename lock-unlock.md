@@ -34,15 +34,16 @@ Note that the lock-unlock directives are implemented by only GASNet.
 * The list is a circular queue, when the list is full, the process creates a bigger list, and copies the existing lock requests in the old list to the bigger one.
 
 ### lock directive
-1. Whether the lock-object is already locked or not ?
-2. The request node is registered to the list.
-3. Do spin-wait until an unlock request comes.
-4. Make the lock-object locked.
+1. Check whether the lock-object is already locked or not ?
+2. If the list is full of lock requests,
+3. bigger list is rebuilt
+4. The request node is registered to the list.
+5. Do spin-wait until an unlock request comes.
+5. Make the lock-object locked.
 
 ## Related files
-* xmp_post_wait.c : This file defines wrapper functions. These functions call post/wait functions by using GASNet or Fujitsu RDMA
-    * xmp_gasnet_post_wait.c : Implementation of GASNet
-    * xmp_fjrdma_post_wait.c : Implementation of Fujitsu RDMA
+* xmp_lock_unlock.c : This file defines wrapper functions. These functions call post/wait functions by using GASNet
+    * xmp_lock_unlock_gasnet.c : Implementation of GASNet
 
 ## Runtime Interface
 [[Runtime of post/wait]]
