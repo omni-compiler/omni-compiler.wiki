@@ -31,7 +31,7 @@ Note that the lock-unlock directives are implemented by only GASNet.
 * The structure "xmp_lock_t" has a list of nodes that issue lock requests.
 * The list is a circular queue, when the list is full, the process creates a bigger list, and copies the existing lock requests in the old list to the bigger one.
 
-### lock/unlock directives
+### Action of lock directive
 
 [[https://github.com/omni-compiler/omni-compiler/wiki/images/lock-unlock-flow.png]]
 1. Check whether the lock-object is already locked or not ?
