@@ -27,4 +27,8 @@ Before writing each page, please read [[template of specification]].
 - [[Build System]]
 - [[Compile Driver]]
     - [[omnitraverse]]
-- [[Coarray Common]] (temporary)
+
+## Temporary
+- [[Coarray Object Interface]]
+- [[Coarray Conversion Specification]]
+
