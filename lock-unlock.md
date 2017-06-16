@@ -10,31 +10,28 @@
 ## External design
 A simple example of a lock/unlock action is as follows:
 
-1. In the "#pragma lock" directive, all processes except for process X issue a lock request to process X. Process X waits until a status is "unlocked" if the status of the lock object is "locked".
-3. In the "#pragma unlock" directive, all processes except for process X issue a unlock request to process X.
-4. Process X passes through the "#pragma lock" and "#pragma unlock" directives.
+1. The lock construct makes "lock-object" locked.
+2. A node waits at the lock construct until the "lock-object" is unlocked by a different node. 
 
-
-[[https://github.com/omni-compiler/omni-compiler/wiki/images/post-wait.png]]
+[[https://github.com/omni-compiler/omni-compiler/wiki/images/lock-unlock.png]]
 
 ## Internal design
 ### Important structures
-In order to implement the post-wait directives, the following two structures are used.
+In order to implement the lock-unlock directives, the following two structures are used.
+Note that the lock-unlock directives are implemented by only GASNet.
 ```
- /* postreq = post request */
- typedef struct _XMP_postreq_info{
-   int node;
-   int tag;
- } _XMP_postreq_info_t;
- 
- typedef struct _XMP_postreq{
-   _XMP_postreq_info_t *table;   /**< Table for post requests */
-   int                 num;      /**< How many post requests are in table */
-   int                 max_size; /**< Max size of table */
- } _XMP_postreq_t;
+ typedef struct xmp_lock{
+   _Bool  islocked;
+   void   *hsl;           /* the data type is gasnet_hsl_t defined in gasnet.h */
+   int    wait_size;      /* How many elements in wait_list */
+   int    wait_head;      /* Index for next dequeue */
+   int    wait_tail;      /* Index for next enqueue */
+   int    *wait_list;     /* Circular queue of waiting threads */
+ } xmp_lock_t;
+ typedef xmp_lock_t xmp_gasnet_lock_t;
 ```
-* The "table" in the structure "_XMP_postreq_t" saves post requests issued by other nodes
-* When the "table" is full of post requests, the process creates a bigger table, and copies the existing post requests in the "table" to the bigger one
+* The structure "xmp_lock_t" has a list of nodes that issue lock requests.
+* The list is a circular queue, when the list is full, the process creates a bigger list, and copies the existing lock requests in the old list to the bigger one.
 
 ### post directive
 
