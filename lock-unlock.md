@@ -46,16 +46,11 @@ Note that the lock-unlock directives are implemented by only GASNet.
     * xmp_lock_unlock_gasnet.c : Implementation of GASNet
 
 ## Runtime Interface
-[[Runtime of post/wait]]
-
-## Limitation
-* In the implementation by using Fujitsu RDMA, integer value of "tag" must be 0 <= "tag" <= 14
+[[Runtime of lock/unlock]]
 
 ## Memo
 * These implementations are referred to the lock/unlock algorithm of the Berkeley UPC
-* Fujitsu RDMA allows users to select four NICs
-    * Two of them are used in the implementation of coarray, the others are used in the implementation of post/wait
 
 # #Not implemented
-* Implementation by using MPI
+* Implementation by using MPI and FJRDMA
 * Collaboration with task/tasks directives
