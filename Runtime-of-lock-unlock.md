@@ -28,6 +28,7 @@ Called function depends on number of dimensions of "lock-object".
 ```
  void _XMP_unlock_1(_XMP_coarray_t* c, const unsigned int offset, const unsigned int e0)
  void _XMP_unlock_2(_XMP_coarray_t* c, const unsigned int offset, const unsigned int e0, const unsigned int e1)
+   ...
  void _XMP_unlock_7(_XMP_coarray_t* c, const unsigned int offset, const unsigned int e0, const unsigned int e1,
                    const unsigned int e2, const unsigned int e3, const unsigned int e4, const unsigned int e5,
                    const unsigned int e6)
