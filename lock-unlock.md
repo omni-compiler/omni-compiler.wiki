@@ -10,7 +10,7 @@
 ## External design
 A simple example of a lock/unlock action is as follows:
 
-1. The lock construct makes "lock-object" locked.
+1. The lock construct makes "lock-object" locked which another node has.
 2. A node waits at the lock construct until the "lock-object" is unlocked by a different node. 
 
 ## Internal design
