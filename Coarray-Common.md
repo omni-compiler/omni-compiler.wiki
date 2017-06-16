@@ -75,11 +75,9 @@ RESTRICTION
 DESCRIPTION
 * This subroutine/function should be called once in the program before execution of the program.
 * The size of the memory pool is the total of the following data sizes:
-
-** [RS method] [RA method] the total size of the static coarrays, that was added up by calling `xmpf_coarray_count_size`, 
-** the size of the static local buffer for one-side communication, and
-** the size of the control data.
-
+ 1. [RS method] [RA method] the total size of the static coarrays, that was added up by calling `xmpf_coarray_count_size`, 
+ 2. the size of the static local buffer for one-side communication, and
+ 3. the size of the system work area.
 
 ### 1.1.3 Allocation and registration of static coarrays [RS method] [RA method]
 ```
@@ -110,6 +108,43 @@ DESCRIPTION
 
 NOTE
 * While argument `addr` of `coarray_alloc_static` is intent(out) and the value is defined in the XMP runtime library, that of `coarray_regmem_static` is intent(in) and the value is defined in the Fortran/C system.
+
+### 1.1.5 Set information for coarray object
+```
+[F] subroutine xmpf_coarray_set_corank(descptr, corank)
+    integer(kind=8), intent(in) :: descptr
+    integer, intent(in) :: corank
+[C] xmp_coarray_set_corank(void *descptr, int corank)
+```
+* sets `corank` (number of codimensions) of the coarray that is corresponding to the descriptor `descptr`.
+
+```
+[F] subroutine xmpf_coarray_set_codim(descptr, dim, lbound, ubound)
+    integer(kind=8), intent(in) :: descptr
+    integer, intent(in) :: dim, lbound, ubound
+[C] xmpf_coarray_set_codim(void *descptr, int dim, int lbound, int ubound)
+```
+* sets `lbound` (lower bound) and `ubound` (upper bound) of the `dim`-th codimension for the coarray that corresponding to the descriptor `descptr`. The number of codimensions starts from 0 (0 <= `dim` < corank).
+
+DESCRICTION
+* For the last codimension, i.e., if `dim` is corank - 1, the value of `ubound` is egnored.
+
+RESTRICTION
+* This subroutine/function must be called after calling `coaray_set_corank` (shown above).
+
+```
+[F] subroutine xmpf_coarray_set_varname(descptr, namelen, name)
+    integer(kind=8), intent(in) :: descptr
+    integer, intent(in) :: namelen
+    character(len=*), intent(in) :: name
+```
+* sets the name of the coarray variable (`name`) and the string length of the name (`namelen`) for the coarray corresponding to the descriptor (`descptr`).
+
+NOTE
+* Call of the subroutine/function is optional. The name is used only for the message output and debugging.
+
+RESTRICTION
+* This subroutine/function must be called after calling `coaray_set_corank` (shown above).
 
 ***
 
