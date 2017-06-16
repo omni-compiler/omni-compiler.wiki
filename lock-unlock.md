@@ -1,20 +1,15 @@
 ## Syntax
-* post
 ```
- [F] !$xmp post ( nodes-ref, tag )
- [C] #pragma xmp post ( nodes-ref, tag )
-```
-
-* wait
-```
- [F] !$xmp wait [( nodes-ref [, tag] )]
- [C] #pragma xmp wait [( nodes-ref [, tag] )]
+ [C] #include <xmp.h>
+ [C] xmp_lock_t lock-object [, lock-object]...
+ [C] #pragma xmp lock ( lock-object ) [acquired_lock (success)][stat ( status )]
+ [C] #pragma xmp unlock ( lock-object ) [stat( status )]
 ```
 
 ## External design
-A simple example of a post/wait action is as follows:
+A simple example of a lock/unlock action is as follows:
 
-1. Process A issues a wait request and enters a spin-wait loop with polling
+1. Process A issues a lock request and enters a spin-wait loop with polling
 2. Process B issues a post request to process A
 3. When process A receives the post request from process B, process A escapes from the spin-wait loop
 
