@@ -15,13 +15,17 @@ Before writing each page, please read [[template of specification]].
 
 ## C-Runtime (libxmp)
 - [[gmove]]
-- [[reflect]]
+- [[shadow/reflect]]
 - [[bcast]]
 - [[reduction]]
 - [[barrier]]
 - [[coarray]]
 - [[post/wait]]
 - [[lock/unlock]]
+
+## F-Runtime (libxmpf)
+
+## OpenACC-Runtime (libacc)
 
 ## Misc
 - [[Build System]]
@@ -31,4 +35,3 @@ Before writing each page, please read [[template of specification]].
 ## Temporary
 - [[Coarray Object Interface]]
 - [Coarray Conversion Specification](Coarray-Conversion-Spec)
-
