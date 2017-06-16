@@ -22,9 +22,9 @@ Over FJ-RDMA, RA and CA methods are adopted; RA method is the default and CA met
 Over MPI-3, RS method is currently adopted and other methods are also candidates.
 
 #### Example
-![Example of Coarray Allocation](CoarrayAllocation)
+![Example of Coarray Allocation](CoarrayAllocation.png)
 
-![Example of Coarray Conversion](CoarrayConversion)
+![Example of Coarray Conversion](CoarrayConversion.png)
 
 
 ## 2. Initialization before Program Execution
