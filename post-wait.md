@@ -77,6 +77,6 @@ In order to implement the post-wait directives, the following two structures are
 * Fujitsu RDMA allows users to select four NICs
     * Two of them are used in the implementation of coarray, the others are used in the implementation of post/wait
 
-# #Not implemented
+## Not implemented
 * Implementation by using MPI
 * Collaboration with task/tasks directives
