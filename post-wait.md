@@ -63,8 +63,8 @@ In order to implement the post-wait directives, the following two structures are
 
 ## Related files
 * xmp_post_wait.c : This file defines wrapper functions. These functions call post/wait functions by using GASNet or Fujitsu RDMA
-    * xmp_gasnet_post_wait.c : Implementation of GASNet
-    * xmp_fjrdma_post_wait.c : Implementation of Fujitsu RDMA
+    * xmp_post_wait_gasnet.c : Implementation of GASNet
+    * xmp_post_wait_fjrdma.c : Implementation of Fujitsu RDMA
 
 ## Runtime Interface
 [[Runtime of post/wait]]
