@@ -10,8 +10,7 @@
 ## External design
 A simple example of a lock/unlock action is as follows:
 
-1. In the "#pragma lock" directive, all processes except for process X issue a lock request to process X.
-2. In the "#pragma lock" directive, process X waits until a status is "unlocked" if the status of the lock object is "locked".
+1. In the "#pragma lock" directive, all processes except for process X issue a lock request to process X. Process X waits until a status is "unlocked" if the status of the lock object is "locked".
 3. In the "#pragma unlock" directive, all processes except for process X issue a unlock request to process X.
 4. Process X passes through the "#pragma lock" and "#pragma unlock" directives.
 
