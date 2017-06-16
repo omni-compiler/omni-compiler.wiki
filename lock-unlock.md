@@ -2,6 +2,7 @@
 ```
  #include <xmp.h>
  xmp_lock_t lock-object [, lock-object]...
+ ...
  #pragma xmp lock ( lock-object ) [acquired_lock (success)][stat ( status )]
  #pragma xmp unlock ( lock-object ) [stat( status )]
 ```
