@@ -10,9 +10,11 @@
 ## External design
 A simple example of a lock/unlock action is as follows:
 
-1. Process A issues a lock request and enters a spin-wait loop with polling
-2. Process B issues a post request to process A
-3. When process A receives the post request from process B, process A escapes from the spin-wait loop
+1. In the "#pragma lock" directive, all processes except for process X issue a lock request to process X.
+2. In the "#pragma lock" directive, process X waits until a status is "unlocked" if the status of the lock object is "locked".
+3. In the "#pragma unlock" directive, all processes except for process X issue a unlock request to process X.
+4. Process X passes through the "#pragma lock" and "#pragma unlock" directives.
+
 
 [[https://github.com/omni-compiler/omni-compiler/wiki/images/post-wait.png]]
 
