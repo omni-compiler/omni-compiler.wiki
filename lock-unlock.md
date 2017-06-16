@@ -51,6 +51,6 @@ Note that the lock-unlock directives are implemented by only GASNet.
 ## Memo
 * These implementations are referred to the lock/unlock algorithm of the Berkeley UPC
 
-# #Not implemented
+## Not implemented
 * Implementation by using MPI and FJRDMA
 * Collaboration with task/tasks directives
