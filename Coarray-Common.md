@@ -1,8 +1,8 @@
 ## Contents
 Chapter 1. Object Interface Specifications（オブジェクト・インタフェース仕様）
-1. Initialization and Finalization
-2. Declaration and Inquily of Coarray
-3. (De)allocation and (De)registration of Coarray
+1. Allocation and Registration of Static Coarray
+2. Setting and Inquiry of Coarray Attributes
+3. (De)allocation and (De)registration of Allocatable Coarray
 4. PUT and GET Communications
 5. Argument Passing
 6. Image Control Statements
@@ -19,7 +19,7 @@ Chapter 2. Conversion Specifications（変換仕様）
 
 ***
 
-## 1.1 Allocation and Registration of Static Coarrays
+## 1.1 Allocation and Registration of Static Coarray
 
 Three methods of the memory management are used selectively.
 Over GASNet, only RS method is adopted because `gasnet_malloc` cannot be used more than once.
@@ -40,12 +40,12 @@ Subroutines/functions should be called before execution of the program in this o
 1. `coarray_count_size` for all static coarrays (1.1.1)
 2. `coarray_malloc_pool` (1.1.2)
 3. `coarray_alloc_static` for all static coarrays (1.1.3)
-4. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (1.1.5)
+4. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (1.2)
 
 * [CA method]
 1. `coarray_malloc_pool` (1.1.2)
 2. `coarray_regmem_static` for all static coarrays (1.1.4)
-3. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (1.1.5)
+3. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (1.2)
 
 
 ### 1.1.1 Summing up sizes of static coarrays [RS method] [RA method]
@@ -109,20 +109,23 @@ DESCRIPTION
 NOTE
 * While argument `addr` of `coarray_alloc_static` is intent(out) and the value is defined in the XMP runtime library, that of `coarray_regmem_static` is intent(in) and the value is defined in the Fortran/C system.
 
-### 1.1.5 Set information for coarray object
+## 1.2 Setting and Inquiry of Coarray Attributes
+
+### 1.2.1 Setting corank
 ```
 [F] subroutine xmpf_coarray_set_corank(descptr, corank)
     integer(kind=8), intent(in) :: descptr
     integer, intent(in) :: corank
-[C] xmp_coarray_set_corank(void *descptr, int corank)
+[C] void xmp_coarray_set_corank(void *descptr, int corank)
 ```
 * sets `corank` (number of codimensions) of the coarray that is corresponding to the descriptor `descptr`.
 
+### 1.2.2 Setting codimension
 ```
 [F] subroutine xmpf_coarray_set_codim(descptr, dim, lbound, ubound)
     integer(kind=8), intent(in) :: descptr
     integer, intent(in) :: dim, lbound, ubound
-[C] xmpf_coarray_set_codim(void *descptr, int dim, int lbound, int ubound)
+[C] void xmpf_coarray_set_codim(void *descptr, int dim, int lbound, int ubound)
 ```
 * sets `lbound` (lower bound) and `ubound` (upper bound) of the `dim`-th codimension for the coarray that corresponding to the descriptor `descptr`. The number of codimensions starts from 0 (0 <= `dim` < corank).
 
@@ -132,11 +135,13 @@ DESCRICTION
 RESTRICTION
 * This subroutine/function must be called after calling `coaray_set_corank` (shown above).
 
+### 1.2.3 Setting variable name
 ```
 [F] subroutine xmpf_coarray_set_varname(descptr, namelen, name)
     integer(kind=8), intent(in) :: descptr
     integer, intent(in) :: namelen
     character(len=*), intent(in) :: name
+[C] void subroutine xmpf_coarray_set_varname(descptr, namelen, name)
 ```
 * sets the name of the coarray variable (`name`) and the string length of the name (`namelen`) for the coarray corresponding to the descriptor (`descptr`).
 
@@ -145,6 +150,7 @@ NOTE
 
 RESTRICTION
 * This subroutine/function must be called after calling `coaray_set_corank` (shown above).
+
 
 ***
 
