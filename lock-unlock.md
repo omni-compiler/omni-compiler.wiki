@@ -13,8 +13,6 @@ A simple example of a lock/unlock action is as follows:
 1. The lock construct makes "lock-object" locked.
 2. A node waits at the lock construct until the "lock-object" is unlocked by a different node. 
 
-[[https://github.com/omni-compiler/omni-compiler/wiki/images/lock-unlock-flow.png]]
-
 ## Internal design
 ### Important structures
 In order to implement the lock-unlock directives, the following two structures are used.
@@ -33,7 +31,9 @@ Note that the lock-unlock directives are implemented by only GASNet.
 * The structure "xmp_lock_t" has a list of nodes that issue lock requests.
 * The list is a circular queue, when the list is full, the process creates a bigger list, and copies the existing lock requests in the old list to the bigger one.
 
-### lock directive
+### lock/unlock directives
+
+[[https://github.com/omni-compiler/omni-compiler/wiki/images/lock-unlock-flow.png]]
 1. Check whether the lock-object is already locked or not ?
 2. If the list is full of lock requests,
 3. bigger list is rebuilt
