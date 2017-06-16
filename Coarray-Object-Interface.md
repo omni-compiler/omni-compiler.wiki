@@ -12,14 +12,14 @@ Chapter 1. Object Interface Specifications（オブジェクト・インタフ�
 10. Runtime Environment Variables
 11. Notes
 
-Chapter 2. Conversion Specifications（変換仕様）
+Chapter 2. Conversion Specifications（変換仕様） --> [[Coarray-Conversion-Spec]]
 
 ***
 # Chapter 1. Object Interface Specifications
 
 ***
 
-## 1.1 Allocation and Registration of Static Coarray
+## 1. Allocation and Registration of Static Coarray
 
 Three methods of the memory management are used selectively.
 Over GASNet, only RS method is adopted because `gasnet_malloc` cannot be used more than once.
@@ -37,18 +37,18 @@ NOTE
 Subroutines/functions should be called before execution of the program in this order:
 
 * [RS method] [RA method]
-1. `coarray_count_size` for all static coarrays (1.1.1)
-2. `coarray_malloc_pool` (1.1.2)
-3. `coarray_alloc_static` for all static coarrays (1.1.3)
-4. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (1.2)
+1. `coarray_count_size` for all static coarrays (1.1)
+2. `coarray_malloc_pool` (1.2)
+3. `coarray_alloc_static` for all static coarrays (1.3)
+4. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (2.1, 2.2)
 
 * [CA method]
-1. `coarray_malloc_pool` (1.1.2)
-2. `coarray_regmem_static` for all static coarrays (1.1.4)
-3. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (1.2)
+1. `coarray_malloc_pool` (1.2)
+2. `coarray_regmem_static` for all static coarrays (1.4)
+3. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (2.1, 2.2)
 
 
-### 1.1.1 Summing up sizes of static coarrays [RS method] [RA method]
+### 1.1 Summing up sizes of static coarrays [RS method] [RA method]
 ```
 [F] subroutine xmpf_coarray_count_size(count, element)
     integer, intent(in) :: count, element
@@ -64,7 +64,7 @@ RESTRICTION
 * The size of the memory pool must be the same in the all images.
 
 
-### 1.1.2 Reservation of the memory pool
+### 1.2 Reservation of the memory pool
 ```
 [F] subroutine xmpf_coarray_malloc_pool()
 [C] void xmp_coarray_malloc_pool()
@@ -79,7 +79,7 @@ DESCRIPTION
  2. the size of the static local buffer for one-side communication, and
  3. the size of the system work area.
 
-### 1.1.3 Allocation and registration of static coarrays [RS method] [RA method]
+### 1.3 Allocation and registration of static coarrays [RS method] [RA method]
 ```
 [F] subroutine xmpf_coarray_alloc_static(descptr, addr, count, element, namelen, name)
     integer(kind=8), intent(out) :: descptr
@@ -93,7 +93,7 @@ DESCRIPTION
 * [RA method] If the size `count * element` is not larger than the threshold, shares the size of storage from the memory pool for the coarray. Else, allocates the size for the coarray and registers it to the communication library. And returns `addr` (the local address) and `descptr` (the address of the chunk information corresponding to the coarray).
 * `name` (the name of the coarray variable) and `namelen` (the string length of `name`) are recorded in the internal information and used only for diagnostic message output.
 
-### 1.1.4 Registration of static coarrays [CA method]
+### 1.4 Registration of static coarrays [CA method]
 ```
 [F] subroutine xmpf_coarray_regmem_static(descptr, addr, count, element, namelen, name)
     integer(kind=8), intent(out) :: descptr
@@ -109,9 +109,9 @@ DESCRIPTION
 NOTE
 * While argument `addr` of `coarray_alloc_static` is intent(out) and the value is defined in the XMP runtime library, that of `coarray_regmem_static` is intent(in) and the value is defined in the Fortran/C system.
 
-## 1.2 Setting and Inquiry of Coarray Attributes
+## 2. Setting and Inquiry of Coarray Attributes
 
-### 1.2.1 Setting corank
+### 2.1 Setting corank
 ```
 [F] subroutine xmpf_coarray_set_corank(descptr, corank)
     integer(kind=8), intent(in) :: descptr
@@ -120,7 +120,7 @@ NOTE
 ```
 * sets `corank` (number of codimensions) of the coarray that is corresponding to the descriptor `descptr`.
 
-### 1.2.2 Setting codimension
+### 2.2 Setting codimension
 ```
 [F] subroutine xmpf_coarray_set_codim(descptr, dim, lbound, ubound)
     integer(kind=8), intent(in) :: descptr
@@ -135,7 +135,7 @@ DESCRICTION
 RESTRICTION
 * This subroutine/function must be called after calling `coaray_set_corank` (shown above).
 
-### 1.2.3 Setting variable name
+### 2.3 Setting variable name
 ```
 [F] subroutine xmpf_coarray_set_varname(descptr, namelen, name)
     integer(kind=8), intent(in) :: descptr
@@ -154,52 +154,29 @@ RESTRICTION
 
 ***
 
-## 1.2 (De)allocation and (De)registration of Coarray
+## 3. (De)allocation and (De)registration of Allocatable Coarray
 TBA
 
-## 1.3 PUT and GET Communications
+## 4. PUT and GET Communications
 TBA
 
-## 1.4 Argument Passing
+## 5. Argument Passing
 TBA
 
-## 1.5 Image Control Statements
+## 6. Image Control Statements
 TBA
 
-## 1.6 Atomic and Collective Subroutines/Functions
+## 7. Atomic and Collective Subroutines/Functions
 TBA
 
-## 1.7 Inquire Functions
+## 8. Inquire Functions
 TBA
 
-## 1.8 Error Trap and Handling
+## 9. Error Trap and Handling
 not supported yet.
 
-## 1.9 Runtime Environment Variables
+## 10. Runtime Environment Variables
 TBA
 
 ***
 
-# Chapter 2. Conversion Specifications
-
-## 2.1 Overview
-
-![Example of Coarray Allocation](https://raw.githubusercontent.com/wiki/omni-compiler/omni-compiler/images/CoarrayAllocation.png)
-
-![Example of Coarray Conversion](https://raw.githubusercontent.com/wiki/omni-compiler/omni-compiler/images/CoarrayConversion.png)
-
-
-## 2.2 Initialization before Program Execution
-Omni translator converts user's main program into a subroutine called `xmpf_main`.
-The built-in main routine written in `xmpf_main.F90` executes initialization codes as shown bellow before the execution of `xmpf_main`.
-```
-      call xmpf_init_all_                !! contains allocation of the memory pool [RS] [RA]
-
-      call xmpf_traverse_countcoarray    !! calls coarray_count_size() for all static coarrays to get the size of the pool
-      call xmpf_coarray_malloc_pool      !! allocates the memory pool
-      call xmpf_traverse_initcoarray     !! calls coarray_alloc_static() [RS][RA] or coarray_regmem_static() [CA]
-      call xmpf_sync_all_auto
-```
-
-
-***
