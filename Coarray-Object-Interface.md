@@ -21,19 +21,6 @@ Chapter 2. Conversion Specifications（変換仕様） --> [[Coarray-Conversion-
 
 ## 1. Allocation and Registration of Static Coarray
 
-Three methods of the memory management are used selectively.
-Over GASNet, only RS method is adopted because `gasnet_malloc` cannot be used more than once.
-Over FJ-RDMA, RA and CA methods are adopted; RA method is the default and CA method can be chosen by a hidden compile-time option. 
-Over MPI-3, RS method is currently adopted and other methods are also candidates.
-
-* **The Runtime Sharing Method (RS method)** allocates and registers the heap memory for one-sided communication (called One-sided Heap) at the initialization phase before the program execution in order to be shared with all static and allocatable coarrays.
-* **The Runtime Allocation Method (RA method)** allocates and registers static coarrays before the program execution and allocatable coarrays at runtime.
-* **The Compiler Allocation Method (CA method)** allocates all coarray objects by the Fortran system (at compile time or at runtime) and the address is passed to the XMP library to be registered.
-
-NOTE
-* [RS method] The size of One-sided Heap can be changed with the environment variable (`XMP_ONESIDED_HEAP_SIZE`). For example:
-> % XMP_ONESIDED_HEAP_SIZE=70M
-
 Subroutines/functions should be called before execution of the program in this order:
 
 * [RS method] [RA method]
@@ -69,15 +56,19 @@ RESTRICTION
 [F] subroutine xmpf_coarray_malloc_pool()
 [C] void xmp_coarray_malloc_pool()
 ```
-* [RS method] Shares the memory pool from One-sided Heap.
+* [RS method] Shares the memory pool from One-sided Comm. Heap.
 * [RA method] [CA method] Allocates the memory pool and registers it to the communication library.
 
 DESCRIPTION
 * This subroutine/function should be called once in the program before execution of the program.
 * The size of the memory pool is the total of the following data sizes:
- 1. [RS method] [RA method] the total size of the static coarrays, that was added up by calling `xmpf_coarray_count_size`, 
+ 1. [RS method] [RA method] the total size of the static coarrays, 
  2. the size of the static local buffer for one-side communication, and
  3. the size of the system work area.
+
+NOTE
+* [RS method] The size of One-sided Comm. Heap can be adjusted with the environment variable `XMP_ONESIDED_HEAP_SIZE`. For example:
+> % XMP_ONESIDED_HEAP_SIZE=70M
 
 ### 1.3 Allocation and registration of static coarrays [RS method] [RA method]
 ```
@@ -89,7 +80,7 @@ DESCRIPTION
     character(len=*), intent(in) :: name
 [C] void xmp_coarray_alloc_static(void *descptr, char *addr, size_t count, size_t element, size_t namelen, char *name)
 ```
-* [RS method] If the size `count * element` is not larger than the threshold, shares the size of storage from the memory pool for the coarray. Else, shares the size of storage from One-sided Heap for the coarray. And returns `addr` (the allocated local address) and `descptr` (the address of the chunk information corresponding to the coarray).
+* [RS method] If the size `count * element` is not larger than the threshold, shares the size of storage from the memory pool for the coarray. Else, shares the size of storage from One-sided Comm. Heap for the coarray. And returns `addr` (the allocated local address) and `descptr` (the address of the chunk information corresponding to the coarray).
 * [RA method] If the size `count * element` is not larger than the threshold, shares the size of storage from the memory pool for the coarray. Else, allocates the size for the coarray and registers it to the communication library. And returns `addr` (the local address) and `descptr` (the address of the chunk information corresponding to the coarray).
 * `name` (the name of the coarray variable) and `namelen` (the string length of `name`) are recorded in the internal information and used only for diagnostic message output.
 
