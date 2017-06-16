@@ -15,7 +15,7 @@ A simple example of a lock/unlock action is as follows:
 
 ## Internal design
 ### Important structures
-In order to implement the lock-unlock directives, the following two structures are used.
+In order to implement the lock-unlock directives, the following structure is used.
 Note that the lock-unlock directives are implemented by only GASNet.
 ```
  typedef struct xmp_lock{
