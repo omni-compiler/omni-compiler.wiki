@@ -26,8 +26,7 @@ Record the address and the size of the data to the communication library in orde
 The registration is collective and may contain memory pin-down, acquirement of the global address, multicasting information among images.
 
 ## Common Rules
-* Arguments **`namelen`** and **`name`** are often added to represent the name of the corresponding variable by the first `namelen` characters of `name`. It is used only for diagnostic messages for debugging and is not referred during the usual execution. 
-
+* Arguments **`namelen`** and **`name`** are added to many object interfaces. It to represent the name of the corresponding variable by the first `namelen` characters of `name`. The two arguments are referred only for diagnostic message output and debugging and are not used for the usual execution. 
 
 ## 1. Allocation and Registration of Static Coarray
 
@@ -49,7 +48,7 @@ Subroutines/functions should be called before execution of the program in this o
 ```
 [F] subroutine xmpf_coarray_count_size(count, element)
     integer, intent(in) :: count, element
-[C] void xmpf_coarray_count_size(size_t count, size_t element)
+[C] void xmpf_coarray_count_size(size_t count, size_t element);
 ```
 * Add the value of `count * element` to the size of the memory pool unless the value exceeds `POOL_THRESHOLD`.
 
@@ -64,7 +63,7 @@ RESTRICTION
 ### 1.2 Reservation of the memory pool
 ```
 [F] subroutine xmpf_coarray_malloc_pool()
-[C] void xmp_coarray_malloc_pool()
+[C] void xmp_coarray_malloc_pool();
 ```
 * [RS method] Share the memory pool from the One-sided Heap.
 * [RA method] [CA method] Allocate and register the memory pool.
@@ -89,7 +88,8 @@ NOTE
     integer, intent(in) :: count, e<lement
     integer, intent(in) :: namelen
     character(len=*), intent(in) :: name
-[C] void xmp_coarray_alloc_static(void *descptr, char *addr, size_t count, size_t element, size_t namelen, char *name)
+[C] void xmp_coarray_alloc_static(void **descptr, char **addr, size_t count, size_t element,
+                                  size_t namelen, char *name);
 ```
 * [RS method] If the size `count * element` is not larger than the threshold, share the size from the memory pool for the coarray. Else, share the size from the One-sided Heap for the coarray.
 * [RA method] If the size `count * element` is not larger than the threshold, share the size from the memory pool for the coarray. Else, allocate and register the size for the coarray.
@@ -103,11 +103,11 @@ NOTE
     integer, intent(in) :: count, element
     integer, intent(in) :: namelen
     character(len=*), intent(in) :: name
-[C] void xmp_coarray_regmem_static(void *descptr, char *addr, size_t count, size_t element, size_t namelen, char *name)
+[C] void xmp_coarray_regmem_static(void **descptr, char *addr, size_t count, size_t element,
+                                   size_t namelen, char *name);
 ```
 * Register `addr` (the local address of the coarray) and the size `count * element` of the coarray. 
 * Return `descptr` (the address of the chunk information corresponding to the coarray).
-* `name` (the name of the coarray variable) and `namelen` (the string length of `name`) can be added as arguments for diagnostic message output. Else, `namelen` must be zero.
 
 NOTE
 * While argument `addr` of `coarray_alloc_static` is intent(out) and the value is defined in the XMP runtime library, that of `coarray_regmem_static` is intent(in) and the value is defined in the Fortran/C system.
@@ -120,7 +120,7 @@ NOTE
 [F] subroutine xmpf_coarray_set_corank(descptr, corank)
     integer(kind=8), intent(in) :: descptr
     integer, intent(in) :: corank
-[C] void xmp_coarray_set_corank(void *descptr, int corank)
+[C] void xmp_coarray_set_corank(void *descptr, int corank);
 ```
 * set `corank` (number of codimensions) of the coarray that is corresponding to the descriptor `descptr`.
 
@@ -129,7 +129,7 @@ NOTE
 [F] subroutine xmpf_coarray_set_codim(descptr, dim, lbound, ubound)
     integer(kind=8), intent(in) :: descptr
     integer, intent(in) :: dim, lbound, ubound
-[C] void xmpf_coarray_set_codim(void *descptr, int dim, int lbound, int ubound)
+[C] void xmpf_coarray_set_codim(void *descptr, int dim, int lbound, int ubound);
 ```
 * set `lbound` (lower bound) and `ubound` (upper bound) of the `dim`-th codimension for the coarray that corresponding to the descriptor `descptr`. The number of codimensions starts from 0 (0 <= `dim` < corank).
 
@@ -145,24 +145,28 @@ RESTRICTION
     integer(kind=8), intent(in) :: descptr
     integer, intent(in) :: namelen
     character(len=*), intent(in) :: name
-[C] void subroutine xmpf_coarray_set_varname(void *descptr, int namelen, char *name)
+[C] void xmpf_coarray_set_varname(void *descptr, int namelen, char *name);
 ```
 * set the name of the coarray variable (`name`) and the string length of the name (`namelen`) for the coarray corresponding to the descriptor (`descptr`).
 
 NOTE
 * Calling this subroutine/function is optional. The name is used only for the message output and debugging.
 
-### 2.4 Inquiry of variable name
+### 2.4 Inquiry of descriptor
 ```
-[F] subroutine xmpf_coarray_find_descptr(descptr, baseaddr, tag, isallocatable, namelen, name)
+[F] subroutine xmpf_coarray_find_descptr(descptr, addr, resourcetag, isallocatable, namelen, name)
     integer(kind=8), intent(out) :: descptr
-    
-[C] void xmp_coarray_find_descptr(void **descPtr, char *baseAddr,
-                                       void **tag, int *isAllocatable,
-                                       int *namelen, char *name);
-
+    integer(kind=8), intent(in) :: addr
+    integer(kind=8), intent(inout) :: resourcetag
+    integer, intent(in) :: isallocatable
+    integer, intent(in) :: namelen
+    character(len=*), intent(in) :: name
+[C] void xmp_coarray_find_descptr(void **descPtr, char *addr, void **resourcetag, int isAllocatable,
+                                  int *namelen, char *name);
 ```
+* Search the 
 
+lists of recorded coarrays that are corresponding to `resourcetag` and the ancestors for the coarray that includes local address `addr`, and return `descptr` corresponding to the coarray. 
 
 ***
 
