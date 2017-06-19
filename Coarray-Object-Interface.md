@@ -19,6 +19,14 @@ Chapter 2. Conversion Specifications（変換仕様） --> [[Coarray-Conversion-
 
 ***
 
+## Terms
+
+####register
+Record the address and the size of the data to the communication library in order to allow the data to be accessed from the other images. 
+
+The registration is collective and may contain memory pin-down, acquirement of the global address, multicasting information among images.
+
+
 ## 1. Allocation and Registration of Static Coarray
 
 Subroutines/functions should be called before execution of the program in this order:
@@ -41,7 +49,7 @@ Subroutines/functions should be called before execution of the program in this o
     integer, intent(in) :: count, element
 [C] void xmpf_coarray_count_size(size_t count, size_t element)
 ```
-* Adds the value of `count * element` to the size of the memory pool unless the value exceeds `POOL_THRESHOLD`.
+* Add the value of `count * element` to the size of the memory pool unless the value exceeds `POOL_THRESHOLD`.
 
 NOTE
 * This subroutine/function is called for all static coarrays in the entire program to evaluate the size of the memory pool before allocation of the memory pool.
@@ -56,18 +64,19 @@ RESTRICTION
 [F] subroutine xmpf_coarray_malloc_pool()
 [C] void xmp_coarray_malloc_pool()
 ```
-* [RS method] Shares the memory pool from One-sided Comm. Heap.
-* [RA method] [CA method] Allocates the memory pool and registers it to the communication library.
-
-DESCRIPTION
-* This subroutine/function should be called once in the program before execution of the program.
+* [RS method] Share the memory pool from the One-sided Heap.
+* [RA method] [CA method] Allocate and register the memory pool.
 * The size of the memory pool is the total of the following data sizes:
  1. [RS method] [RA method] the total size of the static coarrays, 
  2. the size of the static local buffer for one-side communication, and
  3. the size of the system work area.
 
+RESTRICTION
+* This subroutine/function should be called once in the program before execution of the program.
+* [RS method] The size of the memory pool cannot exceed the size of the One-sided Heap.
+
 NOTE
-* [RS method] The size of One-sided Comm. Heap can be adjusted with the environment variable `XMP_ONESIDED_HEAP_SIZE`. For example:
+* [RS method] The size of the One-sided Heap can be set with environment variable `XMP_ONESIDED_HEAP_SIZE`. For example:
 > % XMP_ONESIDED_HEAP_SIZE=70M
 
 ### 1.3 Allocation and registration of static coarrays [RS method] [RA method]
@@ -80,9 +89,10 @@ NOTE
     character(len=*), intent(in) :: name
 [C] void xmp_coarray_alloc_static(void *descptr, char *addr, size_t count, size_t element, size_t namelen, char *name)
 ```
-* [RS method] If the size `count * element` is not larger than the threshold, shares the size of storage from the memory pool for the coarray. Else, shares the size of storage from One-sided Comm. Heap for the coarray. And returns `addr` (the allocated local address) and `descptr` (the address of the chunk information corresponding to the coarray).
-* [RA method] If the size `count * element` is not larger than the threshold, shares the size of storage from the memory pool for the coarray. Else, allocates the size for the coarray and registers it to the communication library. And returns `addr` (the local address) and `descptr` (the address of the chunk information corresponding to the coarray).
-* `name` (the name of the coarray variable) and `namelen` (the string length of `name`) are recorded in the internal information and used only for diagnostic message output.
+* [RS method] If the size `count * element` is not larger than the threshold, share the size from the memory pool for the coarray. Else, share the size from the One-sided Heap for the coarray.
+* [RA method] If the size `count * element` is not larger than the threshold, share the size from the memory pool for the coarray. Else, allocate and register the size for the coarray.
+* Return `addr` (the local address allocated for the coarray) and `descptr` (the address of the chunk information corresponding to the coarray).
+* `name` (the name of the coarray variable) and `namelen` (the string length of `name`) can be added as arguments for diagnostic message output. Else, `namelen` must be zero.
 
 ### 1.4 Registration of static coarrays [CA method]
 ```
@@ -94,13 +104,15 @@ NOTE
     character(len=*), intent(in) :: name
 [C] void xmp_coarray_regmem_static(void *descptr, char *addr, size_t count, size_t element, size_t namelen, char *name)
 ```
-* Registers `addr` (the local address) and the size `count * element` of the coarray to the communication library. And returns `descptr` (the address of the chunk information corresponding to the coarray).
-* `name` (the name of the coarray variable) and `namelen` (the string length of `name`) are recorded in the internal information and used only for diagnostic message output.
+* Register `addr` (the local address of the coarray) and the size `count * element` of the coarray. 
+* Return `descptr` (the address of the chunk information corresponding to the coarray).
+* `name` (the name of the coarray variable) and `namelen` (the string length of `name`) can be added as arguments for diagnostic message output. Else, `namelen` must be zero.
 
 NOTE
 * While argument `addr` of `coarray_alloc_static` is intent(out) and the value is defined in the XMP runtime library, that of `coarray_regmem_static` is intent(in) and the value is defined in the Fortran/C system.
 
-## 2. Setting and Inquiry of Coarray Attributes
+
+## 2. Set and Get of Coarray Attributes
 
 ### 2.1 Setting corank
 ```
@@ -109,7 +121,7 @@ NOTE
     integer, intent(in) :: corank
 [C] void xmp_coarray_set_corank(void *descptr, int corank)
 ```
-* sets `corank` (number of codimensions) of the coarray that is corresponding to the descriptor `descptr`.
+* set `corank` (number of codimensions) of the coarray that is corresponding to the descriptor `descptr`.
 
 ### 2.2 Setting codimension
 ```
@@ -118,13 +130,13 @@ NOTE
     integer, intent(in) :: dim, lbound, ubound
 [C] void xmpf_coarray_set_codim(void *descptr, int dim, int lbound, int ubound)
 ```
-* sets `lbound` (lower bound) and `ubound` (upper bound) of the `dim`-th codimension for the coarray that corresponding to the descriptor `descptr`. The number of codimensions starts from 0 (0 <= `dim` < corank).
+* set `lbound` (lower bound) and `ubound` (upper bound) of the `dim`-th codimension for the coarray that corresponding to the descriptor `descptr`. The number of codimensions starts from 0 (0 <= `dim` < corank).
 
 DESCRICTION
 * For the last codimension, i.e., if `dim` is corank - 1, the value of `ubound` is egnored.
 
 RESTRICTION
-* This subroutine/function must be called after calling `coaray_set_corank` (shown above).
+* This subroutine/function must be called after setting corank corresponding to the same `descptr`.
 
 ### 2.3 Setting variable name
 ```
@@ -132,15 +144,23 @@ RESTRICTION
     integer(kind=8), intent(in) :: descptr
     integer, intent(in) :: namelen
     character(len=*), intent(in) :: name
-[C] void subroutine xmpf_coarray_set_varname(descptr, namelen, name)
+[C] void subroutine xmpf_coarray_set_varname(void *descptr, int namelen, char *name)
 ```
-* sets the name of the coarray variable (`name`) and the string length of the name (`namelen`) for the coarray corresponding to the descriptor (`descptr`).
+* set the name of the coarray variable (`name`) and the string length of the name (`namelen`) for the coarray corresponding to the descriptor (`descptr`).
 
 NOTE
-* Call of the subroutine/function is optional. The name is used only for the message output and debugging.
+* Calling this subroutine/function is optional. The name is used only for the message output and debugging.
 
-RESTRICTION
-* This subroutine/function must be called after calling `coaray_set_corank` (shown above).
+### 2.4 Inquiry of variable name
+```
+[F] subroutine xmpf_coarray_find_descptr(descptr, baseaddr, tag, isallocatable, namelen, name)
+    integer(kind=8), intent(out) :: descptr
+    
+[C] void xmp_coarray_find_descptr(void **descPtr, char *baseAddr,
+                                       void **tag, int *isAllocatable,
+                                       int *namelen, char *name);
+
+```
 
 
 ***
