@@ -23,8 +23,10 @@ Chapter 2. Conversion Specifications（変換仕様） --> [[Coarray-Conversion-
 
 #### register
 Record the address and the size of the data to the communication library in order to allow the data to be accessed from the other images. 
-
 The registration is collective and may contain memory pin-down, acquirement of the global address, multicasting information among images.
+
+## Common Rules
+* **Arguments `namelen` and `name`** are often added to represent the name of the corresponding variable by the first `namelen' characters of `name`. It is used only for diagnostic messages for debugging and is not referred during the usual execution. 
 
 
 ## 1. Allocation and Registration of Static Coarray
@@ -92,7 +94,6 @@ NOTE
 * [RS method] If the size `count * element` is not larger than the threshold, share the size from the memory pool for the coarray. Else, share the size from the One-sided Heap for the coarray.
 * [RA method] If the size `count * element` is not larger than the threshold, share the size from the memory pool for the coarray. Else, allocate and register the size for the coarray.
 * Return `addr` (the local address allocated for the coarray) and `descptr` (the address of the chunk information corresponding to the coarray).
-* `name` (the name of the coarray variable) and `namelen` (the string length of `name`) can be added as arguments for diagnostic message output. Else, `namelen` must be zero.
 
 ### 1.4 Registration of static coarrays [CA method]
 ```
