@@ -154,21 +154,19 @@ NOTE
 
 ### 2.4 Inquiry of descriptor
 ```
-[F] subroutine xmpf_coarray_find_descptr(descptr, addr, resourcetag, isallocatable, namelen, name)
+[F] subroutine xmpf_coarray_find_descptr(descptr, addr, namelen, name)
     integer(kind=8), intent(out) :: descptr
     integer(kind=8), intent(in) :: addr
-    integer(kind=8), intent(inout) :: resourcetag
-    integer, intent(in) :: isallocatable
     integer, intent(in) :: namelen
     character(len=*), intent(in) :: name
-[C] void xmp_coarray_find_descptr(void **descPtr, char *addr, void **resourcetag, int isAllocatable,
-                                  int *namelen, char *name);
+[C] void xmp_coarray_find_descptr(void **descPtr, char *addr, int *namelen, char *name);
 ```
-* Search the 
+* Search the list of descriptors for the coarray in which local address `addr` is included. 
+* Return the descriptor `descPtr` that is corresponding to the coarray.
+* If the descriptor is not found, `descPtr` becomes NULL that means the coarray is not currently allocated.
 
-lists of recorded coarrays that are corresponding to `resourcetag` and the ancestors for the coarray that includes local address `addr`, and return `descptr` corresponding to the coarray. 
-
-***
+NOTE
+* This subroutine/function is used to find the descriptor of the dummy coarray.
 
 ## 3. (De)allocation and (De)registration of Allocatable Coarray
 TBA
