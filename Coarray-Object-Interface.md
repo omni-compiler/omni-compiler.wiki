@@ -21,7 +21,7 @@ Chapter 2. Conversion Specifications（変換仕様） --> [[Coarray-Conversion-
 
 ## Terms
 
-####register
+#### register
 Record the address and the size of the data to the communication library in order to allow the data to be accessed from the other images. 
 
 The registration is collective and may contain memory pin-down, acquirement of the global address, multicasting information among images.
