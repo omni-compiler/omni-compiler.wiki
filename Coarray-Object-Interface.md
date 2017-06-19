@@ -26,7 +26,7 @@ Record the address and the size of the data to the communication library in orde
 The registration is collective and may contain memory pin-down, acquirement of the global address, multicasting information among images.
 
 ## Common Rules
-* **Arguments `namelen` and `name`** are often added to represent the name of the corresponding variable by the first `namelen' characters of `name`. It is used only for diagnostic messages for debugging and is not referred during the usual execution. 
+* Arguments **`namelen`** and **`name`** are often added to represent the name of the corresponding variable by the first `namelen` characters of `name`. It is used only for diagnostic messages for debugging and is not referred during the usual execution. 
 
 
 ## 1. Allocation and Registration of Static Coarray
