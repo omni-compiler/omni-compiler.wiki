@@ -25,6 +25,7 @@ Over **MPI-3**, RS method is currently adopted and other methods are also candid
 
 #### Difference of three methods (example)
 ![Example of coarray allocations](./images/CoarrayAllocation.png)
+Currently in June 2017, RS method has been implemented over GASNet and MPI3 and RA and CA methods have been implemented over FJ-RDMA.
 
 #### Overview of translation (example)
 ![Example of Coarray Conversions](./images/CoarrayConversion.png)
