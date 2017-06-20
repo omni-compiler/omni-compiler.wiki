@@ -30,6 +30,7 @@ Over **MPI-3**, RS method is currently adopted and other methods are also candid
 
 #### Difference of three methods (example)
 ![Example of coarray allocations](./images/CoarrayAllocation.png)
+
 Currently in June 2017, RS method has been implemented over GASNet and MPI3 and RA and CA methods have been implemented over FJ-RDMA.
 
 ### 1.2 Algorithm of PUT/GET Communication
@@ -38,9 +39,31 @@ TBA
 
 ## 2. Memory Management
 
+The translator accepts the input code (written in Coarray) and then outputs the output code and also the initialization code (both of which are written in the base language).
+
+#### Example [F]                           [C]
+Input Code:
+```
+  module mo                          File f1:
+```
+
+Output Code:
+```
+```
+
+Initialization Code:
+```
+```
+
+### 2.1 Memory Management by Runtime Sharing (RS) Method
+
+
+
+
 ### Example of translation
 ![Example of Coarray Conversions](./images/CoarrayConversion.png)
 
+This may not be used....
 
 
 ### 1.2 Memory Management by Runtime Sharing (RS) Method
