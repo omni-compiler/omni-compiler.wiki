@@ -39,12 +39,20 @@ TBA
 
 ## 2. Memory Management
 
+### 2.1 Conversion of the Entire Program
 The translator accepts the input code (written in Coarray) and then outputs the output code and also the initialization code (both of which are written in the base language).
 
-#### Example [F]                           [C]
+#### Example
+```
+ [F]                                 [C]
+```
 Input Code:
 ```
-  module mo                          File f1:
+  module mo                          File "abc.h"
+    ...
+  end module
+
+  
 ```
 
 Output Code:
