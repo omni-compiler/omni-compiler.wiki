@@ -20,13 +20,13 @@ Over **GASNet**, only RS method is adopted because `gasnet_malloc` cannot be use
 Over **FJ-RDMA**, RA method (as default) and CA method (with a hidden option) are adopted. 
 Over **MPI-3**, RS method is currently adopted and other methods are also candidates.
 
-#### Pros and cons
-![Pros and cons of three methods](./image/ConsProsOfMethods.png)
+#### Pros and cons of three methods
+![Pros and cons of three methods](./images/ConsProsOfMethods.png)
 
-#### Difference of three methods
+#### Difference of three methods (example)
 ![Example of coarray allocations](./images/CoarrayAllocation.png)
 
-#### Overview of 
+#### Overview of translation (example)
 ![Example of Coarray Conversions](./images/CoarrayConversion.png)
 
 ## 2. Initialization before Program Execution
