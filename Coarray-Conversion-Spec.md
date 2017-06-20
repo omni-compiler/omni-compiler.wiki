@@ -10,9 +10,8 @@ Chapter 2. Conversion Specifications（変換仕様）
 
 ## 1. Memory Management
 
-### 1.1 Overview
+### 1.1 Overview of three memory management methods
 
-#### Threee methods of the memory management
 * **The Runtime Sharing Method (RS method)** allocates and registers the heap memory for one-sided communication (called One-sided Heap) at the initialization phase before the program execution in order to be shared with all static and allocatable coarrays.
 * **The Runtime Allocation Method (RA method)** allocates and registers static coarrays before the program execution and allocatable coarrays at runtime.
 * **The Compiler Allocation Method (CA method)** allocates all coarray objects by the Fortran system (at compile time or at runtime) and the address is passed to the XMP library to be registered.
@@ -21,9 +20,13 @@ Over **GASNet**, only RS method is adopted because `gasnet_malloc` cannot be use
 Over **FJ-RDMA**, RA method (as default) and CA method (with a hidden option) are adopted. 
 Over **MPI-3**, RS method is currently adopted and other methods are also candidates.
 
-#### Example of three methods
-![Figure: example of coarray allocations](./images/CoarrayAllocation.png)
-![Figure: example of Coarray Conversions](./images/CoarrayConversion.png)
+#### Difference of three methods
+![Example of coarray allocations](./images/CoarrayAllocation.png)
+
+#### Pros and cons
+![Pros and cons of three methods](./image/ConsProsOfThree.png)
+
+![Example of Coarray Conversions](./images/CoarrayConversion.png)
 
 ## 2. Initialization before Program Execution
 Omni translator converts user's main program into a subroutine called `xmpf_main`.
