@@ -21,7 +21,7 @@ Over **FJ-RDMA**, RA method (as default) and CA method (with a hidden option) ar
 Over **MPI-3**, RS method is currently adopted and other methods are also candidates.
 
 #### Pros and cons of three methods
-![Pros and cons of three methods](./images/ConsProsOfMethods.png)
+![Pros and cons of three methods](./images/ProsConsOfMethods.png)
 
 #### Difference of three methods (example)
 ![Example of coarray allocations](./images/CoarrayAllocation.png)
