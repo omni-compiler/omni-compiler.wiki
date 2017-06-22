@@ -1,5 +1,5 @@
 ## Contents
-Chapter 1. Conversion Specifications（変換仕様） --> [[Coarray-Conversion-Spec]]
+Chapter 1. Conversion Specifications（変換仕様） --> [[Coarray Conversion Spec]]
 
 Chapter 2. Object Interface Specifications（インタフェース仕様）
 1. Allocation and Registration of Static Coarray
@@ -14,7 +14,7 @@ Chapter 2. Object Interface Specifications（インタフェース仕様）
 10. Runtime Environment Variables
 11. Notes
 
-Chapter 3. Technical Summary（技術概要） ---> [[Coarray Technical Summary]]
+Chapter 3. Technical Summary（技術概要） --> [[Coarray Technical Summary]]
 
 ***
 # Chapter 2. Object Interface Specifications
