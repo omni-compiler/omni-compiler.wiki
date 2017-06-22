@@ -7,9 +7,9 @@ Chapter 1. Conversion Specifications（変換仕様）
 5. Intrinsic Procedures
 6. Error Handling and Termination
 
-Chapter 2. Object Interface Specifications（インタフェース仕様）  --> [[Coarray-Object-Interface]]
+Chapter 2. Object Interface Specifications（インタフェース仕様） --> [[Coarray Object Interface]]
 
-Chapter 3. Technical Summary（技術概要）
+Chapter 3. Technical Summary（技術概要） --> [[Coarray Technical Summary]]
 
 ***
 # Chapter 1. Conversion Specifications
