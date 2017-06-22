@@ -1,12 +1,17 @@
-# Contents
+## Contents
+***
+Chapter 1. Conversion Specifications
+
+Chapter 2. Object Interface Specifications
+
+Chapter 3. Technical Summary
 1. Memory Management
 2. One-sided communication
-
-***
-# 1. Memory Management
 ***
 
-## 1.1 Three Types of Memory Management
+## 1. Memory Management
+
+### 1.1 Three Types of Memory Management
 
 * **The Runtime Sharing Method (RS method)** allocates and registers the heap memory for one-sided communication (called One-sided Heap) at the initialization phase before the program execution in order to be shared with all static and allocatable coarrays.
 * **The Runtime Allocation Method (RA method)** allocates and registers static coarrays before the program execution and allocatable coarrays at runtime.
@@ -15,6 +20,8 @@
 Over **GASNet**, only RS method is adopted because `gasnet_malloc` cannot be used more than once.
 Over **FJ-RDMA**, RA method (as default) and CA method (with a hidden option) are adopted. 
 Over **MPI-3**, RS method is currently adopted and other methods are also candidates.
+
+### 1.2 Comparison of The Three Methods
 
 #### Pros and cons of three methods
 ![Pros and cons of three methods](./images/ProsConsOfMethods.png)
@@ -25,13 +32,11 @@ Over **MPI-3**, RS method is currently adopted and other methods are also candid
 Currently in June 2017, RS method has been implemented over GASNet and MPI3 and RA and CA methods have been implemented over FJ-RDMA.
 
 ***
-# 2. One-sided Communication
-***
+
+## 2. One-sided Communication
 TBA
 
 ***
 ## Appendix 1. Features of Three Methods
 ![Features of three methods](./images/MethodFeatures.png)
-
-
 
