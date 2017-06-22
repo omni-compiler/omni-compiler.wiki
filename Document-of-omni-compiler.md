@@ -33,5 +33,6 @@ Before writing each page, please read [[template of specification]].
     - [[omnitraverse]]
 
 ## Temporary
-- [[Coarray Object Interface]]
-- [Coarray Conversion Specification](Coarray-Conversion-Spec)
+- [Coarray: Conversion Specification](Coarray-Conversion-Spec)
+- [Coarray: Object Interface](Coarray-Object-Interface)
+- [Coarray: Technical Summary](Coarray-Technical-Summary)
