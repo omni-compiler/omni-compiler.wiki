@@ -20,7 +20,7 @@ Chapter 3. Technical Summary（技術概要） --> [[Coarray Technical Summary]]
 
 ## 1. Overview
 
-![Example of translation with initialization codes](images/omnitraverse_trans)
+![Example of translation with initialization codes](images/omnitraverse_trans.png)
 
 
 
