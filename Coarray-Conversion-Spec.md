@@ -1,9 +1,14 @@
 ## Contents
 Chapter 1. Conversion Specifications（変換仕様）
-1. Procedure, Module and File
-1.1 [F] Module/[C] File
-1.2 [F] Procedure/[C] Function
-3. 
+0. Overview
+1. Conversion of Procedures, Modules and Files
+2. Conversion of Coarray Declarations
+3. Conversion of Execution Statements and Expressions
+4. Generation of Initialization Procedures
+5. Conversion of Directives
+6. Built-in Declarations and Procedures
+7. Options and Modes
+
 
 Chapter 2. Object Interface Specifications（インタフェース仕様） --> [[Coarray Object Interface]]
 
@@ -13,7 +18,7 @@ Chapter 3. Technical Summary（技術概要） --> [[Coarray Technical Summary]]
 # Chapter 1. Conversion Specifications
 ***
 
-## 1. Procedure, Module and File
+## 1. Conversion of Procedures, Modules and Files
 
 ### 1.1 [F] Module/[C] File
 
@@ -23,8 +28,8 @@ Chapter 3. Technical Summary（技術概要） --> [[Coarray Technical Summary]]
 [F] Coarrays declared in the module is either a
 
 Conversion pass#1:
-- static coarrays --> see Static Local Coarray
-- [F] allocatable coarrays --> see Allocatable Local Coarray
+- static coarrays --> see 2.1 Static Local Coarray
+- [F] allocatable coarrays --> see 2.2 Allocatable Local Coarray
 - [C] TBD
 
 Conversion pass#2:
@@ -39,71 +44,61 @@ NOTE
 
 Conversion pass#1:
 - local coarrays to the procedure
-  - static --> see Static Local Coarray
-  - [F] allocatable --> see Static Allocatable Coarray
+  - static --> see 2.1 Static Local Coarray
+  - [F] allocatable --> see 2.2 Allocatable Static Coarray
   - [C] TBD
 - coarray dummy arguments
-  - static --> see Static Dummy Coarray
-  - [F] allocatable --> see Allocatable Dummy Coarray 
+  - static --> see 2.3 Static Dummy Coarray
+  - [F] allocatable --> see 2.4 Allocatable Dummy Coarray 
   - [C] TBD
 - [F] use-associated coarrays
-  - static --> see Static Use-associated Coarray
-  - allocatable --> see Allocatable Use-associated Coarray 
-- execution statements
-  - part --> see Execution Part
+  - static --> see 2.5 Static Use-associated Coarray
+  - allocatable --> see 2.6 Allocatable Use-associated Coarray 
+- execution statements and expressions --> see 3.
+  - references of coindexed objects (GET)
+  - assignment statements to coindexed objects (PUT)
+  - [C] assignment operations to coindexed objects (PUT) 
+  - optimization of GET (if optLevel>=1)
+  - ALLOCATE/DEALLOCATE statements
+  - intrinsic procedure calls
+  - prologue/epilogue code generation
+  - addition of extra arguments
 
 NOTE
 - [F] In Conversion pass#1, it is assumed that all modules that is use-associated in the procedure is already converted by the Conversion pass#1.
 
+## 2. Conversion of Coarray Declarations
+### 2.1 Static Local Coarray
+### 2.2 Allocatable Local Coarray
+### 2.3 Static Dummy Coarray
+### 2.4 Allocatable Dummy Coarray 
+### 2.5 [F] Static Use-associated Coarray
+### 2.6 [F] Allocatable Use-associated Coarray + removeDeclOfCoarray
 
-## 2. Memory Management
-
-### 2.1 Conversion of the Entire Program
-The translator accepts the input code (written in Coarray) and then outputs the output code and also the initialization code (both of which are written in the base language).
-
-#### Example
-```
- [F]                                 [C]
-```
-Input Code:
-```
-  module mo                          File "abc.h"
-    ...
-  end module
-
-  
-```
-
-Output Code:
-```
-```
-
-Initialization Code:
-```
-```
-
-### 2.1 Memory Management by Runtime Sharing (RS) Method
+## 3. Conversions of Execution Statements and Expressions
 
 
+## 6. Built-in Declarations and Procedures
 
+### 6.1 Built-in Main Program
 
-### 1.2 Memory Management by Runtime Sharing (RS) Method
-
-### 1.3 Memory Management by Runtime Allocation (RA) Method
-
-### 1.4 Memory Management by Compiler Allocation (CA) Method
-
-### 1.5 Summary of Memory Management Methods
-
-## 2. Initialization before Program Execution
-Omni translator converts user's main program into a subroutine called `xmpf_main`.
-The built-in main routine written in `xmpf_main.F90` executes initialization codes as shown bellow before the execution of `xmpf_main`.
+[F] The built-in main routine is written in `xmpf_main.F90` as shown bellow.
 ```
       call xmpf_init_all_                !! contains allocation of the memory pool [RS] [RA]
 
-      call xmpf_traverse_countcoarray    !! calls coarray_count_size() for all static coarrays to get the size of the pool
+      call xmpf_traverse_countcoarray    !! calls [RS][RA] coarray_count_size() to get the size of the pool/[CA] nothing 
       call xmpf_coarray_malloc_pool      !! allocates the memory pool
-      call xmpf_traverse_initcoarray     !! calls coarray_alloc_static() [RS][RA] or coarray_regmem_static() [CA]
+      call xmpf_traverse_initcoarray     !! calls [RS][RA] coarray_alloc_static()/[CA] coarray_regmem_static()
       call xmpf_sync_all_auto
+
+      call xmpf_main                     !! translated and renamed user's main routine
 ```
+
+## 7. Options and modes
+
+### 7.1 Only-CAF Mode
+
+- renaming the name of the procedure (only main program and onlyCafMode)
+  - STOP statements (if onlyCafMode)
+
 
