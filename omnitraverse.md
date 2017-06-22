@@ -90,7 +90,7 @@ The initialization procedures are compiled into object files by the native Fortr
 Omni_traverse detects the names of initialization procedures and generates the caller routine
 **xmpf_traverse_initcoarray**.
 
-![Example of translation with initialization codes](https://github.com/omni-compiler/omni-compiler/wiki/images/omnitraverse_trans.png)
+![Example of translation with initialization codes](images/omnitraverse_trans.png)
 
 ## 2. Internal Design
 The source program is 235 lines of bash script (including comment lines).
