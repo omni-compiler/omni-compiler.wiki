@@ -46,12 +46,6 @@ Initialization Code:
 
 
 
-### Example of translation
-![Example of Coarray Conversions](./images/CoarrayConversion.png)
-
-This may not be used....
-
-
 ### 1.2 Memory Management by Runtime Sharing (RS) Method
 
 ### 1.3 Memory Management by Runtime Allocation (RA) Method
