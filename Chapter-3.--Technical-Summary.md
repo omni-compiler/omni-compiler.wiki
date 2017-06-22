@@ -1,12 +1,14 @@
 ## Contents
-***
-Chapter 1. Conversion Specifications
+Chapter 1. Conversion Specifications（変換仕様） ---> [[Coarray Conversion Spec]]
 
-Chapter 2. Object Interface Specifications
+Chapter 2. Object Interface Specifications（インタフェース仕様） ---> [[Coarray Object Interface]]
 
-Chapter 3. Technical Summary
+Chapter 3. Technical Summary（技術概要）
 1. Memory Management
 2. One-sided communication
+
+***
+# Chapter 3. Technical Summary
 ***
 
 ## 1. Memory Management
