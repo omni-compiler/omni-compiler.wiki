@@ -1,11 +1,9 @@
 ## Contents
 Chapter 1. Conversion Specifications（変換仕様）
-1. Overview
-2. Memory Management
-3. PUT/GET Communication
-4. Image Control Statements
-5. Intrinsic Procedures
-6. Error Handling and Termination
+1. Procedure, Module and File
+1.1 [F] Module/[C] File
+1.2 [F] Procedure/[C] Function
+3. 
 
 Chapter 2. Object Interface Specifications（インタフェース仕様） --> [[Coarray Object Interface]]
 
@@ -14,6 +12,49 @@ Chapter 3. Technical Summary（技術概要） --> [[Coarray Technical Summary]]
 ***
 # Chapter 1. Conversion Specifications
 ***
+
+## 1. Procedure, Module and File
+
+### 1.1 [F] Module/[C] File
+
+[F] A module can contain declarations of coarrays and definitions of module procedures.
+[C] A file can contain declarations of coarrays and definitions of functions.
+
+[F] Coarrays declared in the module is either a
+
+Conversion pass#1:
+- static coarrays --> see Static Local Coarray
+- [F] allocatable coarrays --> see Allocatable Local Coarray
+- [C] TBD
+
+Conversion pass#2:
+- [F] All declarations corresponding to the static coarrays --> delete
+
+NOTE
+- Even if the coarray is specified [F] in the module without SAVE attribute/[C] in the file without static attribute, it is regarded as a static coarray because of the Fortran/C language specification.
+- Static coarrays declared in the module are moved into the all module procedures and all procedures using the module and common-associated each other. It is necessary in RS and RA methods because the Cray POINTER statement cannot be used in the module in the Fujitsu compiler. 
+
+
+### 1.2 [F] Procedure/[C] Function
+
+Conversion pass#1:
+- local coarrays to the procedure
+  - static --> see Static Local Coarray
+  - [F] allocatable --> see Static Allocatable Coarray
+  - [C] TBD
+- coarray dummy arguments
+  - static --> see Static Dummy Coarray
+  - [F] allocatable --> see Allocatable Dummy Coarray 
+  - [C] TBD
+- [F] use-associated coarrays
+  - static --> see Static Use-associated Coarray
+  - allocatable --> see Allocatable Use-associated Coarray 
+- execution statements
+  - part --> see Execution Part
+
+NOTE
+- [F] In Conversion pass#1, it is assumed that all modules that is use-associated in the procedure is already converted by the Conversion pass#1.
+
 
 ## 2. Memory Management
 
