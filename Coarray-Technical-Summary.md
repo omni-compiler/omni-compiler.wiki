@@ -1,5 +1,5 @@
 ## Contents
-Chapter 1. Conversion Specifications（変換仕様） ---> [[Coarray Conversion Spec]]
+[Chapter 1. Conversion Specifications（変換仕様）](Coarray Conversion Spec)
 
 Chapter 2. Object Interface Specifications（インタフェース仕様） ---> [[Coarray Object Interface]]
 
