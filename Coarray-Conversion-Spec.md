@@ -52,12 +52,9 @@ Conversion pass#1:
   - static --> see 3.1
   - [F] allocatable --> see 3.2
   - [C] TBD
-- [F] use- and host-associated coarrays
-  - static --> see 3.5
-  - allocatable --> see 3.6 
 
 Conversion pass#2:
-- [F] All declarations corresponding to the static coarrays --> delete
+- [F] Delete All names and declarations corresponding to the static coarrays.
 
 NOTE
 - Even if the coarray is specified [F] in the module without SAVE attribute/[C] in the file without static attribute, it is regarded as a static coarray because of the Fortran/C language specification.
@@ -96,19 +93,20 @@ NOTE
 - A **static local coarray** is either:
   - local to the subprogram, non-allocatable and having the SAVE attribute, or
   - local to the main program and non-allocatable.
-- An **allocatable local coarray** is either:
-  - local to the subprogram and allocatable, or
-  - local to the main program and allocatable.
-- A **static dummy coarray** is:
-  - a dummy argument without the ALLOCATABLE attribute.
-- An **allocatable dummy coarray** is:
-  - a dummy argument with the ALLOCATEBLE attribute.
-- A **static use-associated coarray** is
+- An **allocatable local coarray** is allocatable and local to the procedure.
+- A **static dummy coarray** is a dummy argument without the ALLOCATABLE attribute.
+- An **allocatable dummy coarray** is a dummy argument with the ALLOCATEBLE attribute.
+- [F] A **static module coarray** is either:
+  - non-allocatable and use-associated from a module, or
+  - non-allocatable and host-associated from a module to this procedure that is a module procedure. 
 
 NOTE
 - Non-allocatable and non-SAVE'd coarray is not allowed in the Fortran standard. Some implementations however accept it to regard as a SAVE'd (static) coarray. Omni CAF also does.
+- An allocatable and SAVE'd coarray is categorized into the allocatable coarray.
 
 ### 3.1 Static Local Coarray
+- (a) Declare descriptor
+
 ### 3.2 Allocatable Local Coarray
 ### 3.3 Static Dummy Coarray
 ### 3.4 Allocatable Dummy Coarray 
