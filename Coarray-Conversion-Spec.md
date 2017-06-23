@@ -9,6 +9,7 @@ Chapter 1. Conversion Specifications（変換仕様）
 6. Conversion of Directives
 7. Built-in Declarations and Procedures
 8. Options and Modes
+9. Restrictions
 
 Chapter 2. Object Interface Specifications（インタフェース仕様） --> [[Coarray Object Interface]]
 
@@ -43,17 +44,24 @@ Chapter 3. Technical Summary（技術概要） --> [[Coarray Technical Summary]]
 [F] A module can contain declarations of coarrays and definitions of module procedures.
 [C] A file can contain declarations of coarrays and definitions of functions.
 
+A module/file, excluding the definition of the internal module procedures/functions, 
+is converted by two passes as shown bellow:
+
 Conversion pass#1:
-- static coarrays --> see 2.1 Static Local Coarray
-- [F] allocatable coarrays --> see 2.2 Allocatable Local Coarray
-- [C] TBD
+- local coarrays to the procedure
+  - static --> see 3.1
+  - [F] allocatable --> see 3.2
+  - [C] TBD
+- [F] use- and host-associated coarrays
+  - static --> see 3.5
+  - allocatable --> see 3.6 
 
 Conversion pass#2:
 - [F] All declarations corresponding to the static coarrays --> delete
 
 NOTE
 - Even if the coarray is specified [F] in the module without SAVE attribute/[C] in the file without static attribute, it is regarded as a static coarray because of the Fortran/C language specification.
-- Static coarrays declared in the module are moved into the all module procedures and all procedures using the module and common-associated each other. It is necessary in RS and RA methods because the Cray POINTER statement cannot be used in the module in the Fujitsu compiler. 
+- Static coarrays declared in the module are moved into the all module procedures and all procedures using the module and common-associated each other. It is necessary in RS and RA methods because they use the Cray-pointer mechanism and the Cray POINTER statement cannot be used in module in the Fujitsu compiler. 
 
 
 ### 2.2 [F] Procedure/[C] Function
@@ -67,7 +75,7 @@ Conversion pass#1:
   - static --> see 3.3
   - [F] allocatable --> see 3.4 
   - [C] TBD
-- [F] use-associated coarrays
+- [F] use- and host-associated coarrays
   - static --> see 3.5
   - allocatable --> see 3.6 
 - execution statements and expressions
@@ -82,6 +90,24 @@ NOTE
 - [F] In Conversion pass#1, it is assumed that all modules that is use-associated in the procedure is already converted by the Conversion pass#1.
 
 ## 3. Conversion of Coarray Declarations
+
+[F] Coarray variables are divided into 6 cases, as shown bellow.
+
+- A **static local coarray** is either:
+  - local to the subprogram, non-allocatable and having the SAVE attribute, or
+  - local to the main program and non-allocatable.
+- An **allocatable local coarray** is either:
+  - local to the subprogram and allocatable, or
+  - local to the main program and allocatable.
+- A **static dummy coarray** is:
+  - a dummy argument without the ALLOCATABLE attribute.
+- An **allocatable dummy coarray** is:
+  - a dummy argument with the ALLOCATEBLE attribute.
+- A **static use-associated coarray** is
+
+NOTE
+- Non-allocatable and non-SAVE'd coarray is not allowed in the Fortran standard. Some implementations however accept it to regard as a SAVE'd (static) coarray. Omni CAF also does.
+
 ### 3.1 Static Local Coarray
 ### 3.2 Allocatable Local Coarray
 ### 3.3 Static Dummy Coarray
@@ -115,5 +141,63 @@ NOTE
 
 - renaming the name of the procedure (only main program and onlyCafMode)
   - STOP statements (if onlyCafMode)
+
+## 9. Restrictions
+
+For the latest information in detail, see `omni-compiler/docs/STATUS-CAF.md`.
+
+- Coarray declaration in the interface block
+    * Rank (number of dimensions) of an array may not be more than 7.
+    * A coarray cannot be of a derived type nor be a structure component.
+    * A coarray cannot be of quadruple precision, i.e., 16-byte real or 32-byte 
+      complex.
+    * Interface block cannot contains any specification of coarrays. To describe
+      explicit interface, host-assocication (with internal procedure) and use-
+      association (with module) can be used instead.
+    * A pointer component of a derived-type coarray is not allowed.
+    * An allocatable component of a derived-type coarray cannnot be referrenced
+      as a coindexed object.
+    * A derived-type coarray cannot be defined as allocatable.
+      
+Static Coarray
+  Current restrictions against Fortran2008 coarray features:
+    * Each lower/upper bound of the shape must be such a simple expression that 
+      is an integer constant literal, a simple integer constant expression, or
+      a reference of an integer named constant defined with a simple integer 
+      constant expression.
+    * A coarray cannot be initialized with initialization or with a DATA 
+      statement.
+
+Allocatable Coarray
+  Current restrictions against fortran2008 coarray features:
+    * A scalar coarray cannot be allocatable.
+    * An allocatable coarray as a dummy argument cannot be allocated or 
+      deallocated inside the procedure.
+    
+PUT/GET
+  Current restrictions on the K computer and Fujitsu PRIMEHPC FX10:
+    * The coindexed object/variable must be aligned with the 4-byte boundary 
+      and the size of the array elements of them must be a multiple of 4 bytes.
+
+Image control statements
+  Current restrictions against Fortran2008 coarray features:
+    * LOCK, UNLOCK, CRITICAL and END CRITICAL statements are not supported.
+    * STAT= and ERRMSG= specifiers of image control statements are not 
+      supported.
+    * ERROR STOP statement is not supported.
+    
+Intrinsic Functions
+  Current restrictions against Fortran2008 coarray features:
+    * ATOMIC_DEFINE and ATOMIC_REF subroutines are not supported.
+
+
+ Intrinsic Procedures in Fortran2015
+  Argument SOURCE can be a coarray or a non-coarray.
+  Intrinsic subroutines CO_BROADCAST, CO_SUM, CO_MAX and CO_MIN can be used 
+  only in the following form:
+    * CO_BROADCAST with two arguments SOURCE and SOURCE_IMAGE
+      E.g.,  call co_broadcast(a(:), image)
+    * CO_SUM, CO_MAX and CO_MIN with two arguments SOURCE and RESULT
+      E.g.,  call co_max(a, amax)
 
 
