@@ -49,10 +49,10 @@ is converted by two passes as shown bellow:
 
 Conversion pass#1:
 - non-allocatable --> see **3.1 Static Local Coarray**
-  - ex: real s[*], a(10,20)[0:1,0:*]
-  - ex: double s:[*], a[20][10]:[*][2];
+  - ex: `real s[*], a(10,20)[0:1,0:*]`
+  - ex: `double s:[*], a[20][10]:[*][2];`
 - [F] allocatable --> see **3.2 Allocatable Local Coarray**
-  - ex. real,allocatable:: s[:], a(:)[:,:]
+  - ex. `real,allocatable:: s[:], a(:)[:,:]`
 - [C] dynamic --> TBD
 
 Conversion pass#2:
@@ -68,19 +68,19 @@ NOTE
 
 - local coarrays to the procedure
   - static and non-allocatable --> see **3.1 Static Local Coarray**
-    - ex: real, save :: s[*], a(10,20)[0:1,0:*]
-    - ex: static double s:[*], a[20][10]:[*][2];
+    - ex: `real, save :: s[*], a(10,20)[0:1,0:*]`
+    - ex: `static double s:[*], a[20][10]:[*][2];`
     - Non-static and non-allocatable local coarray (ex. real :: s[*]) is not allowed in Fortran.
   - [F] allocatable --> see **3.2 Allocatable Local Coarray**
-    - ex. real,allocatable :: s[:], a(:)[:,:]
-    - ex. real,allocatable,save :: s[:], a(:)[:,:]
+    - ex. `real,allocatable :: s[:], a(:)[:,:]`
+    - ex. `real,allocatable,save :: s[:], a(:)[:,:]`
   - [C] TBD
 - coarray dummy arguments
   - non-allocatable --> see **3.3 Static Dummy Coarray**
-    - ex: subroutine foo(s, a); real :: s[*], a(10,20)[0:1,0:*]
-    - ex: function foo(double s:[*], double a[20][10]:[*][2]) { ... }
+    - ex: `subroutine foo(s, a); real :: s[*], a(10,20)[0:1,0:*]`
+    - ex: `function foo(double s:[*], double a[20][10]:[*][2]) { ... }`
   - [F] allocatable --> see **3.4 Allocatable Dummy Coarray**
-    - ex: subroutine foo(s, a); real, allocatable :: s[:], a(:,:)[:,:]
+    - ex: `subroutine foo(s, a); real, allocatable :: s[:], a(:,:)[:,:]`
   - [C] TBD
 - [F] use- and host-associated coarrays
   - static --> see 3.5
