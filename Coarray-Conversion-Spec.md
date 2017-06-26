@@ -87,23 +87,22 @@ NOTE
   - host-associated static coarrays in the module procedure
   - Ex. while coarray b of moo is converted inside moo, coarray a of moo will be converted to variables a of foo and a of bar:
 ```
-      BERORE                                AFTER
-        module moo                            module moo
-          real :: a(10)[*]                                                           ! a was removed from here.
-          real, allocatable :: b(:)[:]          real, pointer :: b(:)                ! b was converted.
-        contains                              contains
-          subroutine foo                        subroutine foo
-                                                  pinter(xmpf_crayptr_a, a)                   ! a was moved to here and
-                                                  common /xmpf_crayptr_moo_a/xmpf_crayptr_a   ! converted.
-            ...                                   ...
-          end subroutine                        end subroutine
-        end module                            end module
-
-        subroutine bar                        subroutine bar
-                                                pinter(xmpf_crayptr_a, a)                   ! a was moved to here and
-                                                common /xmpf_crayptr_moo_a/xmpf_crayptr_a   ! converted.
-          ...                                   ...
-        end subroutine
+    BERORE                              AFTER
+      module moo                          module moo
+        real :: a(10)[*]                                                         ! a was removed from here.
+        real, allocatable :: b(:)[:]        real, pointer :: b(:)                ! b was converted.
+      contains                            contains
+        subroutine foo                      subroutine foo
+                                              pinter(xmpf_crayptr_a, a)                   ! a was moved to here and
+                                              common /xmpf_crayptr_moo_a/xmpf_crayptr_a   ! converted.
+          ...                                 ...
+        end subroutine                      end subroutine
+      end module                          end module
+      subroutine bar                      subroutine bar
+                                            pinter(xmpf_crayptr_a, a)                   ! a was moved to here and
+                                            common /xmpf_crayptr_moo_a/xmpf_crayptr_a   ! converted.
+        ...                                 ...
+      end subroutine                      end subroutine
 ```
  
 NOTE
