@@ -82,13 +82,13 @@ NOTE
   - [F] allocatable --> see **3.4 Allocatable Dummy Coarray**
     - Ex. `subroutine foo(s, a); real, allocatable :: s[:], a(:,:)[:,:]`
   - [C] TBD
-- [F] use- and host-associated coarrays
-  - static --> see 3.5
-  - allocatable --> see 3.6 
-
+- [F] special handling for some coarrays defined in module --> see **3.5 Static Module Coarray**
+  - use-associalted static coarrays
+  - host-associated coarrays of module to module procedure
+ 
 NOTE
-- [F] It is assumed that all modules that is use-associated in the procedure is already converted by the Conversion pass#1.
 - [C] Corresponding to the allocatable dummy coarray in Fortran, transcriptive-size of coarray might be needed. For example, `function foo(double *a:[:]);`
+- [F] Static 
 
 #### 2.2.2 Conversion of Execution Statements and Expressions
 
@@ -102,23 +102,8 @@ NOTE
 #### 2.2.3 Conversion of Directives Related to Gloval-view
 TBD
 
+
 ## 3. Conversion of Coarray Declarations
-
-[F] Coarray variables are divided into 6 cases, as shown bellow.
-
-- A **static local coarray** is either:
-  - local to the subprogram, non-allocatable and having the SAVE attribute, or
-  - local to the main program and non-allocatable.
-- An **allocatable local coarray** is allocatable and local to the procedure.
-- A **static dummy coarray** is a dummy argument without the ALLOCATABLE attribute.
-- An **allocatable dummy coarray** is a dummy argument with the ALLOCATEBLE attribute.
-- [F] A **static module coarray** is either:
-  - non-allocatable and use-associated from a module, or
-  - non-allocatable and host-associated from a module to this procedure that is a module procedure. 
-
-NOTE
-- Non-allocatable and non-SAVE'd coarray is not allowed in the Fortran standard. Some implementations however accept it to regard as a SAVE'd (static) coarray. Omni CAF also does.
-- An allocatable and SAVE'd coarray is categorized into the allocatable coarray.
 
 ### 3.1 Static Local Coarray
 - (a) Declare descriptor
