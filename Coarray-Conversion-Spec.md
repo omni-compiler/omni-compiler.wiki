@@ -83,8 +83,23 @@ NOTE
     - Ex. `subroutine foo(s, a); real, allocatable :: s[:], a(:,:)[:,:]`
   - [C] TBD
 - [F] special handling for some coarrays defined in module --> see **3.5 Static Module Coarray**
-  - use-associalted static coarrays
-  - host-associated coarrays of module to module procedure
+  - use-associalted static coarrays in the procedure
+  - host-associated static coarrays in the module procedure
+  - Ex. while coarray b of moo is converted inside moo, coarray a of moo will be converted to variables a of foo and a of bar:
+```
+         module moo
+           real :: a(10)[*]                                
+           real, allocatable :: b(:)[:]
+         contains
+           subroutine foo
+             ...
+           end subroutine
+         end module
+
+         subroutine bar
+           ...
+         end subroutine
+```
  
 NOTE
 - [C] Corresponding to the allocatable dummy coarray in Fortran, transcriptive-size of coarray might be needed. For example, `function foo(double *a:[:]);`
