@@ -136,34 +136,35 @@ Input
 Translation
 ```
 RS/RA METHODS                                          CA METHOD
-  SUBROUTINE ex1                                         SUBROUTINE ex1
-    use xmpf_coarray_decl                                  use xmpf_coarray_decl
-    INTEGER ( KIND= 8 ) :: xmpf_descptr_v1                 INTEGER ( KIND= 8 ) :: xmpf_descptr_v1        
-    REAL :: v1 ( 1 : 10 , 1 : 20 )                         REAL :: v1 ( 1 : 10 , 1 : 20 )
-    POINTER ( xmpf_crayptr_v1 , v1 )
-    COMMON / xmpf_descptr_ex1_v1 / xmpf_descptr_v1         COMMON / xmpf_descptr_ex1_v1 / xmpf_descptr_v1
-    COMMON / xmpf_crayptr_ex1_v1 / xmpf_crayptr_v1         COMMON / xmpf_coarrayvar_ex1_v1 / v1
-  END SUBROUTINE                                         END SUBROUTINE
+ SUBROUTINE ex1                                         SUBROUTINE ex1
+  use xmpf_coarray_decl                                  use xmpf_coarray_decl
+  INTEGER ( KIND= 8 ) :: xmpf_descptr_v1                 INTEGER ( KIND= 8 ) :: xmpf_descptr_v1        
+  REAL :: v1 ( 1 : 10 , 1 : 20 )                         REAL :: v1 ( 1 : 10 , 1 : 20 )
+  POINTER ( xmpf_crayptr_v1 , v1 )
+  COMMON / xmpf_descptr_ex1_v1 / xmpf_descptr_v1         COMMON / xmpf_descptr_ex1_v1 / xmpf_descptr_v1
+  COMMON / xmpf_crayptr_ex1_v1 / xmpf_crayptr_v1         COMMON / xmpf_coarrayvar_ex1_v1 / v1
+ END SUBROUTINE                                         END SUBROUTINE
 ```
 Initializer
 ```
-RS/RA METHODS                                                              CA METHOD
-  SUBROUTINE xmpf_traverse_initcoarray_ex1 ( )                               SUBROUTINE xmpf_traverse_initcoarray_ex1 ( ) 
-    use xmpf_coarray_decl                                                      use xmpf_coarray_decl                       
-    INTEGER ( KIND= 8 ) :: xmpf_descptr_v1                                     INTEGER ( KIND= 8 ) :: xmpf_descptr_v1      
-    INTEGER ( KIND= 8 ) :: xmpf_crayptr_v1                                     REAL :: v1 ( 1 : 10 , 1 : 20 )              
-    COMMON / xmpf_descptr_ex1_v1 / xmpf_descptr_v1                             COMMON / xmpf_descptr_ex1_v1 / xmpf_descptr_v1
-    COMMON / xmpf_crayptr_ex1_v1 / xmpf_crayptr_v1                             COMMON / xmpf_coarrayvar_ex1_v1 / v1
+RS/RA METHODS                                          CA METHOD
+ SUBROUTINE xmpf_traverse_initcoarray_ex1 ( )           SUBROUTINE xmpf_traverse_initcoarray_ex1 ( ) 
+  use xmpf_coarray_decl                                  use xmpf_coarray_decl                       
+  INTEGER ( KIND= 8 ) :: xmpf_descptr_v1                 INTEGER ( KIND= 8 ) :: xmpf_descptr_v1      
+  INTEGER ( KIND= 8 ) :: xmpf_crayptr_v1                 REAL :: v1 ( 1 : 10 , 1 : 20 )              
+  COMMON / xmpf_descptr_ex1_v1 / xmpf_descptr_v1         COMMON / xmpf_descptr_ex1_v1 / xmpf_descptr_v1
+  COMMON / xmpf_crayptr_ex1_v1 / xmpf_crayptr_v1         COMMON / xmpf_coarrayvar_ex1_v1 / v1
 
-    CALL xmpf_coarray_alloc_static ( xmpf_descptr_v1 , xmpf_crayptr_v1 , ...   CALL xmpf_coarray_regmem_static ( xmpf_descptr_v1 , loc ( v1 ) , ...
-
-    CALL xmpf_coarray_set_corank ( xmpf_descptr_v1 , 2 )                       CALL xmpf_coarray_set_corank ( xmpf_descptr_v1 , 2 )
-    CALL xmpf_coarray_set_codim ( xmpf_descptr_v1 , 0 , 1 , 4 )                CALL xmpf_coarray_set_codim ( xmpf_descptr_v1 , 0 , 1 , 4 )
-    CALL xmpf_coarray_set_codim ( xmpf_descptr_v1 , 1 , 1 , (-999) )           CALL xmpf_coarray_set_codim ( xmpf_descptr_v1 , 1 , 1 , (-999) )
-    CALL xmpf_coarray_set_codim ( xmpf_descptr_v1 , 1 , 1 , (-999) )           CALL xmpf_coarray_set_codim ( xmpf_descptr_v1 , 1 , 1 , (-999) )
-
-    CALL xmpf_coarray_set_varname ( xmpf_descptr_v1 , 2 ,"v1" )                CALL xmpf_coarray_set_varname ( xmpf_descptr_v1 , 2 ,"v1" )
-  END SUBROUTINE xmpf_traverse_initcoarray_ex1                               END SUBROUTINE xmpf_traverse_initcoarray_ex1
+  CALL xmpf_coarray_alloc_static ( xmpf_descptr_v1 ,     CALL xmpf_coarray_regmem_static ( xmpf_descptr_v1 ,    
+    xmpf_crayptr_v1 , 200, 4, 2, "v1" )                    loc ( v1 ) , 200, 4, 2, "v1" )
+  CALL xmpf_coarray_set_corank ( xmpf_descptr_v1 , 2 )   CALL xmpf_coarray_set_corank ( xmpf_descptr_v1 , 2 )
+  CALL xmpf_coarray_set_codim ( xmpf_descptr_v1 ,        CALL xmpf_coarray_set_codim ( xmpf_descptr_v1 ,
+    0 , 1 , 4 )                                            0 , 1 , 4 )
+  CALL xmpf_coarray_set_codim ( xmpf_descptr_v1 ,        CALL xmpf_coarray_set_codim ( xmpf_descptr_v1 ,
+    1 , 1 , (-999) )                                       1 , 1 , (-999) )
+  CALL xmpf_coarray_set_varname ( xmpf_descptr_v1 ,      CALL xmpf_coarray_set_varname ( xmpf_descptr_v1 ,
+    2 ,"v1" )                                               2 ,"v1" )
+ END SUBROUTINE xmpf_traverse_initcoarray_ex1           END SUBROUTINE xmpf_traverse_initcoarray_ex1
 ```
 
 ### 3.2 Allocatable Local Coarray
