@@ -86,7 +86,7 @@ NOTE
 [F] subroutine xmpf_coarray_alloc_static(descptr, addr, count, element, namelen, name)
     integer(kind=8), intent(out) :: descptr
     integer(kind=8), intent(out) :: addr
-    integer, intent(in) :: count, e<lement
+    integer, intent(in) :: count, element
     integer, intent(in) :: namelen
     character(len=*), intent(in) :: name
 [C] void xmp_coarray_alloc_static(void **descptr, char **addr, size_t count, size_t element,
