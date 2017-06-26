@@ -137,6 +137,7 @@ CASE: PROCEDURE                               CASE: MODULE
     ...                                           ...
   end subroutine                                end module
 ```
+
 Translation Output for `ex1`
 - The pointer to descriptor `xmpf_descptr_v1` is declared as INTEGER(kind=8) and common-associated to public.
 - [RS/RA] The address of `v1` is common-associated to public via cray pointer `xmpf_crayptr_v1`. It is not fixed at the compile time.
@@ -152,6 +153,7 @@ RS/RA METHODS                                          CA METHOD
   COMMON / xmpf_crayptr_ex1_v1 / xmpf_crayptr_v1         COMMON / xmpf_coarrayvar_ex1_v1 / v1
  END SUBROUTINE                                         END SUBROUTINE
 ```
+
 Generated Initializer for `ex1`
 - [RS/RA] `xmpf_traverse_countcoarray_ex1` is generated to sum up the memory size of static coarrays declared in `ex1` before the execution of the program. It is not needed in the CA method.
 - [RS/RA] Using `xmpf_coarray_alloc_static`, 200 elements of 4-byte data object will be allocated and registered before the execution of the program. The local address will be returned via `xmpf_crayptr_v1` and the descriptor will be returned via `xmpf_descptr_v1`.
@@ -180,6 +182,17 @@ RS/RA METHODS                                                CA METHOD
   CALL xmpf_coarray_set_varname ( xmpf_descptr_v1 , 2 ,"v1" )  CALL xmpf_coarray_set_varname ( xmpf_descptr_v1 , 2 ,"v1" )
  END SUBROUTINE xmpf_traverse_initcoarray_ex1                 END SUBROUTINE xmpf_traverse_initcoarray_ex1
 ```
+#### NOTE
+In order to generate the initializer separated from user procedure `ex1`, some static numbers (e.g., 200 as the size of `v1`, 4 as the kind parameter of `v1` and 2 as the rank of `v1`) should be inherited from `ex1` to the initializer. In general, the numbers may be given in the form of constant expressions possibly including PARAMETER variables and reference of user-defined derived types. For the implementation, two alternative strategy were compared:
+
+1. Building the expression and expanding it in the initializer. E.g., the third parameter of `xmpf_coarray_alloc_static` becomes "(10-1+1)*(20-1*1)" instead of 200. 
+If the expression includes the parameter variables that is defined in `ex1` or in the host- or use-associated procedures directly or indirectly, all corresponding names and definitions must be copied across the scopes.
+
+2. Building the expression, calculating it at the translation-time, and expanding the result in the initializer. E.g., the third parameter of `xmpf_coarray_alloc_static` becomes 200, the result of the calculation of (10-1+1)*(20-1*1).
+To evaluate the constant expression, constant folding technique is needed. It should contain evaluation of integer arithmetic operations, evaluation of some intrinsic functions such as max and min, and replacement of parameter variables to the expressions.
+
+In the implementation, the strategy 2 was selected and `cfold` (constant folding) method of `Xobject` was made.
+
 
 ### 3.2 Allocatable Local Coarray
 ### 3.3 Static Dummy Coarray
