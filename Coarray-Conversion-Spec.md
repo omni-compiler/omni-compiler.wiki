@@ -49,10 +49,10 @@ is converted by two passes as shown bellow:
 
 Conversion pass#1:
 - non-allocatable --> see **3.1 Static Local Coarray**
-  - ex: `real s[*], a(10,20)[0:1,0:*]`
-  - ex: `double s:[*], a[20][10]:[*][2];`
+  - Ex. `real s[*], a(10,20)[0:1,0:*]`
+  - Ex. `double s:[*], a[20][10]:[*][2];`
 - [F] allocatable --> see **3.2 Allocatable Local Coarray**
-  - ex. `real,allocatable:: s[:], a(:)[:,:]`
+  - Ex. `real,allocatable:: s[:], a(:)[:,:]`
 - [C] dynamic --> TBD
 
 Conversion pass#2:
@@ -68,19 +68,19 @@ NOTE
 
 - local coarrays to the procedure
   - static and non-allocatable --> see **3.1 Static Local Coarray**
-    - ex: `real, save :: s[*], a(10,20)[0:1,0:*]`
-    - ex: `static double s:[*], a[20][10]:[*][2];`
+    - Ex. `real, save :: s[*], a(10,20)[0:1,0:*]`
+    - Ex. `static double s:[*], a[20][10]:[*][2];`
     - Non-static and non-allocatable local coarray (ex. real :: s[*]) is not allowed in Fortran.
   - [F] allocatable --> see **3.2 Allocatable Local Coarray**
-    - ex. `real,allocatable :: s[:], a(:)[:,:]`
-    - ex. `real,allocatable,save :: s[:], a(:)[:,:]`
+    - Ex. `real,allocatable :: s[:], a(:)[:,:]`
+    - Ex. `real,allocatable,save :: s[:], a(:)[:,:]`
   - [C] TBD
 - coarray dummy arguments
   - non-allocatable --> see **3.3 Static Dummy Coarray**
-    - ex: `subroutine foo(s, a); real :: s[*], a(10,20)[0:1,0:*]`
-    - ex: `function foo(double s:[*], double a[20][10]:[*][2]) { ... }`
+    - Ex. `subroutine foo(s, a); real :: s[*], a(10,20)[0:1,0:*]`
+    - Ex. `function foo(double s:[*], double a[20][10]:[*][2]) { ... }`
   - [F] allocatable --> see **3.4 Allocatable Dummy Coarray**
-    - ex: `subroutine foo(s, a); real, allocatable :: s[:], a(:,:)[:,:]`
+    - Ex. `subroutine foo(s, a); real, allocatable :: s[:], a(:,:)[:,:]`
   - [C] TBD
 - [F] use- and host-associated coarrays
   - static --> see 3.5
@@ -88,6 +88,7 @@ NOTE
 
 NOTE
 - [F] It is assumed that all modules that is use-associated in the procedure is already converted by the Conversion pass#1.
+- [C] Corresponding to the allocatable dummy coarray in Fortran, transcriptive-size of coarray might be needed. For example, `function foo(double *a:[:]);`
 
 #### 2.2.2 Conversion of Execution Statements and Expressions
 
