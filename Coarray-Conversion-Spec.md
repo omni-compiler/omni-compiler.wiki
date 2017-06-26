@@ -127,7 +127,6 @@ TBD
 ### 3.3 Static Dummy Coarray
 ### 3.4 Allocatable Dummy Coarray 
 ### 3.5 [F] Static Use-associated Coarray
-### 3.6 [F] Allocatable Use-associated Coarray + removeDeclOfCoarray
 
 
 ## 4. Conversion of Execution Statements and Expressions
