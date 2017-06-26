@@ -85,21 +85,20 @@ NOTE
 - [F] special handling for some coarrays defined in module --> see **3.5 Static Module Coarray**
   - use-associalted static coarrays in the procedure
   - host-associated static coarrays in the module procedure
-  - Ex. while coarray b of moo is converted inside moo, coarray a of moo will be converted to variables a of foo and a of bar:
-```
-    BERORE                              AFTER
+  - Ex. while allocatable coarray b of moo is converted inside moo, static coarray a of moo will be converted to variables a of foo and a of bar:
+```    BERORE                              AFTER
       module moo                          module moo
         real :: a(10)[*]                                                         ! a was removed from here.
         real, allocatable :: b(:)[:]        real, pointer :: b(:)                ! b was converted.
       contains                            contains
         subroutine foo                      subroutine foo
-                                              pinter(xmpf_crayptr_a, a)                   ! a was moved to here and
+                                              pointer(xmpf_crayptr_a, a)                  ! a was moved to here and
                                               common /xmpf_crayptr_moo_a/xmpf_crayptr_a   ! converted.
           ...                                 ...
         end subroutine                      end subroutine
       end module                          end module
       subroutine bar                      subroutine bar
-                                            pinter(xmpf_crayptr_a, a)                   ! a was moved to here and
+                                            pointer(xmpf_crayptr_a, a)                  ! a was moved to here and
                                             common /xmpf_crayptr_moo_a/xmpf_crayptr_a   ! converted.
         ...                                 ...
       end subroutine                      end subroutine
@@ -107,7 +106,6 @@ NOTE
  
 NOTE
 - [C] Corresponding to the allocatable dummy coarray in Fortran, transcriptive-size of coarray might be needed. For example, `function foo(double *a:[:]);`
-- [F] Static 
 
 #### 2.2.2 Conversion of Execution Statements and Expressions
 
