@@ -23,8 +23,6 @@ Chapter 3. Technical Summary（技術概要） --> [[Coarray Technical Summary]]
 
 ### 1.1 Example of Coarray Program Translation
 
-![Example of translation with initialization codes](images/omnitraverse_trans.png)
-
 - The Coarray translator converts **User program** to **translated user program**. It translates Fortran/C program including coarray features into [F] Fortran 90/95-level/[C] usual C (Sections 2, 3 and 4).
 - The Coarray translatpr generates **initializers for user procedures** respectively corresponding to all external and internal user procedures that contain coarray features (Section 5). The figure shows a set of initializers `xmpf_traverse_initcoarray_`_procname_ corresponding to all external and internal procedures `mo`, `main`, `s1` and `s2` of `s1`. to initialize static coarrays declared in the procedures. Similarly, another set of initializers `xmpf_traverse_countcoarray_`_procname_ is also generated to sum up sizes of static coarrays previously.
 - The XMP translator converts directives for coarrays (Section 6). The names of the subroutines/functions are not changed except the name of the main program changed to [F] `xmpf_main`/[C] `xmp_main`. 
@@ -34,6 +32,8 @@ Chapter 3. Technical Summary（技術概要） --> [[Coarray Technical Summary]]
   - The translated user programs,
   - The initializers, and
   - The callers for initializers.
+
+![Example of translation with initialization codes](images/omnitraverse_trans.png)
 
 
 
