@@ -87,7 +87,7 @@ NOTE
   - host-associated static coarrays in the module procedure
   - Ex. while the declaration of allocatable coarray moo.b is converted where it is, the declaration of static coarray moo.a is moved into procedures foo and bar and converted respectively:
 ```
-    **BERORE**                              **AFTER**
+    BERORE                              AFTER
       module moo                          module moo
         real :: a(10)[*]                                                         ! a was removed from here.
         real, allocatable :: b(:)[:]        real, pointer :: b(:)                ! b was converted.
@@ -123,17 +123,24 @@ TBD
 
 ## 3. Conversion of Coarray Declarations
 
+Conversion of coarray declarations are described here using typical examples. 
+Some trivial statements and lines (e.g., EXTERNAL declaration of library functions and #-lines) may often be omitted.
+
 ### 3.1 Static Local Coarray
 Source: XMPtransCoarrayRun.java: transDeclPart_staticLocal()
 
 Input
 ```
-  subroutine ex1
-    real,save :: v1(10,20)[4,*]
-    ...
-  end subroutine
+CASE: PROCEDURE                               CASE: MODULE
+  subroutine ex1                                module ex1
+    real,save :: v1(10,20)[4,*]                   real :: v1(10,20)[4,*]
+    ...                                           ...
+  end subroutine                                end module
 ```
 Translation
+- The pointer to descriptor `xmpf_descptr_v1` is declared as INTEGER(kind=8) and common-associated to public.
+- [RS/RA] The address of `v1` is common-associated to public via cray pointer `xmpf_crayptr_v1`. It is not fixed at the compile time.
+- [CA] The data object `v1` is common-associated to public. It is allocated by the Fortran system with linker.
 ```
 RS/RA METHODS                                          CA METHOD
  SUBROUTINE ex1                                         SUBROUTINE ex1
@@ -145,9 +152,14 @@ RS/RA METHODS                                          CA METHOD
   COMMON / xmpf_crayptr_ex1_v1 / xmpf_crayptr_v1         COMMON / xmpf_coarrayvar_ex1_v1 / v1
  END SUBROUTINE                                         END SUBROUTINE
 ```
-Initializer
+Init Procedure
 ```
 RS/RA METHODS                                                CA METHOD
+ SUBROUTINE xmpf_traverse_countcoarray_ex1 ( )
+  use xmpf_coarray_decl
+  CALL xmpf_coarray_count_size ( 200 , 4 )
+ END SUBROUTINE xmpf_traverse_countcoarray_ex1
+
  SUBROUTINE xmpf_traverse_initcoarray_ex1 ( )                 SUBROUTINE xmpf_traverse_initcoarray_ex1 ( ) 
   use xmpf_coarray_decl                                        use xmpf_coarray_decl                       
   INTEGER ( KIND= 8 ) :: xmpf_descptr_v1                       INTEGER ( KIND= 8 ) :: xmpf_descptr_v1      
