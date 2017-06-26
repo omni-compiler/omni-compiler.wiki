@@ -129,7 +129,7 @@ Some trivial statements and lines (e.g., EXTERNAL declaration of library functio
 ### 3.1 Static Local Coarray
 Source: XMPtransCoarrayRun.java: transDeclPart_staticLocal()
 
-Input
+Input Procedure/module `ex1`
 ```
 CASE: PROCEDURE                               CASE: MODULE
   subroutine ex1                                module ex1
@@ -137,7 +137,7 @@ CASE: PROCEDURE                               CASE: MODULE
     ...                                           ...
   end subroutine                                end module
 ```
-Translation
+Translation Output for `ex1`
 - The pointer to descriptor `xmpf_descptr_v1` is declared as INTEGER(kind=8) and common-associated to public.
 - [RS/RA] The address of `v1` is common-associated to public via cray pointer `xmpf_crayptr_v1`. It is not fixed at the compile time.
 - [CA] The data object `v1` is common-associated to public. It is allocated by the Fortran system with linker.
@@ -152,7 +152,12 @@ RS/RA METHODS                                          CA METHOD
   COMMON / xmpf_crayptr_ex1_v1 / xmpf_crayptr_v1         COMMON / xmpf_coarrayvar_ex1_v1 / v1
  END SUBROUTINE                                         END SUBROUTINE
 ```
-Init Procedure
+Generated Initializer for `ex1`
+- [RS/RA] `xmpf_traverse_countcoarray_ex1` is generated to sum up the memory size of static coarrays declared in `ex1` before the execution of the program. It is not needed in the CA method.
+- [RS/RA] Using `xmpf_coarray_alloc_static`, 200 elements of 4-byte data object will be allocated and registered before the execution of the program. The local address will be returned via `xmpf_crayptr_v1` and the descriptor will be returned via `xmpf_descptr_v1`.
+- [CA] Using `xmpf_coarray_regmem_static`, 200 elements of 4-byte data object that starts from the address of `v1` will be registered before the execution of the program. The descriptor will be returned via `xmpf_descptr_v1`.
+- Corank and codimensions will be set corresponding to the descriptor.
+- The name of the coarray can be set corresponding to the descriptor. This is optional for runtime messages and debugging.
 ```
 RS/RA METHODS                                                CA METHOD
  SUBROUTINE xmpf_traverse_countcoarray_ex1 ( )
