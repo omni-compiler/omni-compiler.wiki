@@ -185,10 +185,10 @@ RS/RA METHODS                                                CA METHOD
 #### NOTE
 In order to generate the initializer separated from user procedure `ex1`, some static numbers (e.g., 200 as the size of `v1`, 4 as the kind parameter of `v1` and 2 as the rank of `v1`) should be inherited from `ex1` to the initializer. In general, the numbers may be given in the form of constant expressions possibly including PARAMETER variables and reference of user-defined derived types. For the implementation, two alternative strategy were compared:
 
-1. Building the expression and expanding it in the initializer. E.g., the third parameter of `xmpf_coarray_alloc_static` becomes "(10-1+1)*(20-1*1)" instead of 200. 
+1. Building the expression and expanding it in the initializer. E.g., the third parameter of `xmpf_coarray_alloc_static` becomes `"(10-1+1)*(20-1*1)"` instead of 200. 
 If the expression includes the parameter variables that is defined in `ex1` or in the host- or use-associated procedures directly or indirectly, all corresponding names and definitions must be copied across the scopes.
 
-2. Building the expression, calculating it at the translation-time, and expanding the result in the initializer. E.g., the third parameter of `xmpf_coarray_alloc_static` becomes 200, the result of the calculation of (10-1+1)*(20-1*1).
+2. Building the expression, calculating it at the translation-time, and expanding the result in the initializer. E.g., the third parameter of `xmpf_coarray_alloc_static` becomes 200, the result of the calculation of `(10-1+1)*(20-1*1)`.
 To evaluate the constant expression, constant folding technique is needed. It should contain evaluation of integer arithmetic operations, evaluation of some intrinsic functions such as max and min, and replacement of parameter variables to the expressions.
 
 In the implementation, the strategy 2 was selected and `cfold` (constant folding) method of `Xobject` was made.
