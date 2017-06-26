@@ -87,18 +87,23 @@ NOTE
   - host-associated static coarrays in the module procedure
   - Ex. while coarray b of moo is converted inside moo, coarray a of moo will be converted to variables a of foo and a of bar:
 ```
-         module moo
-           real :: a(10)[*]                                
-           real, allocatable :: b(:)[:]
-         contains
-           subroutine foo
-             ...
-           end subroutine
-         end module
+      BERORE                                AFTER
+        module moo                            module moo
+          real :: a(10)[*]                                                           ! a was removed from here.
+          real, allocatable :: b(:)[:]          real, pointer :: b(:)                ! b was converted.
+        contains                              contains
+          subroutine foo                        subroutine foo
+                                                  pinter(xmpf_crayptr_a, a)                   ! a was moved to here and
+                                                  common /xmpf_crayptr_moo_a/xmpf_crayptr_a   ! converted.
+            ...                                   ...
+          end subroutine                        end subroutine
+        end module                            end module
 
-         subroutine bar
-           ...
-         end subroutine
+        subroutine bar                        subroutine bar
+                                                pinter(xmpf_crayptr_a, a)                   ! a was moved to here and
+                                                common /xmpf_crayptr_moo_a/xmpf_crayptr_a   ! converted.
+          ...                                   ...
+        end subroutine
 ```
  
 NOTE
