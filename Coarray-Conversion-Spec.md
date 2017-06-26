@@ -87,7 +87,7 @@ NOTE
   - host-associated static coarrays in the module procedure
   - Ex. while the declaration of allocatable coarray moo.b is converted where it is, the declaration of static coarray moo.a is moved into procedures foo and bar and converted respectively:
 ```
-    BERORE                              AFTER
+    **BERORE**                              **AFTER**
       module moo                          module moo
         real :: a(10)[*]                                                         ! a was removed from here.
         real, allocatable :: b(:)[:]        real, pointer :: b(:)                ! b was converted.
