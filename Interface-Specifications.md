@@ -31,12 +31,18 @@ They are defined in the files `libxmp/src/xmpco_*.c` and `libxmp/include/xmpco_i
 **`void XMPCO_deregmem_coarray(CoarrayInfo_t *cinfo);`**
 
 **`void XMPCO_malloc_pool(void);`**
+
 **`void XMPCO_count_size(int count, size_t element);`**
+
 **`void XMPCO_prolog(ResourceSet_t **rset, int namelen, char *name);`**
+
 **`void XMPCO_epilog(ResourceSet_t **rset);`**
 
 
 ## Built-in Functions for Users (in xmpco_alloc.c)
- size_t xmp_coarray_malloc_bytes(void);
- size_t xmp_coarray_allocated_bytes(void);
- size_t xmp_coarray_garbage_bytes(void);
+
+**`size_t xmp_coarray_malloc_bytes(void);`**
+
+**`size_t xmp_coarray_allocated_bytes(void);`**
+
+**`size_t xmp_coarray_garbage_bytes(void);`**
