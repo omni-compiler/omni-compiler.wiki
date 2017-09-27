@@ -11,30 +11,40 @@ They are defined in the files `libxmp/src/xmpco_*.c` and `libxmp/include/xmpco_i
 # 2. Object Interface
 
 ## 2.1 Memory Allocation (in xmpco_alloc.c)
-### `CoarrayInfo_t *XMPCO_malloc_coarray(char **addr, int count, size_t element, ResourceSet_t *rset);`
-Arguments
-* Input `count, element, rset`
-* Output `addr` 
-Description
+
+### 2.1.1 Allocatable Coarrays
+
+**[RS,RA] `CoarrayInfo_t *XMPCO_malloc_coarray(char **addr, int count, size_t element, ResourceSet_t *rset);`**
+* [RS] Occupy `count` * `element`-byte for a coarray data object from the memory pool.
 * [RA] Allocate `count` * `element`-byte for a coarray data object and registered it in the communication library. 
-* [RS] Occupy `count` * `element`-byte for a coarray data object from the memory pool, which is registered previously.
 * Make `rset` have the coarray if `rset` is not NULL.
+* Set the local address to the coarray object in 'addr'.
+* Return the descriptor of the coarray.
 
-### `CoarrayInfo_t *XMPCO_regmem_coarray(void *var, int count, size_t element, ResourceSet_t *rset);`
-Arguments
-* Input `var, count, element, rset`
-Description
-* [CA] Register the address of `var` with length `count` * `element`-byte in the communication library. 
+**[CA] `CoarrayInfo_t *XMPCO_regmem_coarray(void *var, int count, size_t element, ResourceSet_t *rset);`**
+* Register address `var` and length `count` * `element` as a new coarray object in the communication library. 
 * Make `rset` have the coarray if `rset` is not NULL.
+* Return the descriptor of the coarray.
 
-### `CoarrayInfo_t *XMPCO_malloc_staticCoarray(char **addr, int count, size_t element, int namelen, char *name);`
+**[RS,RA] `void XMPCO_free_coarray(CoarrayInfo_t *cinfo);`**
 
- 
-### `CoarrayInfo_t *XMPCO_regmem_staticCoarray(void *var, int count, size_t element, int namelen, char *name);`
 
-### `void XMPCO_free_coarray(CoarrayInfo_t *cinfo);`
 
-### `void XMPCO_deregmem_coarray(CoarrayInfo_t *cinfo);`
+**[CA] `void XMPCO_deregmem_coarray(CoarrayInfo_t *cinfo);`**
+
+
+### 2.1.2 Static Coarrays
+
+**[RS,RA] `CoarrayInfo_t *XMPCO_malloc_staticCoarray(char **addr, int count, size_t element, int namelen, char *name);`**
+* [RS] If the size `count * element` is not larger than the threshold, share the size from the memory pool for the coarray. Else, share the size from the One-sided Heap for the coarray.
+* [RA] If the size `count * element` is not larger than the threshold, share the size from the memory pool for the coarray. Else, allocate and register the size for the coarray.
+* If `name` is not NULL, set the variable name `name' whose length is 'namelen' to the library for debugging.
+* Return `addr` that is the local address to the coarray object.
+
+**[CA] `CoarrayInfo_t *XMPCO_regmem_staticCoarray(void *var, int count, size_t element, int namelen, char *name);`**
+* Register address `var` and length `count` * `element` as a new coarray object in the communication library. 
+* Make `rset` have the coarray if `rset` is not NULL.
+* If `name` is not NULL, set the variable name `name' whose length is 'namelen' to the library for debugging.
 
 ### `void XMPCO_malloc_pool(void);`
 
