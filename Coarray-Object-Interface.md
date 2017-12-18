@@ -1,5 +1,6 @@
 ## Contents
-Chapter 2. Object Interface Specifications（インタフェース仕様）
+Object Interface Specifications（インタフェース仕様）
+0. Terms and Common Rules
 1. Allocation and Registration of Static Coarray
 2. Setting and Inquiry of Coarray Attributes
 3. (De)allocation and (De)registration of Allocatable Coarray
@@ -13,17 +14,17 @@ Chapter 2. Object Interface Specifications（インタフェース仕様）
 11. Notes
 
 ***
-# Chapter 2. Object Interface Specifications
+## 0. Terms and Common Rules
 ***
 
-## Terms
+### Terms
 #### registration
 Recording the address and the size of the data to the communication library.  
 The registration is collective and may contain memory pin-down, acquirement of the global address, 
 multicasting information among images.
 After the registration, the data is allowed to be accessed from the other images via the global address.
 
-## Common Rules
+### Common Rules
 #### Arguments **`namelen`** and **`name`**
 Additional arguments to the object interface, which represent the name of the variable 
 or the procedure corresponding to the library call. 
@@ -33,7 +34,9 @@ Since they are used only for diagnostic message output and debugging purpose,
 they can be omitted by setting `namelen` to zero.
 
 
+***
 ## 1. Allocation and Registration of Static Coarray
+***
 
 Subroutines/functions should be called before execution of the program in this order:
 
