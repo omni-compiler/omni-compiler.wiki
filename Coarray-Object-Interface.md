@@ -22,9 +22,10 @@ Chapter 3. Technical Summary（技術概要） --> [[Coarray Technical Summary]]
 
 ## Terms
 
-#### register
-Record the address and the size of the data to the communication library in order to allow the data to be accessed from the other images. 
+#### registration
+Recording the address and the size of the data to the communication library.  
 The registration is collective and may contain memory pin-down, acquirement of the global address, multicasting information among images.
+After the registration, the data is allowed to be accessed from the other images via the global address.
 
 ## Common Rules
 * Arguments **`namelen`** and **`name`** are added to many object interfaces. It to represent the name of the corresponding variable by the first `namelen` characters of `name`. The two arguments are referred only for diagnostic message output and debugging and are not used for the usual execution. 
@@ -33,16 +34,16 @@ The registration is collective and may contain memory pin-down, acquirement of t
 
 Subroutines/functions should be called before execution of the program in this order:
 
-* [RS method] [RA method]
-1. `coarray_count_size` for all static coarrays (1.1)
-2. `coarray_malloc_pool` (1.2)
-3. `coarray_alloc_static` for all static coarrays (1.3)
-4. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (2.1, 2.2)
+[RS] [RA]
+  1. `coarray_count_size` for all static coarrays (1.1)
+  2. `coarray_malloc_pool` (1.2)
+  3. `coarray_alloc_static` for all static coarrays (1.3)
+  4. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (2.1, 2.2)
 
-* [CA method]
-1. `coarray_malloc_pool` (1.2)
-2. `coarray_regmem_static` for all static coarrays (1.4)
-3. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (2.1, 2.2)
+[CA]
+  1. `coarray_malloc_pool` (1.2)
+  2. `coarray_regmem_static` for all static coarrays (1.4)
+  3. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (2.1, 2.2)
 
 
 ### 1.1 Summing up sizes of static coarrays [RS method] [RA method]
