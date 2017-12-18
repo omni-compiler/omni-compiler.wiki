@@ -35,10 +35,10 @@ After the registration, the data is allowed to be accessed from the other images
 Subroutines/functions should be called before execution of the program in this order:
 
 [RS] [RA]
-  1. `coarray_count_size` for all static coarrays (1.1)
-  2. `coarray_malloc_pool` (1.2)
-  3. `coarray_alloc_static` for all static coarrays (1.3)
-  4. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (2.1, 2.2)
+1. `coarray_count_size` for all static coarrays (1.1)
+2. `coarray_malloc_pool` (1.2)
+3. `coarray_alloc_static` for all static coarrays (1.3)
+4. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (2.1, 2.2)
 
 [CA]
   1. `coarray_malloc_pool` (1.2)
@@ -46,7 +46,7 @@ Subroutines/functions should be called before execution of the program in this o
   3. `coarray_set_corank` and `coarray_set_codim` for all static coarrays (2.1, 2.2)
 
 
-### 1.1 Summing up sizes of static coarrays [RS method] [RA method]
+### 1.1 xmpf_coarray_count_size [RS] [RA]
 ```
 [F] subroutine xmpf_coarray_count_size(count, element)
     integer, intent(in) :: count, element
