@@ -1,10 +1,9 @@
 ## Contents
 Object Interface Specifications（インタフェース仕様）
+
 1. Terms and Common Rules
-Memory Management
 2. Initialization of Static Coarrays
 3. Allocation/deallocation of Allocatable Coarrays
-Communication and Synchronization
 4. PUT and GET Communications
 5. Argument Passing
 6. Image Control Statements
@@ -30,20 +29,20 @@ It contains the communication buffer `localBuf` and a small system area.
 It may also contain static and allocatable coarrays, depending on the memory management method.
 
 #### The Runtime Sharing (RS) method
-The memory management method, where: 
+A memory management method, where: 
 * Memory Pool is allocated and registered with the size specified by the user,
 * Static coarrays are shared from the Memory Pool, and
 * Allocatable coarrays are pulled from and pushed to the Memory Pool.
 
 #### The Runtime Allocation (RA) method
-The memory management method, where:
+A memory management method, where:
 * Memory Pool is allocated and registered with the size added the total size of static coarrays, 
 which is calculated before the program execution.
 * Static coarrays are shared from the Memory Pool, and
 * Allocatable coarrays are allocated at runtime and registered with the communication library.
 
 #### The Compiler Allocation (CA) method
-The memory management method, where:
+A memory management method, where:
 * Memory Pool is allocated and registered not including the sizes of coarrays,
 * Static coarrays are declared as static variables of the base language and 
 registered with the communication library, and
@@ -54,8 +53,8 @@ registered with the communication library, and
 #### Arguments **`namelen`** and **`name`**
 Additional arguments to the object interface, which represent the name of the variable 
 or the procedure corresponding to the library call. 
-E.g., if `namelen` is 3 and `name` is "abcdef...", then the name corresponding 
-to the library call is "abc".
+E.g., if `namelen` is 3 and `name` is `"abcdef..."`, then the name corresponding 
+to the library call is `"abc"`.
 Since they are used only for diagnostic message output and debugging purpose, 
 they can be omitted by setting `namelen` to zero.
 
@@ -78,9 +77,7 @@ Static coarrays are allocated and regisgered before the program execution.
 
 
 ### 2.1 XMPCO_count_size [RS][RA]
-```
 void XMPCO_count_size(int count, size_t element);
-```
 * The size is calclated as `count * element`.
 If the size does not exceed `POOL_THRESHOLD`, the size is added to the size of 
 the memory pool. 
@@ -97,16 +94,13 @@ allocated out of the memory pool after the allocation of the memory pool.
 
 
 ### 2.2 XMPCO_malloc_pool
-```
 void xmp_XMPCO_malloc_pool(void);
-```
 * [RS] Share the memory pool from the heap area that is previously allocated and registered.
 * [RA] [CA] Allocate and register the memory pool.
 * The size of the memory pool is the total size of the following data:
-
-** `localBuf` -- the static local buffer for one-sided communication. The size is defined in `xmpco_params.h`
-** The size of the system work area. The size is less than 100B.
-** The chunk of the static coarrays (excluding huge-size ones). The size is the sum of the sizes added by calling `XMPCO_count_size`
+  * `localBuf` -- the static local buffer for one-sided communication. The size is defined in `xmpco_params.h`
+  * The size of the system work area. The size is less than 100B.
+  * The chunk of the static coarrays (excluding huge-size ones). The size is the sum of the sizes added by calling `XMPCO_count_size`
 
 RESTRICTION
 * This function should be called once and before the program execution.
