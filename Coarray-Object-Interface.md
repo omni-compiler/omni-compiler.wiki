@@ -1,7 +1,7 @@
 ## Contents
 Object Interface Specifications（インタフェース仕様）
 
-1. Terms and Common Rules
+1. Terms
 2. Initialization of Static Coarrays
 3. Allocation/deallocation of Allocatable Coarrays
 4. PUT and GET Communications
@@ -13,10 +13,10 @@ Object Interface Specifications（インタフェース仕様）
 10. Runtime Environment Variables
 11. Notes
 
-***
-## 1. Terms and Common Rules
+------
 
-### 1.1 Terms
+## 1. Terms
+
 #### registration
 Recording the address and the size of the data to the communication library.  
 The registration is collective and may contain memory pin-down, acquirement of the global address, 
@@ -49,17 +49,8 @@ registered with the communication library, and
 * Allocatable coarrays are allocated at runtime and registered with the communication library.
 
 
-### 1.2 Common Rules
-#### Arguments **`namelen`** and **`name`**
-Additional arguments to the object interface, which represent the name of the variable 
-or the procedure corresponding to the library call. 
-E.g., if `namelen` is 3 and `name` is `"abcdef..."`, then the name corresponding 
-to the library call is `"abc"`.
-Since they are used only for diagnostic message output and debugging purpose, 
-they can be omitted by setting `namelen` to zero.
+------
 
-
-***
 ## 2. Initialization of Static Coarrays
 
 Static coarrays are allocated and regisgered before the program execution.
@@ -77,10 +68,12 @@ Static coarrays are allocated and regisgered before the program execution.
 
 
 ### 2.1 XMPCO_count_size [RS][RA]
-void XMPCO_count_size(int count, size_t element);
+
+    void XMPCO_count_size(int count, size_t element);
+
 * The size is calclated as `count * element`.
 If the size does not exceed `POOL_THRESHOLD`, the size is added to the size of 
-the memory pool. 
+the Memory Pool. 
 Else, the size is not added.
 
 RESTRICTION
@@ -88,23 +81,25 @@ RESTRICTION
 
 NOTE
 * This function is called for every static coarray in the program to evaluate 
-the total size of the memory pool before the allocation.
+the total size of the Memory Pool before the allocation.
 * Huge sizes are not be added because the huge-size static coarrays will be 
-allocated out of the memory pool after the allocation of the memory pool.
+allocated out of the Memory Pool after the allocation of the Memory Pool.
 
 
 ### 2.2 XMPCO_malloc_pool
-void xmp_XMPCO_malloc_pool(void);
-* [RS] Share the memory pool from the heap area that is previously allocated and registered.
-* [RA] [CA] Allocate and register the memory pool.
-* The size of the memory pool is the total size of the following data:
-  * `localBuf` -- the static local buffer for one-sided communication. The size is defined in `xmpco_params.h`
+
+    void xmp_XMPCO_malloc_pool(void);
+
+* [RS] Share the Memory Pool from the heap area that is previously allocated and registered.
+* [RA] [CA] Allocate and register the Memory Pool.
+* The size of the Memory Pool is the total size of the following data:
+  * `localBuf` -- the static local buffer for one-sided communication. The size is defined in `xmpco_params.h`.
   * The size of the system work area. The size is less than 100B.
-  * The chunk of the static coarrays (excluding huge-size ones). The size is the sum of the sizes added by calling `XMPCO_count_size`
+  * Static Chunk -- the chunk of the static coarrays. The size is determined by iterative invocation of `XMPCO_count_size`.
 
 RESTRICTION
 * This function should be called once and before the program execution.
-* [RS] The size of the memory pool cannot exceed the size of the heap area.
+* [RS] The size of the Memory Pool cannot exceed the size of the heap area.
 
 NOTE
 * [RS] The size of the heap area can be set with environment variable `XMP_ONESIDED_HEAP_SIZE`. 
@@ -113,71 +108,72 @@ For example:
 
 
 ### 2.3 XMPCO_malloc_staticCoarray [RS] [RA]
-```
-CoarrayInfo_t *XMPCO_malloc_staticCoarray(char **addr, int count, size_t element, int namelen, char *name);
-```
-* [RS] If the size `count * element` is not larger than `POOL_THRESHOLD`, share the size from the memory pool for the coarray. Else, share the size from Heap for the coarray.
-* [RA] If the size `count * element` is not larger than `POOL_THRESHOLD`, share the size from the memory pool for the coarray. Else, allocate and register the size for the coarray.
-* Return `addr` (the local address allocated for the coarray) and `descptr` (the address of the chunk information corresponding to the coarray).
+
+    CoarrayInfo_t *XMPCO_malloc_staticCoarray(char **addr, int count, size_t element, int namelen, char *name);
+
+* If the size `count * element` is not larger than `POOL_THRESHOLD`, share the size from the Static Chunk 
+of the Memory Pool. 
+* [RS] If the size `count * element` is larger than `POOL_THRESHOLD`, share the size from the Memory Pool outside
+of the Static Chunk. 
+* [RA] If the size `count * element` is larger than `POOL_THRESHOLD`, allocate the size in the standard C or
+the communication library and register the address and the size.
+* Set the local address of the coarray to `*addr` and return the descriptor of the coarray.
 
 
 ### 2.4 XMPCO_regmem_staticCoarray [CA]
-```
-CoarrayInfo_t *XMPCO_regmem_staticCoarray(void *var, int count, size_t element, int namelen, char *name);
-```
-* Register `addr` (the local address of the coarray) and the size `count * element` of the coarray. 
-* Return `descptr` (the address of the chunk information corresponding to the coarray).
 
-NOTE
-* While argument `addr` of `XMPCO_alloc_static` is intent(out) and the value is defined in the XMP runtime library, that of `XMPCO_regmem_static` is intent(in) and the value is defined in the Fortran/C system.
+    CoarrayInfo_t *XMPCO_regmem_staticCoarray(void *var, int count, size_t element, int namelen, char *name);
+
+* Register `var` (the local address of the coarray) and the size `count * element` of the coarray. 
+* Return the descriptor of the coarray.
 
 
 ### 2.5 Setting corank
-```
-void _XMPCO_set_corank(CoarrayInfo_t *cp, int corank);
 
-[F] subroutine XMPCO_set_corank(descptr, corank)
-    integer(kind=8), intent(in) :: descptr
-    integer, intent(in) :: corank
-[C] void xmp_XMPCO_set_corank(void *descptr, int corank);
-```
-* set `corank` (number of codimensions) of the coarray that is corresponding to the descriptor `descptr`.
+    void _XMPCO_set_corank(CoarrayInfo_t *cp, int corank);
+
+* set `corank` (number of codimensions) of the coarray corresponding to the descriptor `cp`.
 
 
 ### 2.6 Setting codimension
-```
-void _XMPCO_set_codim_withBounds(CoarrayInfo_t *cp, int dim, int lb, int ub);
-void _XMPCO_set_codim_withSize(CoarrayInfo_t *cp, int dim, int lb, int size);
 
-[F] subroutine XMPCO_set_codim(descptr, dim, lbound, ubound)
-    integer(kind=8), intent(in) :: descptr
-    integer, intent(in) :: dim, lbound, ubound
-[C] void XMPCO_set_codim(void *descptr, int dim, int lbound, int ubound);
-```
-* set `lbound` (lower bound) and `ubound` (upper bound) of the `dim`-th codimension for the coarray that corresponding to the descriptor `descptr`. The number of codimensions starts from 0 (0 <= `dim` < corank).
+    void _XMPCO_set_codim_withBounds(CoarrayInfo_t *cp, int dim, int lb, int ub);
+    void _XMPCO_set_codim_withSize(CoarrayInfo_t *cp, int dim, int lb, int size);
 
-DESCRIPTION
+* set the lower bound `lb`, upper bound `ub`, and the extent `size` of the `dim`-th codimension 
+for the coarray corresponding to the descriptor `cp`. 
+In the former form, `size` is evaluated as `ub - lb + 1`.
+In the latter form, `lb` is evaluated as `lb + size - 1`.
+* The number of codimensions starts from 0, i.e., 0 <= `dim` < corank.
 * For the last codimension, i.e., if `dim` is corank - 1, the value of `ubound` is ignored.
 
 RESTRICTION
-* This subroutine/function must be called after setting corank corresponding to the same `descptr`.
+* This function must be called after calling `_XMPCO_set_corank` for the same descriptor `cp`.
 
 
-### 2.3 Setting variable name
-```
-void _XMPCO_set_varname(CoarrayInfo_t *cp, int namelen, char *name);
-CoarrayInfo_t* _XMPCO_set_nodes(CoarrayInfo_t *cinfo, _XMP_nodes_t *nodes);
+### 2.7 Setting variable name
 
-[F] subroutine XMPCO_set_varname(descptr, namelen, name)
-    integer(kind=8), intent(in) :: descptr
-    integer, intent(in) :: namelen
-    character(len=*), intent(in) :: name
-[C] void XMPCO_set_varname(void *descptr, int namelen, char *name);
-```
-* set the name of the coarray variable (`name`) and the string length of the name (`namelen`) for the coarray corresponding to the descriptor (`descptr`).
+    void _XMPCO_set_varname(CoarrayInfo_t *cp, int namelen, char *name);
+
+* set the name of the coarray to the descriptor `cp`. 
+The character strings starting from `name` with the length `namelen` is copied 
+as the name of the coarray.
+E.g., if `namelen` is 3 and `name` is `"abcdef..."`, then the name is copied strings `"abc"`.
 
 NOTE
-* Calling this subroutine/function is optional. The name is used only for the message output and debugging.
+* Since the name of coarray is used only for diagnostic message output and debugging purpose in the
+runtime, the call of this function is optional.
+
+
+### 2.8 Setting the corresponding node
+
+    CoarrayInfo_t* _XMPCO_set_nodes(CoarrayInfo_t *cinfo, _XMP_nodes_t *nodes);
+
+* set the low-level descriptor `nodes`, which includes MPI communicatior, etc., 
+to the coarray descriptor `cinfo`.  If `cinfo` is not NULL, return `cinfo`.
+Else, return the created coarray descriptor.
+
+------------------
 
 
 ### 2.4 Inquiry of descriptor
