@@ -53,7 +53,7 @@ registered with the communication library, and
 ![RS method](images/CoarrayCommonRuntime-fig2-1.png "How about optional title for RS?")
 ![RA method](images/CoarrayCommonRuntime-fig2-2.png "RA method")
 ![CA method](images/CoarrayCommonRuntime-fig2-3.png)
-
+![Example of translation with initialization codes](images/omnitraverse_trans.png)
 
 ------
 
