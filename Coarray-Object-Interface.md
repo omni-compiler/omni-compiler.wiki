@@ -50,9 +50,9 @@ A memory management method, where:
 registered with the communication library, and
 * Allocatable coarrays are allocated at runtime and registered with the communication library.
 
-![RS method](./images/CoarrayCommonRuntime-fig2-1.png "How about optional title for RS?")
-![RA method](./images/CoarrayCommonRuntime-fig2-2.png "RA method")
-![CA method](./images/CoarrayCommonRuntime-fig2-3.png)
+![RS method](images/CoarrayCommonRuntime-fig2-1.png "How about optional title for RS?")
+![RA method](images/CoarrayCommonRuntime-fig2-2.png "RA method")
+![CA method](images/CoarrayCommonRuntime-fig2-3.png)
 
 
 ------
