@@ -1,10 +1,11 @@
 ## Contents
 Object Interface Specifications（インタフェース仕様）
 
-1. Terms
+1. Introduction
 2. Initialization of Static Coarrays
 3. Allocation/deallocation of Allocatable Coarrays
 4. Set Functions to CoarrayInfo
+
 
 4. PUT and GET Communications
 5. Argument Passing
@@ -17,8 +18,9 @@ Object Interface Specifications（インタフェース仕様）
 
 ------
 
-## 1. Terms
+## 1. Introduction
 
+### 1.1 Terms
 #### registration
 Recording the address and the size of the data to the communication library.  
 The registration is collective and may contain memory pin-down, acquirement of the global address, 
@@ -30,30 +32,27 @@ The memory area that is allocated and registered before the program execution.
 It contains the communication buffer `localBuf` and a small system area.
 It may also contain static and allocatable coarrays, depending on the memory management method.
 
+### 1.2 Memory Allocation Methods
 #### The Runtime Sharing (RS) method
-A memory management method, where: 
 * Memory Pool is allocated and registered with the size specified by the user,
 * Static coarrays are shared from the Memory Pool, and
 * Allocatable coarrays are pulled from and pushed to the Memory Pool.
 
 #### The Runtime Allocation (RA) method
-A memory management method, where:
 * Memory Pool is allocated and registered with the size added the total size of static coarrays, 
 which is calculated before the program execution.
 * Static coarrays are shared from the Memory Pool, and
 * Allocatable coarrays are allocated at runtime and registered with the communication library.
 
 #### The Compiler Allocation (CA) method
-A memory management method, where:
 * Memory Pool is allocated and registered not including the sizes of coarrays,
 * Static coarrays are declared as static variables of the base language and 
 registered with the communication library, and
 * Allocatable coarrays are allocated at runtime and registered with the communication library.
 
-![RS method](images/CoarrayCommonRuntime-fig2-1.png "How about optional title for RS?")
-![RA method](images/CoarrayCommonRuntime-fig2-2.png "RA method")
-![CA method](images/CoarrayCommonRuntime-fig2-3.png)
-![Example of translation with initialization codes](images/omnitraverse_trans.png)
+![RS method](images/CoarrayCommonRuntime/fig2-1.png "RS method")
+![RA method](images/CoarrayCommonRuntime/fig2-2.png "RA method")
+![CA method](images/CoarrayCommonRuntime/fig2-3.png "CA method")
 
 ------
 
