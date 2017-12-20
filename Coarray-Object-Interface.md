@@ -34,14 +34,19 @@ The Chunk that contains small static coarrays and is shared from the Memory Pool
 
 #### Memory Pool
 The memory area that is allocated and registered before the program execution.
-It contains the communication buffer `localBuf` and a small system area.
-It may also contain a Static Chunk.
+It contains the communication buffer `localBuf`, a small system area, and an optional Static Chunk.
 
 ### 1.2 Memory Allocation Methods
+The RA and CA methods cannot be implemented over GASNet because GASNet does not support multiple registration or de-registration.
+
+The RS method has not been implemented over FJ-RDMA because no merit was found comparing to the RA method/FJ-RDMA.
+
 #### The Runtime Sharing (RS) method
 * Memory Pool is allocated and registered with the size specified by the user,
 * Static coarrays are shared from the Memory Pool, and
 * Allocatable coarrays are pulled from and pushed to the Memory Pool.
+
+![RS method](images/CoarrayCommonRuntime/fig2-1.png "RS method")
 
 #### The Runtime Allocation (RA) method
 * Memory Pool is allocated and registered with the size added the total size of static coarrays,
@@ -49,20 +54,19 @@ which is calculated before the program execution.
 * Static coarrays are shared from the Memory Pool, and
 * Allocatable coarrays are allocated at runtime and registered with the communication library.
 
+![RA method](images/CoarrayCommonRuntime/fig2-2.png "RA method")
+
 #### The Compiler Allocation (CA) method
 * Memory Pool is allocated and registered not including the sizes of coarrays,
 * Static coarrays are declared as static variables of the base language and
 registered with the communication library, and
 * Allocatable coarrays are allocated at runtime and registered with the communication library.
 
-![RS method](images/CoarrayCommonRuntime/fig2-1.png "RS method")
-![RA method](images/CoarrayCommonRuntime/fig2-2.png "RA method")
 ![CA method](images/CoarrayCommonRuntime/fig2-3.png "CA method")
 
-------
+*****
 
 ## 2. Initialization of Static Coarrays
-
 Static coarrays are allocated and regisgered before the program execution.
 
 [RS] [RA]
@@ -78,7 +82,6 @@ Static coarrays are allocated and regisgered before the program execution.
 
 
 ### 2.1 XMPCO_count_size [RS][RA]
-
 `void XMPCO_count_size(int count, size_t element);`
 
 * If the size does not exceed `POOL_THRESHOLD`, the size `count * element` is added to the size of
@@ -92,15 +95,15 @@ NOTE
 * The Static Chunk does not contain huge-size static coarrays that are to be allocated separately from the Static Chunk.
 
 ### 2.2 XMPCO_malloc_pool
-
 `void xmp_XMPCO_malloc_pool(void);`
 
-* [RS] Share the Memory Pool from the heap area that is previously allocated and registered.
-* [RA] [CA] Allocate and register the Memory Pool.
-* The size of the Memory Pool is the total size of the following data:
+* Get the descriptor of the Memory Pool from the lower-level runtime library.
+  * [RS] The memory pool is already allocated and registered by the low-level library.
+  * [RA] [CA] The memory pool is allocated and registered via the low-level library.
+* The Memory Pool initially contains the following data:
   * `localBuf` -- the static local buffer for one-sided communication. The size is defined in `xmpco_params.h`.
-  * The size of the system work area. The size is less than 100B.
-  * Static Chunk -- the chunk of the static coarrays. The size is determined by iterative calls of `XMPCO_count_size`.
+  * small work area for the system. The size is less than 100 bytes.
+  * [RS][RA] Static Chunk -- a Chunk shared by the static coarrays. The size is determined by iterative calls of `XMPCO_count_size`.
 
 RESTRICTION
 * This function should be called once and before the program execution.
@@ -113,9 +116,7 @@ For example:
 
 
 ### 2.3 XMPCO_malloc_staticCoarray [RS] [RA]
-
-`CoarrayInfo_t
-*XMPCO_malloc_staticCoarray(char **addr, int count, size_t element, int namelen, char *name);`
+`CoarrayInfo_t *XMPCO_malloc_staticCoarray(char **addr, int count, size_t element, int namelen, char *name);`
 
 * If the size `count * element` is not larger than `POOL_THRESHOLD`, then:
   * Share the size of memory from the Static Chunk.
@@ -127,39 +128,66 @@ For example:
 
 
 ### 2.4 XMPCO_regmem_staticCoarray [CA]
-
 `CoarrayInfo_t *XMPCO_regmem_staticCoarray(void *var, int count, size_t element, int namelen, char *name);`
 
 * Register `var` as the local address of the coarray and the size `count * element` of the coarray.
 * Return the descriptor of the coarray, that is a pointer to the CoarrayInfo corresponding to the coarray.
 
 
-------------------
+*****
+
+## 3. Allocation/deallocation of Allocatable Coarrays
+
+### 3.1 XMPCO_malloc_coarray [RS][RA]
+`extern CoarrayInfo_t *XMPCO_malloc_coarray(char **addr, int count, size_t element, ResourceSet_t *rset);`
+
+* [RS] Share the size of memory `count * element` from the Memory Pool. The memory manager determines the address at the top of the vacant area.
+* [RA] Allocate and register the size of memory  `count * element` by the standard C and the communication libraries.
++ Create a new CoarrayInfo corresponding to the coarray and link to the ResourceSet `rset` corresponding to the program context (e.g., a function).
+* Set the local address of the coarray to `*addr`
+* Return the descriptor of the coarray, that is the pointer to the created CoarrayInfo.
+
+
+### 3.2 XMPCO_free_coarray [RS][RA]
+`extern void XMPCO_free_coarray(CoarrayInfo_t *cinfo);`
+
+* Unlink the coarray of `cinfo` from the parent Chunk.
+* If the parent Chunk has already no coarrays, invoke the garbage collector.
+
+TBA: about the garbage collector
+
+
+### 3.3 XMPCO_regmem_coarray [CA]
+`extern CoarrayInfo_t *XMPCO_regmem_coarray(void *var, int count, size_t element, ResourceSet_t *rset);`
 
 
 
+### 3.4 XMPCO_deregmem_coarray [CA]
+`extern void XMPCO_deregmem_coarray(CoarrayInfo_t *cinfo);`
 
-------------------
 
+*****
+
+## 4. Set Functions to CoarrayInfo
 
 ### 4.1 Setting corank
 
-    void _XMPCO_set_corank(CoarrayInfo_t *cp, int corank);
+`void _XMPCO_set_corank(CoarrayInfo_t *cp, int corank);`
 
-* set `corank` (number of codimensions) of the coarray to CoarrayInfo `cp`.
+* set `corank` of the coarray to CoarrayInfo `cp`.
 
 
 ### 4.2 Setting codimension
 
-    void _XMPCO_set_codim_withBounds(CoarrayInfo_t *cp, int dim, int lb, int ub);
-    void _XMPCO_set_codim_withSize(CoarrayInfo_t *cp, int dim, int lb, int size);
+[F]`void _XMPCO_set_codim_withBounds(CoarrayInfo_t *cp, int dim, int lb, int ub);`
+[C]`void _XMPCO_set_codim_withSize(CoarrayInfo_t *cp, int dim, int lb, int size);`
 
 * set the lower bound `lb`, upper bound `ub`, and the extent `size` of the `dim`-th codimension
 for the coarray to CoarrayInfo `cp`.
-In the former form, `size` is evaluated as `ub - lb + 1`.
-In the latter form, `lb` is evaluated as `lb + size - 1`.
+  * In the former form, `size` is evaluated as `ub - lb + 1`.
+  * In the latter form, `lb` is evaluated as `lb + size - 1`.
 * The number of codimensions starts from 0, i.e., 0 <= `dim` < corank.
-* For the last codimension, i.e., if `dim` is corank - 1, the value of `ubound` is ignored.
+* The values of `ubound` and `size` are ignored for the last codimension (`dim` = corank - 1).
 
 RESTRICTION
 * This function must be called after calling `_XMPCO_set_corank` for the same CoarrayInfo `cp`.
@@ -167,7 +195,7 @@ RESTRICTION
 
 ### 4.3 Setting variable name
 
-    void _XMPCO_set_varname(CoarrayInfo_t *cp, int namelen, char *name);
+`void _XMPCO_set_varname(CoarrayInfo_t *cp, int namelen, char *name);`
 
 * set the name of the coarray to CoarrayInfo `cp`.
 The character strings starting from `name` with the length `namelen` is copied
@@ -181,11 +209,10 @@ runtime, the call of this function is optional.
 
 ### 4.4 Setting the corresponding node
 
-    CoarrayInfo_t* _XMPCO_set_nodes(CoarrayInfo_t *cinfo, _XMP_nodes_t *nodes);
+`CoarrayInfo_t* _XMPCO_set_nodes(CoarrayInfo_t *cinfo, _XMP_nodes_t *nodes);`
 
-* set the low-level descriptor `nodes`, which includes MPI communicatior, etc.,
-to CoarrayInfo `cinfo`.  If `cinfo` is not NULL, return `cinfo`.
-Else, return the pointer to the created CoarrayInfo.
+* Set the lower-level runtime descriptor `nodes` to CoarrayInfo `cinfo`. If `cinfo` is NULL, create a CoarrayInfo previously.
+* Return the input `cinfo` or the created CoarrayInfo.
 
 ------------------
 
@@ -208,8 +235,7 @@ NOTE
 
 
 
-## 3. (De)allocation and (De)registration of Allocatable Coarray
-TBA
+
 
 ## 4. PUT and GET Communications
 TBA
