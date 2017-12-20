@@ -4,6 +4,8 @@ Object Interface Specifications（インタフェース仕様）
 1. Terms
 2. Initialization of Static Coarrays
 3. Allocation/deallocation of Allocatable Coarrays
+4. Set Functions to CoarrayInfo
+
 4. PUT and GET Communications
 5. Argument Passing
 6. Image Control Statements
@@ -47,6 +49,10 @@ A memory management method, where:
 * Static coarrays are declared as static variables of the base language and 
 registered with the communication library, and
 * Allocatable coarrays are allocated at runtime and registered with the communication library.
+
+![RS method](./images/CoarrayCommonRuntime-fig2-1.png "How about optional title for RS?")
+![RA method](./images/CoarrayCommonRuntime-fig2-2.png "RA method")
+![CA method](./images/CoarrayCommonRuntime-fig2-3.png)
 
 
 ------
@@ -109,7 +115,8 @@ For example:
 
 ### 2.3 XMPCO_malloc_staticCoarray [RS] [RA]
 
-    CoarrayInfo_t *XMPCO_malloc_staticCoarray(char **addr, int count, size_t element, int namelen, char *name);
+    CoarrayInfo_t *XMPCO_malloc_staticCoarray(char **addr, int count, size_t element,
+                                              int namelen, char *name);
 
 * If the size `count * element` is not larger than `POOL_THRESHOLD`, share the size from the Static Chunk 
 of the Memory Pool. 
@@ -117,45 +124,54 @@ of the Memory Pool.
 of the Static Chunk. 
 * [RA] If the size `count * element` is larger than `POOL_THRESHOLD`, allocate the size in the standard C or
 the communication library and register the address and the size.
-* Set the local address of the coarray to `*addr` and return the descriptor of the coarray.
+* Set the local address of the coarray to `*addr` and return the pointer to the coarray information CoarrayInfo.
 
 
 ### 2.4 XMPCO_regmem_staticCoarray [CA]
 
-    CoarrayInfo_t *XMPCO_regmem_staticCoarray(void *var, int count, size_t element, int namelen, char *name);
+    CoarrayInfo_t *XMPCO_regmem_staticCoarray(void *var, int count, size_t element,
+                                              int namelen, char *name);
 
 * Register `var` (the local address of the coarray) and the size `count * element` of the coarray. 
-* Return the descriptor of the coarray.
+* Return the pointer to CoarrayInfo.
 
 
-### 2.5 Setting corank
+------------------
+
+
+
+
+------------------
+
+
+### 4.1 Setting corank
 
     void _XMPCO_set_corank(CoarrayInfo_t *cp, int corank);
 
-* set `corank` (number of codimensions) of the coarray corresponding to the descriptor `cp`.
+* set `corank` (number of codimensions) of the coarray to CoarrayInfo `cp`.
 
 
-### 2.6 Setting codimension
+### 4.2 Setting codimension
 
     void _XMPCO_set_codim_withBounds(CoarrayInfo_t *cp, int dim, int lb, int ub);
     void _XMPCO_set_codim_withSize(CoarrayInfo_t *cp, int dim, int lb, int size);
 
 * set the lower bound `lb`, upper bound `ub`, and the extent `size` of the `dim`-th codimension 
-for the coarray corresponding to the descriptor `cp`. 
+for the coarray to CoarrayInfo `cp`. 
 In the former form, `size` is evaluated as `ub - lb + 1`.
 In the latter form, `lb` is evaluated as `lb + size - 1`.
 * The number of codimensions starts from 0, i.e., 0 <= `dim` < corank.
 * For the last codimension, i.e., if `dim` is corank - 1, the value of `ubound` is ignored.
 
 RESTRICTION
-* This function must be called after calling `_XMPCO_set_corank` for the same descriptor `cp`.
+* This function must be called after calling `_XMPCO_set_corank` for the same CoarrayInfo `cp`.
 
 
-### 2.7 Setting variable name
+### 4.3 Setting variable name
 
     void _XMPCO_set_varname(CoarrayInfo_t *cp, int namelen, char *name);
 
-* set the name of the coarray to the descriptor `cp`. 
+* set the name of the coarray to CoarrayInfo `cp`. 
 The character strings starting from `name` with the length `namelen` is copied 
 as the name of the coarray.
 E.g., if `namelen` is 3 and `name` is `"abcdef..."`, then the name is copied strings `"abc"`.
@@ -165,13 +181,13 @@ NOTE
 runtime, the call of this function is optional.
 
 
-### 2.8 Setting the corresponding node
+### 4.4 Setting the corresponding node
 
     CoarrayInfo_t* _XMPCO_set_nodes(CoarrayInfo_t *cinfo, _XMP_nodes_t *nodes);
 
 * set the low-level descriptor `nodes`, which includes MPI communicatior, etc., 
-to the coarray descriptor `cinfo`.  If `cinfo` is not NULL, return `cinfo`.
-Else, return the created coarray descriptor.
+to CoarrayInfo `cinfo`.  If `cinfo` is not NULL, return `cinfo`.
+Else, return the pointer to the created CoarrayInfo.
 
 ------------------
 
