@@ -1,6 +1,6 @@
 - [[How to use Issue (Japanese)|Issueについて]]
 - [[Document of omni-compiler]]
-- [[SRA]](sra/)
+- SRA
   - 2021
     - 議事録・報告書
       - [[2021/01/12]](sra/meeting/20210112.md)
