@@ -1,3 +1,3 @@
 - [[How to use Issue (Japanese)|Issueについて]]
 - [[Document of omni-compiler]]
-- [[sra-minutes|SRA]]
+- [[SRA|sra-minutes]]
