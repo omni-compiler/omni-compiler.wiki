@@ -1,0 +1,54 @@
+# 2022/10/20 議事録
+
+## 先週(2022/10/06)議事内容
+- カーネルが2つ以上で動かないのは間違いで、N 個のカーネルでは動いていた。(SRA)
+
+- CG のサンプルプログラムの無駄な処理があるので、
+  Haris のコードの OpenMP 化とあわせて書き換えようとしている。(SRA)
+
+- Omni ではな GCC でコンパイルしている部分があるように見えた。(理研)
+  - そのような箇所はないはず。(SRA)
+    - 理研側で確認して、何かあれば報告する。(理研)
+
+  - master ブランチが動作しなくなっている。(SRA)
+    - その認識はなかった。
+      最新の作業は omp2 ブランチで作業している。(理研)
+
+- 動画の再生プログラムの作業を進めて欲しい。
+  - OpenCV の古いバージョン(C 版)を使用しようとしている。(SRA)
+    - それで良い。(理研)
+
+- Omni 環境で問題ないのであれば GCC 環境構築は行わなくて良いか？(SRA)
+  - 作業に問題がないようであれば、それで良い。(理研)
+
+- 次回ミーティング
+  - 2022/10/20(木) 14:00 - Zoom
+
+## 進捗報告
+### 今週の進捗
+- Haris のコードの OpenMP 化
+  - OpenCV 3.4.18 C API で movie player を作成完了
+  - OpenCV 3.4.18 w/ Qt5 + ffmpeg backend 環境構築完了するも、
+    結局 C API が deprecated されていなくても movie player を起動させたら
+    [ WARN:0@14.554] cvCreateFileCaptureWithPreference: backend FFMPEG doesn't support legacy API anymore. 
+    のメッセージとともに core dump.
+  - OpenCV 4.6.0 w/ Qt5 + ffmepg backend 環境の構築完了
+  - OpenCV 4.x 系 C++ Video I/O API および cv::Mat 内の raw pixel data へのアクセス方法の調査開始
+
+- OpenMP taskoffload/OpenACC + gcc のコンパイル環境構築
+  - 終了
+    OpenMP ランタイムをダミーとし、その状況で去年の納品物でテストが実行できることを確認した。
+
+### 次週の予定
+- Haris のコードの movie player 部分の OpenCV C++ API による実装
+
+- Rodinia ベンチマーク環境構築
+
+### 問題点
+- OpenCV は (すくなくとも C API 使用時には) Video I/O module 起動時に
+  自身で起動できるすべてのスレッドを一挙に起動してしまう。
+  これらが常に CPU を消費しているなら、すこし考えなければならないことがあるかもしれない
+
+### その他
+- 成果物(作業報告書、議事録など)は、昨年度同様に GitHub にアップロードすることで良いでしょうか？
+   - 上記で良いようでしたら、書き込み権限をいただけないでしょうか。
