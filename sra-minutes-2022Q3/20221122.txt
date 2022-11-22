@@ -1,0 +1,37 @@
+# 2022/11/22 SRA 進捗報告
+
+## 前回(2022/11/02)議事内容
+- OpenACC ビルドはブランチを新たに作成し、
+  OpenACC のライブラリとリンクし、Haris のデモを動作するようにして欲しい。(理研)
+  - 了解した。(SRA)
+
+- 優先順位は alloc が高いので、可能であれば alloc を実装して欲しい。(理研)
+  - まずは Haris を作って検討する。(SRA)
+
+- Rodinia ベンチマーク環境構築は今回の結果を納品することで良い。(理研)
+  - 了解した。(SRA)
+
+- 次回ミーティング
+  - 2022/11/22(火) 17:00 - Zoom
+
+## 進捗報告
+### 今週の進捗
+- Haris のコードの movie player 部分の OpenCV C++ API による実装
+ - movie player 完成
+ - cv::Mat::data() から kernel に C の一次元配列として画像データを渡せるようにするためのレイヤを実装中
+
+- Omni master branch での OpenMP -> OpenACC 変換
+ - OpenACC-revive branch にて作業中，現在 solve_vv, Rodinia で検証中
+
+- OpenMP map(alloc)
+ - 対応済みであった
+ - 検証コードを書き，OpenACC に落ちて期待通りに動作することを確認
+ - OpenACC 1.0 が delete を持っていないため，map(delete) は未実装．
+ - OpenMP map(alloc) は，どうやら永続化されるので 任意の kernel の複数呼び出しで map(alloc: a) と map(delete: a) がペアになっていなくても良いようである．
+ - しかし，現在の OpenACC 側の実装では，常に kernel の終了時に data create された領域は解放されているので，alloc された領域の内部が kernel の呼び出し間で保存されず，前述の永続性が保証されない．よって，それを期待するコードは正常に動作しない．
+
+### 次週の予定
+- Haris のコードの movie player 部分の OpenCV C++ API による実装
+
+### 問題点
+
