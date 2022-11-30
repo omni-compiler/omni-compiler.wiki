@@ -1,0 +1,36 @@
+# 2022/12/01 SRA 進捗報告
+
+## 前回(2022/11/22)議事内容
+- Haris のコードの movie player 部分の OpenCV C++ API による実装
+  - デモに使用する動画は用意する。(理研)
+
+  - デモ環境の構築には OpenCV など多少詰まるところがある。(SRA)
+
+  - iFFT は不要なので、画像とは関係なく Six step FFT を
+    実装して欲しい。(理研)
+    - 了解した。(SRA)
+
+- Omni master branch での OpenMP -> OpenACC 変換
+  - OpenACC-revive branch にて作業を行った。
+    master ブランチへのマージと submodule の更新を行う必要がある。(SRA)
+    - master にマージし、必要があれば submodule の更新をして良い。(理研)
+
+- OpenMP map(alloc)
+  - alloc は実装済みだったので、検証コードを書き、
+    期待通り動作することを確認した。(SRA)
+
+- 次回ミーティング
+  - 2022/12/01(木) 11:00 - Zoom
+
+## 進捗報告
+- Haris のコードの movie player 部分の OpenCV C++ API による実装
+ - 現状，OpenMP -> OpenACC -> CUDA のパスで task offloading kernel が生成される branch を用い，harris corner detection の最初の step である RGB -> greyscale 変換が動作している．進捗 70% 程度．
+- Omni master branch での OpenMP -> OpenACC 変換
+ - OpenACC-revive branch にて作業中，solve_vv, Rodinia の検証は終了
+ - master branch から生成された ompcc は，現状，.cu を吐かないので CUDA が使用されてない．backend/decompiler が OpenACC pragma を含んだ .c を吐いているようである．それを narive compiler が OpenACC pragma を無視して compile するので CPU 上で逐次動作する kernel が生成されているようである．
+
+## 次週の予定
+- Haris のコードの corner detection kernel 全実装
+
+## 問題点
+
