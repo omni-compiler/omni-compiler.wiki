@@ -26,7 +26,7 @@
 - Haris のコードの movie player 部分の OpenCV C++ API による実装
  - 現状，OpenMP -> OpenACC -> CUDA のパスで task offloading kernel が生成される branch を用い，harris corner detection の最初の step である RGB -> greyscale 変換が動作している．進捗 70% 程度．
 - Omni master branch での OpenMP -> OpenACC 変換
- - OpenACC-revive branch にて作業中，solve_vv, Rodinia の検証は終了
+ - solve_vv, Rodinia の検証は終了
  - master branch から生成された ompcc は，現状，.cu を吐かないので CUDA が使用されてない．backend/decompiler が OpenACC pragma を含んだ .c を吐いているようである．それを narive compiler が OpenACC pragma を無視して compile するので CPU 上で逐次動作する kernel が生成されているようである．
 
 ## 次週の予定
