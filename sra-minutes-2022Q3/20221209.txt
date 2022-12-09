@@ -1,0 +1,39 @@
+# 2022/12/01 SRA 進捗報告
+
+## 前回(2022/12/01)議事内容
+- 今週中に Harris が動作する予定で作業を進めている。(SRA)
+
+- master branch から生成された ompcc は、
+  現状，.cu を吐かないので CUDA が使用されてない。(SRA)
+  - master branch を確認し、何かあれば質問する。(理研)
+
+- sollve_vv, Rodinia の改修済みのソースコードを提供して欲しい。(理研)
+  - 提供する。(SRA)
+
+- デモに使用する動画は依頼済みで、来週あたりに回答が来る。(理研)
+
+- 次回ミーティング
+  - 2022/12/09(金) 13:00 - Zoom
+
+## 進捗報告
+- Harris のコードの corner detection kernel 全実装
+  - 完了．本日レビュー予定．
+- Six step FFT OpenMP task off-loading
+  - fft0() 呼び出し後の処理が少ない vanilla な Stockham FFT を対象に，fft0() の再帰呼び出しは CPU 側で行いうが，計算ループ部分のみを GPU 側で行うよう OpenMP target 化．
+  - 要素数 64 までは正常動作するが，128 から結果異常，512 から cudaMemcpy() 内で永久ループ (GPU も使われている) それ以上で core dump.
+  - 64 以下で，CPU 逐次版の約 70 倍の遅さ．log N 回の map(tofrom) のレイテンシが N に対して大きすぎると考えられる．
+- solve_vv, Rodinia の改修済みソースコードの提供
+  - 2022/12/05 に下記メールにて提供済み
+    Subject: [Omni-risc-v-devs 84] SOLLVE V&V と Rodinia の検証用ソースコード
+- 納品に関して
+  弊社営業から高橋様と話をさせていただき，
+  納品は電子納品(メール)ということになりました．
+  現状，納品物件のサイズが未確定なのですが，
+  もしメールで送付できないようなら DVD での納品でも問題ないでしょうか？
+
+## 次週の予定
+- Harris のコードの corner detection kernel 全実装
+
+## 問題点
+
+
