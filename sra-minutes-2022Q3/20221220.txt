@@ -1,0 +1,35 @@
+# 2022/12/20 SRA 進捗報告
+
+## 前回(2022/12/09)議事内容
+- Harris のコードの corner detection kernel 全実装
+  - デモに使用する動画の件はメールで連絡済み。(理研)
+
+  - デモの内容で問題ない。(理研)
+
+  - 環境構築に関して質問がある場合、問い合わせする。(理研)
+    - 了解した。(SRA)
+
+- Six step FFT OpenMP task off-loading
+  - 動作しないのは Omni compiler 側の問題と思われるので、
+    Stockham FFT の task off-loading としては現状のもので良い。(理研)
+
+- solve_vv, Rodinia の改修済みソースコードの提供
+  - 検証に使用する Omni compiler は GitHub の master ブランチでの検証で良い。(理研)
+
+- 納品に関して
+  - 納品は DVD で良い。
+    納品するファイルは DVD とは別に送付して欲しい。(理研)
+    - 了解した。(SRA)
+
+- 次回ミーティング
+  - 2022/12/20(火) 13:00 - Zoom
+
+## 進捗報告
+- demo 関連ソースコード，環境構築手順などまとめて納品物化終了．
+- demo 関連ソースコードと，念のため OpenMP -> OpenACC -> CUDA 変換の動
+作を確認した omni-compiler (xcodeml-tools を含む) ソースコードを，github の private repository に push した．必要であれば，colaborator invitation を accept していただいた後，適宜 clone されたい．
+
+## 次週の予定
+
+## 問題点
+
