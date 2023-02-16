@@ -1,0 +1,69 @@
+# 2023/02/10 SRA 進捗報告
+
+## 前回(2023/01/31)議事内容
+### 進捗報告
+- SRA 環境で Slurm 環境構築を行った。
+  環境構築手順は利用説明書に記載する。(SRA)
+
+- サンプルプログラムをいただきたい。(SRA)
+  - サンプルプログラムを提供する。(理研)
+
+- 今回のシステム全体がわかるシステム構成図をいただきたい。(SRA)
+  - 提供する。(理研)
+
+- OmniRPC コードベースについて伺いたい。(SRA)
+  - 辻さんからいただいたコードと github の original の違いは、MPI と XMP のサポートを削ったことが本質であると考えるが、正しいか？ (SRA)
+    - 正しい (理研)
+      - そうであれば、この変更だと master branch に merge できないので、SRA 側で master に mergeable な変更とするべく作業して良いか？ (SRA)
+        - 良い。(理研)
+
+- client 側 simulator 実行方式の詳細を詰めたい。(理研、SRA)
+  - qc_info 構造体が singleton かつ implicit declared なので multi-thread 対応できないのではないか？ (SRA)
+    - そうかもしれない (理研)
+  - その他 qc_info 内設定 API も qc_info 引数がないので、multi-thread にした場合にどの qc_info の設定を行うのかが自明でない (SRA)
+    - かといって、それらすべてに qc_info を引数に取らせるのは煩雑であり、避けたい (理研)
+  - qc_info については、その pointer の配列を implicit に持ち、thread ID で index して per thread object とする。(理研)
+  - qc_info とその内部の qbit パラメタは最大個数を決定し、固定長とすることで資源割り当てと転送を容易にする。(理研)
+    - そうであれば、qc_info, その他 API に関して再定義をお願いしたい。(SRA)
+      - 了解した。(理研)
+
+- OmniRPC からの QC シミュレーションプログラム実行パラメタの受け渡し方法が unclear に見える。(SRA)
+  - OmniRPC で受け取った qc_info を一度ファイルに書き出し、それをジョブ引数として slurm に submit し、ジョブの内部で一度メモリに読み込み、それを QC シミュレーション実行 API に渡す。(理研)
+    - 了解した。(SRA)
+
+- 次回ミーティングにて認証周りの資料を作成するので、
+  相談したいと考えている。(理研)
+  - 了解した。(SRA)
+
+### 検討事項
+- 定例ミーティングの日程
+  - 基本的には毎週水曜日の午後とし、
+    もし無理であれば適宜調整を行うこととする。(理研)
+
+- 納品物件
+  - 作業報告書は毎週の進捗報告資料および議事録を納品することで良いか？(SRA)
+    - それで良い。(理研)
+
+  - 利用説明書には何を記載すれば良いか？
+    - 環境構築手順など作業成果物を利用できるような内容を記載して欲しい。
+      フォーマットは Word で良いが、納品時は Word と PDF を納品して欲しい。(理研)
+      - 了解した。(理研)
+
+### 次回ミーティング
+- 2023/02/10(金) 13:00 - Zoom
+
+## 今週の進捗
+- SRA 環境に下記2台の構成で Slurm 環境構築
+  - コントロールノード用デーモン(slurmcltd) + 計算ノード(slurmd)
+  - 計算ノード(slurmd)
+  - submit, auto balancing 等の諸機能動作確認．
+  - Slurm C API 調査中
+- omnirpc github 版 configure overhaul
+  - configure が古すぎ，かつ header template を使用していないため，環境プローブができていない/無視されている状態であるため．MPI/XMP を --with オプション等で正しく切り替えるためのベースがない．これを近代的な configure にまず update (90% done.) 
+  - Ubuntu 22.04 の mpi.h が /usr/include 等に install されず，compiler provate directory (e.g. /usr/lib/x86-64/..., etc.) に install され，mpicc 経由でしかアクセス「させない」仕掛けにしてあるため，直接その位置が必要になる MPI の wrapper library などの build に後方互換がなくなっていることを発見．この状況では pkg-config パッケージを install してから再度 mpich/openmpi を insrall しなければならない，かつ source から build した MPI をつかうために configure に pkg-config or install directory のどちらかを与える仕掛けが必要で，対応を考え中．
+
+## 次週の予定
+- Slurm C API 調査
+- omnirpc configure overhaul
+## 問題点
+

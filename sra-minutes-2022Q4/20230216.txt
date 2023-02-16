@@ -1,0 +1,42 @@
+# 2023/02/16 SRA 進捗報告
+
+## 前回(2022/02/10)議事内容
+### 進捗報告
+- SRA 環境に下記2台の構成で Slurm 環境構築 (SRA)
+  - submit, auto balancing 等の諸機能動作確認。(SRA)
+  - Slurm C API 調査中 (SRA)
+    - 了解した。(理研)
+- omnirpc github 版 configure overhaul 着手 (SRA)
+  - 最新 configure, autotools に対応。(SRA)
+  - --with-mpi=openmpi|mpich として、pkg-config にのみ対応し、local build (いわゆる野良ビルド) には対応せずとも良いか？ (SRA)
+    - それでよい (理研)
+  - xmp のサポートはどうするか？ (SRA)
+    - サポートしなくて良い (理研)
+  - fithub master にはどう merge するか？ (SRA)
+    - 現在の master を old-master と rename して、今の no-xmp branch を master としてほしい。(理研)
+
+### 次回ミーティング
+- 2023/02/16 (木) 13:00 - Zoom
+
+## 今週の進捗
+- SRA 環境に下記2台の構成で Slurm 環境構築
+  - Slurm C API 調査中
+    - 作業中
+
+- omnirpc github 版 configure overhaul
+  - --wwith-mpi[=mpi|mpich] 実装終了
+    - pkg-config 対応終了
+    - 現在 build エラー修正中
+
+## 次週の予定
+- SRA 環境に下記2台の構成で Slurm 環境構築
+
+- omnirpc github 版 configure overhaul
+
+
+## 検討事項
+1.毎週の進捗報告資料および議事録の提出方法は、どのようにすれば良いでしょうか？
+2.本件生成物 (ライブラリ、rex, その他) のリポジトリはどこにすればよいでしょうか？ omnirpc のどこかに入れる？
+
+## 問題点
+
