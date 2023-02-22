@@ -46,7 +46,7 @@
       ジョブを実行することができた。
 
 - omnirpc github 版 configure overhaul
-  - build and install ほぼ対卯完了
+  - build and install ほぼ対応完了
     - --without-mpi での install と header の install に若干バグあり。
 
 ## 次週の予定
@@ -72,7 +72,7 @@
 
 2. omrpc-daemon の build & istall が現状省かれている & header 不足で compile error であるが、revival させなくて良いか？
 
-3. omrpc-register と omrpc-register-tml について、現状後者しか build & install されていないが、omrpc-register は必要ないのか？
+3. omrpc-register と omrpc-register-yml について、現状後者しか build & install されていないが、omrpc-register は必要ないのか？
 
 ## 問題点
 
