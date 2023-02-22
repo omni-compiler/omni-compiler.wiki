@@ -38,3 +38,41 @@
 ### 次回ミーティング
 - 2023/02/22 (水) 11:30 - Zoom
 
+## 今週の進捗
+- SRA 環境に下記2台の構成で Slurm 環境構築
+  - Slurm C API 調査中
+    - 終了
+      Slurm の C API を使用してジョブ(簡単なスクリプト)を投入し、
+      ジョブを実行することができた。
+
+- omnirpc github 版 configure overhaul
+  - build and install ほぼ対卯完了
+    - --without-mpi での install と header の install に若干バグあり。
+
+## 次週の予定
+- qcsimgpu0/qcsimgpu1 環境に Slurm 環境構築
+
+- omnirpc REX 関連ライブラリ開発着手
+
+## 検討事項
+1.SRA 環境にて Slurm 環境構築した際、Slurm の設定ファイル(slurm.conf)の
+  SlurmUser は slurm(デフォルトは root) を設定しました。
+  slurm ユーザとした理由は Slurm のドキュメントに下記記載があったためです。
+  (下記 https://slurm.schedmd.com/slurm.conf.html より抜粋)
+
+    SlurmUser
+      The name of the user that the slurmctld daemon executes as.
+      For security purposes, a user other than "root" is recommended.
+      This user must exist on all nodes of the cluster for authentication of
+      communications between Slurm components. The default value is "root".
+
+  qcsimgpu0/qcsimgpu1 環境に Slurm 環境を構築する際、
+  SRA 環境と同様に SlurmUser は slurm することで良いでしょうか？
+  (その場合、qcsimgpu0/qcsimgpu1 に slurm ユーザを追加する必要があります。)
+
+2. omrpc-daemon の build & istall が現状省かれている & header 不足で compile error であるが、revival させなくて良いか？
+
+3. omrpc-register と omrpc-register-tml について、現状後者しか build & install されていないが、omrpc-register は必要ないのか？
+
+## 問題点
+
