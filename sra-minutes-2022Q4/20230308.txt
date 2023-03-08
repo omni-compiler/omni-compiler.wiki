@@ -1,0 +1,62 @@
+# 2023/03/08 SRA 進捗報告
+
+## 前回(2022/02/22)議事内容
+### 進捗報告
+- SRA 環境に下記2台の構成で Slurm 環境構築
+  - Slurm C API 調査中
+    - 終了。
+      Slurm の C API を使用してジョブ(簡単なスクリプト)を投入し、
+      ジョブを実行することができた。(SRA)
+
+- omnirpc github 版 configure overhaul
+  - build and install ほぼ対応完了
+    - --without-mpi での install と header の install に若干バグあり。(SRA)
+
+### 検討事項
+1.SRA 環境にて Slurm 環境構築した際、Slurm の設定ファイル(slurm.conf)の
+  SlurmUser は slurm(デフォルトは root) を設定しました。
+  slurm ユーザとした理由は Slurm のドキュメントに下記記載があったためです。
+  (下記 https://slurm.schedmd.com/slurm.conf.html より抜粋)
+
+    SlurmUser
+      The name of the user that the slurmctld daemon executes as.
+      For security purposes, a user other than "root" is recommended.
+      This user must exist on all nodes of the cluster for authentication of
+      communications between Slurm components. The default value is "root".
+
+  qcsimgpu0/qcsimgpu1 環境に Slurm 環境を構築する際、
+  SRA 環境と同様に SlurmUser は slurm することで良いか？(SRA)
+  - slurm ユーザを作成することで良い。(理研)
+    - できれば slurm アカウント(home ディレクトリあり、ログインできない)を作成して欲しい。(SRA)
+      - 理研側で作成する。(理研)
+
+2. omrpc-daemon の build & istall が現状省かれている & header 不足で compile error であるが、revival させなくて良いか？(SRA)
+   - ソースコードは残し、ビルドはしなくて良い。(理研)
+
+3. omrpc-register と omrpc-register-yml について、現状後者しか build & install されていないが、omrpc-register は必要ないのか？(SRA)
+   - omrpc-register-yml はビルドせず、omrpc-register をビルドするようにして欲しい。
+     omrpc-register-yml のビルドは可能であれば対応して欲しいが、
+     対応の優先順位は下げることで良い。(理研)
+
+### 次回ミーティング
+- 2023/03/08 (水) 14:00 - Zoom
+
+## 今週の進捗
+- qcsimgpu0/qcsimgpu1 環境に Slurm 環境構築
+  - 終了
+    環境構築を行い、簡単なスクリプトのジョブを投入し、
+    ジョブを実行することができた。
+
+  - omnirpc REX 関連ライブラリ開発着手
+    - omnirpc/example が動作しないことに気づき対応開始。omrpc-cc shell script の if 文が全て bourne shell 文法エラーであるのを修正し /bin/sh で動作を確認。
+    - omrpc_rpc_handler() が libomrpc_client.a に入っているが libomrpc_io.a 内で参照されている。libomrpc_client.a は stub 側には ld されないが libomprc_io.a は stub 側に ld されるので、stub 側では omrpc_rpc_handler() が undefined symbol となり omrpc-gen + omrpc-cc による idl からの stub 側生成が常に失敗する。
+      - 現状 omprc-cc で stub 側にも libomrpc_client.a を ld するように修正しているが、ライブラリ構成を見直すべきであろう。
+        - example/cpi の build 完了。client を実行すると host.xml がないので localhost に ssh を投げようとするが、これはほとんどの場合公開鍵の衝突で失敗するため、client 内部で gethostname(3) を用いて uname -n 相当の文字列を使用すべきであろう。
+  - client を実行すると remote で omrpc-agent を起動しようとするが、omrpc-agent は github 版 master でも build 除外されている & MPI_Comm が omrpc_agent_submit() 内で無条件に使用されているため MPI を build feature として enable にしない本件作業用には非 MPI 化の作業が必要となりそうである。どうするのが得策か？
+
+## 次週の予定
+- omnirpc REX 関連ライブラリ開発着手
+
+## 問題点
+- host.xml の文法を一応ご教示いただきたい。
+
