@@ -1,0 +1,83 @@
+# 2023/09/15 SRA 進捗報告
+
+## 前回(2023/09/07)議事内容
+### 進捗報告
+- 富岳環境での調査
+  - 終了した。(SRA)
+
+- 富岳上で Qiskit をインストール手順の提供
+  - 終了した。
+    動作確認を実施し、問題点がわかった。(SRA)
+    - インストール手順など含め、本作業に関しては下期で良い。(理研)
+
+- QURI Parts riqu 調査
+  - 富岳のログインノードから QURI Parts riqu を使用し、
+    ジョブ投入、結果を取得できることを確認した。(SRA)
+
+- qc-rpc 移植
+  - aarch64 と x86_64 の共存環境設定中。
+    Qulacs のビルドはできた。
+    OmniRPC をアーキテクチャ非依存にしようと検討している。(SRA)
+
+    - REX から Python を呼び出すことになるのか？(理研)
+      - そのように実装している。(SRA)
+
+- 下期
+  - 下期の要件としては REX から直接 REST API を呼び出すようにして欲しい。(理研)
+    - C++ での実装で良いか？(SRA)
+      - C++ での実装で良い。(理研)
+
+  - REST API の仕様書はいただけるのか？(SRA)
+    - 提供する。(理研)
+
+  - ターゲットとなる実機は RQC と IBM Q になりシミュレータは検討する。(理研)
+
+### 検討事項
+
+### 次週の予定
+1.QURI Parts riqu 調査
+
+2.qc-rpc 移植
+
+### 次回ミーティング
+- 2023/09/15(金) 14:00 - Zoom
+
+## 今週の進捗
+1.QURI Parts riqu を用いた Python プログラム作成
+  - 作業中
+    - REX から Python を起動するというお話でしたが、
+      Python を起動する前に spack 関連のセットアップをする必要がある。
+      そのため REX にて spack 関連のセットアップをするのは難しいので、
+      REX から Python を起動するのではなく、
+      Python をラップしたシェルスクリプトから起動することで良いでしょうか？
+
+    - 動作確認に使用している QASM にてジョブ投入できないことがある。
+      個別の測定に置き換えることでエラーを回避できたが、
+      その先にて Failed to transpile the quantum circuit のエラーとなる。
+      QURI Parts riqu の呼び出し時のエラーに関しては、
+      エラーが発生したことを結果として残すことで問題ないでしょうか？
+
+2.qc-rpc 移植
+  - 検証中
+    - ~/.omrpc_registry を uname -i の suffix で修飾し
+      て~/.omrpc_registry.x686_64, ~/.omrpc_registry.aarch64 を
+      default にするための configure option --enable-homeshare を導入
+    - login node, computational node の双方で Slurm の instration が困
+      難であるため rex -> slurm submission の job queueing pathを富岳
+      では omit した。最低でも login node で動けば良いので，configure
+      option --with-slurm=%slurm_install_path% を導入し、
+      %slurm_install_path% に実際に Slurm が install されていれば
+      slurm 経由での job queueing をサポートするようにした (not tested
+      yet.)
+
+## 検討事項
+
+## 次週の予定
+1.QURI Parts riqu を用いた Python プログラム作成
+
+2.qc-rpc 移植
+
+3.納品
+
+## 問題点
+
