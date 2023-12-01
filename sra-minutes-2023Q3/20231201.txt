@@ -1,0 +1,74 @@
+# 2023/12/01 SRA 進捗報告
+
+## 前回(2023/11/21)議事内容
+### 今週の進捗
+1. Qiskit 関連
+   - Python module/library の作成・デプロイ方法調査
+     setup.py 記述およびディレクトリ構成調査終了。
+     C API Python binding 方法調査終了。
+     OmniRPC ライブラリの Python への dynamic load の方法検討開始。(SRA)
+
+   - インストーラの仕掛けをどうするのか？
+     Python のモジュールに同梱するのか？または別途インストールしてもらうのか？(SRA)
+     - 別途(/usr/local などに)インストールしてもらうことで良い。(理研)
+
+2. REX-REST ハンドラの設計開発
+2.1. REST API ライブラリの選定
+     - 終了した。
+       Microsoft の cpprestsdk を使用することとした。(SRA)
+       - それで良い。(理研)
+
+2.2. JSON ライブラリの選定
+     - 保留。
+       cpprestsdk に JSON のライブラリも含まれているようなので、
+       そちらを使用し、使い勝手など問題があれば再度ライブラリの選定を行う。(SRA)
+
+2.3. 設計
+     - 着手した。(SRA)
+
+### 検討事項
+- 富岳のアカウントは上期取得したアカウントを使用する。
+  来年度は別のアカウントになるかもしれない。(理研)
+
+### 次週の予定
+1. Qiskit 関連
+   - OmniRPC ライブラリ Python dynamic loading 方法調査
+
+2. REX-REST ハンドラの設計開発
+2.3. 設計
+
+### 次回ミーティング
+- 2023/12/01(金) 13:00 - Zoom
+
+## 今週の進捗
+1. Qiskit 関連
+   - OmniRPC ライブラリ Python dynamic loading 方法調査
+     - 86% 終了
+
+2. REX-REST ハンドラの設計開発
+   - 設計
+     - 作業中
+
+3. rex REST ハンドラを使用した QC 連携
+   - RQC/quri
+     - API の理解
+       - 着手
+
+     - 設計
+       - 着手
+
+     - 実装
+       - 着手
+
+## 検討事項
+
+## 次週の予定
+1. Qiskit 関連
+   - OmniRPC ライブラリ Python dynamic loading 方法調査続行
+
+2. REX-REST ハンドラの設計開発
+
+3. rex REST ハンドラを使用した QC 連携
+
+## 問題点
+
