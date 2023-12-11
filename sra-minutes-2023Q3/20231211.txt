@@ -1,0 +1,118 @@
+# 2023/12/11 SRA 進捗報告
+
+## 前回(2023/12/01)議事内容
+### 今週の進捗
+1. Qiskit 関連
+   - OmniRPC ライブラリ Python dynamic loading 方法調査
+     - 86% 終了。(SRA)
+       - dynamic loading する具体的な方法は？(理研)
+         - 下記2つの方法を考えているが、まだ結論は出ていない。(SRA)
+             1. *.so を dlopen する方法
+             2. Python のインタープリタで独自のコマンドをロードする方法
+
+   - Qiskit で REX-REST ハンドラをロードする方法は今後調査を行う予定。(SRA)
+
+2. REX-REST ハンドラの設計開発
+   - 設計
+     - 作業中。(SRA)
+
+3. REX-REST ハンドラを使用した QC 連携
+   - RQC/quri
+     - API の理解
+       - 着手。(SRA)
+
+     - 設計
+       - 着手。(SRA)
+
+     - 実装
+       - 着手。(SRA)
+
+   - C++ REST SDK は富岳環境だと事前にソースコードを取得し、ビルドする必要がある。(SRA)
+
+### 検討事項
+- SRA の Slack アカウントの有料プランへの移行が遅れ、チャネルから切断された。
+  今月中に有料プランへ移行予定。(SRA)
+
+- GitHub のリポジトリの名前などに使用する
+  プロジェクトの名前を検討している。
+  何か良い名前があれば提案して欲しい。(理研)
+  - 検討する。(SRA)
+
+### 次週の予定
+1. Qiskit 関連
+   - OmniRPC ライブラリ Python dynamic loading 方法調査続行
+
+2. REX-REST ハンドラの設計開発
+
+3. REX-REST ハンドラを使用した QC 連携
+
+### 次回ミーティング
+- 2023/12/11(月) 15:00 - Zoom
+
+## 今週の進捗
+1. Qiskit 関連
+   - OmniRPC ライブラリ Python dynamic loading 方法調査
+     - 終了
+       Python extension module を実装することにした。
+
+   - Qiskit 修正部調査
+     - 着手、50% 終了
+       - 基本的に各 qc/simulator 用に専用の provider を用意すればよい。
+       - qiskit-ibm-provider を clone し、ソースコード解析中
+         - provider instance p を作成し、be = p.get_backend() で
+           backend engine を取得、
+           qc = QuantumCircuit(2, 2)
+           qc.h(0)
+           qc.cx(0, 1)
+           qc.measure([0, 1], [0, 1])
+           be.run(qc)
+           のような形式で使う。
+           - be の隠蔽化が大袈裟で REST end point の設定や qc -> QASM
+             変換の実態がどれか未だ判明せず。調査中。
+
+2. REX-REST ハンドラの設計開発
+   - 設計
+     - 作業中
+
+3. REX-REST ハンドラを使用した QC 連携
+   - RQC/quri
+     - API の理解
+       - 作業中
+
+     - 設計
+       - 作業中
+
+     - 実装
+       - 作業中
+
+## 検討事項
+1.富岳環境にて GCC 12.x で C++ REST SDK をコンパイルするとコンパイルエラーになることがわかりました。
+  (富岳環境だけではなく、Linux 環境の GCC 12.x は同様にコンパイルエラーになります。)
+
+  この問題は C++ REST SDK の GitHub の Issue に報告されています。
+  https://github.com/microsoft/cpprestsdk/pull/1462
+
+  また Pull Request も作成されていますが、現時点でマージされていません。
+  https://github.com/microsoft/cpprestsdk/pull/1742
+
+  size_t のサイズを32ビット前提で処理している箇所があり、
+  GCC のバージョンが上がったことで format-truncation の警告でコンパイルエラーになった。
+  上記の Pull Request の修正をパッチとして適用することによりコンパイルできることは確認した。
+  パッチを適用して使用することで良いでしょうか？
+
+  また今後 C++ REST SDK のリポジトリをフォークし、
+  パッチを適用したソースコードを OmniRPC または新しく作成されるリポジトリに
+  用意することで良いでしょうか？
+
+2.Slack アカウントの有料プランへの移行
+
+## 次週の予定
+1. Qiskit 関連
+   - Qiskit 修正部調査続行
+
+2. REX-REST ハンドラの設計開発
+
+3. rex REST ハンドラを使用した QC 連携
+
+## 問題点
+
