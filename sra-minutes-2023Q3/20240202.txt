@@ -1,0 +1,69 @@
+# 2024/02/02 SRA 進捗報告
+
+## 前回(2024/01/23)議事内容
+### 今週の進捗
+1. Qiskit 関連
+   - IDL 2 系統
+     - HTTP response 全文取得系 server stub 実装完了。
+       REX REST backend との結合待ち。
+     - この部分の結合が終われば QURI/Python を介さない富岳計算ノード・
+       RQC 間 qasm 実行の疎結合テストが 1 path 通せる。(SRA)
+
+2. REX-REST ハンドラの設計開発
+   - 設計
+     - 作業中。(SRA)
+
+   - 実装
+     - 作業中。(SRA)
+
+### 検討事項
+- IBM Q の REST API の仕様書をいただきたい。(SRA)
+  - 2024/02/01(木) に IBM との打ち合わせがあるので、その際に確認する。(理研)
+
+- GitHub のリポジトリを用意していただきたい。(SRA)
+  - 下記のリポジトリは作成したので、アクセス権など今後設定する。(理研)
+    https://github.com/jhpc-quantum
+
+### 次週の予定
+1. Qiskit 関連
+   - 実装続行
+
+2. REX-REST ハンドラの設計開発
+
+### 次回ミーティング
+- 2024/02/02(金) 15:00 - Zoom
+
+## 今週の進捗
+1. Qiskit 関連
+   - IDL 2 系統
+     - HTTP response 全文取得系 server stub 実装完了。REX REST backend
+       との結合終了。富岳上での疎結テスト実行待ち。
+       - 富岳 login ノードへの ssh が通らないので保留中。
+
+   - Python binding
+     - 上記 response 全文取得系 server stub の RPC 呼び出し API の
+       Python binding 実装終了。上記同様富岳での疎結テスト待ち。
+
+2. REX-REST ハンドラの設計開発
+   - 設計
+     - 終了
+
+   - 実装
+     - 作業中
+       C から RQC の REX-REST ハンドラを呼び出す処理は終了した。
+       残作業は取得した結果の加工。
+
+## 検討事項
+1. IBM Q の REST API の仕様書をいただきたい。
+
+2. GitHub のリポジトリの環境整備状況を教えていただきたい。
+
+## 次週の予定
+1. Qiskit 関連
+   - 実装続行
+
+2. REX-REST ハンドラの設計開発
+
+## 問題点
+1. 平野が富岳に ssh login できなくなっている。サポート依頼中。
+
