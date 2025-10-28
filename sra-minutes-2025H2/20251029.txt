@@ -1,0 +1,109 @@
+# 2025/10/29 SRA 進捗報告
+
+## 前回(2025/10/22)議事内容
+### 今週の進捗
+1.ユーザ DB へのユーザのプロパティの導入
+  1-1.実装
+      - 終了。(SRA)
+
+2.ログとデータベース
+  2-1.再起動後に前回終了時のSQC RPC Scheduler 内のキューを復元する
+      2-1-1.設計
+            - 終了。(SRA)
+
+      2-1-2.実装
+            - 終了。(SRA)
+
+### 次回ミーティング
+- 2025/10/29(水) 10:30 - Zoom
+
+## 今週の進捗
+1.ユーザ DB へのユーザのプロパティの導入
+  1-1.管理者による不要になったジョブ情報の削除
+      1-1-1.設計
+            - 作業中
+
+2.ログとデータベース
+  2-1.SQC RPC Scheduler 起動中のユーザ追加
+      2-1-1.設計
+            - 作業中
+
+## 検討事項
+1.ユーザ DB へのユーザのプロパティの導入
+  1-1.管理者による不要になったジョブ情報の削除
+      - ジョブ DB のテーブルに下記に拡張することを考えている。
+        [新ジョブ情報テーブル]
+          CREATE TABLE IF NOT EXISTS job_info (
+              job_id TEXT PRIMARY KEY,
+              user_id TEXT,
+              priority INTEGER,
+              status INTEGER,        <--- DELETED のステータスを追加
+              qc_job_id TEXT,
+              qasm TEXT,
+              shots INTEGER,
+              qc_type INTEGER,
+              rqc_transpiler INTEGER,
+              remark TEXT,
+              result TEXT,
+              created_time INTEGER,
+              queued_time INTEGER,
+              running_time INTEGER,
+              done_time INTEGER,
+              cancelled_time INTEGER,
+              error_time INTEGER,
+              deleted_time INTEGER,  <--- 新たにカラムを追加
+              update_time INTEGER
+          );
+
+      - ジョブ実行中(running)のジョブ削除への対応として下記2案を考えている。
+        どちらが良いでしょうか？
+
+          案a.実行中の場合はジョブの削除の処理は受け付けない。
+          案b.キャンセルと同様にジョブのステータス確認を繰り返す際にジョブステータスを確認し、
+              DELETED に変更されている場合、ジョブのキャンセルを実施する。
+
+      - ジョブの削除
+        - 一般ユーザ向け仕様
+          指定されたジョブ ID の QASM と result を削除します。
+          コマンドは下記になります。
+
+            sqc_rpc_client delete JOB-ID
+
+        - 管理者向け仕様
+          指定されたユーザ ID、時間の条件に一致する QASM と result を削除します。
+          コマンドは下記になります。
+
+            sqc_rpc_client adm-del-jobs --from yyyymmdd --to yyyymmdd USER-ID
+
+          USER-ID に "ALL" と指定した場合は全てのユーザが対象となります。
+          from, to はどちらか一方または両方の指定が可能です。
+          from のみを指定した場合、to はコマンド実行日時が設定されます。
+          to のみを指定した場合、from には 1970/1/1 が設定されます。
+
+2.ログとデータベース
+  2-1.SQC RPC Scheduler 起動中のユーザ追加
+      - 管理者向け仕様
+        - ユーザ追加
+          指定されたユーザ ID のユーザを追加します。
+          ユーザ追加時のユーザ情報のカラムに設定されるデータは下記になります。
+            role_type:    一般ユーザ
+            status:       有効
+            created_time: ユーザ追加日時
+            update_time:  ユーザ追加日時
+          コマンドは下記になります。
+
+            sqc_rpc_client adm-add-user USER-ID
+
+        - ユーザ有効/無効の切り替え
+          指定されたユーザのステータス(有効/無効)を変更します。
+          コマンドは下記になります。
+
+            sqc_rpc_client adm-set-user-status USER-ID disable|enable
+
+## 次週の予定
+1.ユーザ DB へのユーザのプロパティの導入
+  1-1.管理者による不要になったジョブ情報の削除
+
+2.ログとデータベース
+  2-1.SQC RPC Scheduler 起動中のユーザ追加
+
