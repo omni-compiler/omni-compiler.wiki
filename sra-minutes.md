@@ -133,6 +133,8 @@
     - [[2026/01/21]](sra-minutes-2025H2/20260121.txt)
     - [[2026/01/28]](sra-minutes-2025H2/20260128.txt)
     - [[2026/02/06]](sra-minutes-2025H2/20260206.txt)
+    - [[2026/02/13]](sra-minutes-2025H2/20260213.txt)
   - 2025(simple-sqc)
     - [[2026/02/06]](sra-minutes-2025-simple-sqc/20260206.txt)
+    - [[2026/02/13]](sra-minutes-2025-simple-sqc/20260213.txt)
 
