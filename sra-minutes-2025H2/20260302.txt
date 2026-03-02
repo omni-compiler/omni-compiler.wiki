@@ -1,0 +1,35 @@
+# 2026/03/02 SRA 進捗報告
+
+## 前回(2026/02/20)議事内容
+### 今週の進捗
+1.R-CCS クラウドの Slurm 連携
+  - 作業中。
+    - SQC RPC Scheduler(TLS on TCP with JWT / gRPC on HTTPS with JWT) の
+      環境構築は終了した。
+      REX REST for Slurm の環境を構築中。(SRA)
+
+  - 最終確認に JWT トークンが必要になる。(SRA)
+    - 用意する。(理研)
+
+2.モニタリング機能の実装
+  - 2025/09/17 のミーティングにて SQLite のレプリケーションは
+    Litestream(https://github.com/benbjohnson/litestream) を用いることとなったが、
+    R-CCS クラウド環境のログインノードには設定しないことで良いでしょうか？
+    手順書にはレプリケーションの方法などは記載します。(SRA)
+    - ログインノードへのインストールはしなくて良い。(理研)
+
+### 次回ミーティング
+- 2026/03/02(月) 14:00 - Zoom
+
+## 今週の進捗
+1.R-CCS クラウドの Slurm 連携
+  - 作業中
+    - SQC RPC Scheduler(TLS on TCP with JWT / gRPC on HTTPS with JWT)、
+      REX REST for Slurm それぞれの環境構築を行った。
+      残作業は SQC RPC Scheduler と REX REST for Slurm を連携。
+
+## 次週の予定
+1.R-CCS クラウドの Slurm 連携
+
+2.ドキュメント作成
+
