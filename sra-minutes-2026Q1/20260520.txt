@@ -1,0 +1,62 @@
+# 2026/05/20 SRA 進捗報告
+
+## 前回(2026/05/01)議事内容
+### 今週の進捗
+1.ユーザーの利便性の向上
+  - 実装
+    - 終了
+      2026/05/01 にリリース済み。(SRA)
+
+2.OQTOPUS 対応
+  - 要件の検討
+    - 作業中
+      資料(SQCSched_run_job_using_user-token.pptx)を作成したので確認していただきたい。(SRA)
+
+### 検討事項
+- 資料(SQCSched_run_job_using_user-token.pptx)
+  - SQC Client から QC User Token(Optional) が送信された場合、
+    QC User Token を使用し、QC User Token が送信されていない場合は
+    専用 Token を用いて QC のジョブを実行することで良いでしょうか？(SRA)
+    - OQTOPUS は QC User Token を使用し、
+      既存の他の QC はこれまで通り専用 Token を用いることで良い。(理研)
+      - req_invoker で QC によって QC User Token または専用 Token を
+        送信するかを制御する。(SRA)
+
+  - 現状はジョブステータスが「QUEUED」 であれば復元します。
+    QC 種別によって復元可能かどうか判断し、
+    復元可能な場合は復元することで良いでしょうか？(SRA)
+    - OQTOPUS は復元しなくて良い。
+      既存の他の QC はこれまで通り復元して欲しい。(理研)
+
+- 本契約で生成 AI を利用した AI コーディングを行っても良いでしょうか？(SRA)
+  - 将来 OSS 化する予定なので利用しても良い。(理研)
+
+### 次回ミーティング
+- 2026/05/20(水) 14:00 - Zoom
+
+## 今週の進捗
+1.OQTOPUS 対応
+  - 要件の検討
+    - 終了
+      資料(SQCSched_run_job_using_user-token.pptx)を作成したので確認していただきたい。
+
+2.REX REST の OQTOPUS 対応
+  2.1.設計
+      - 終了
+        ジョブ投入時の qprogram に JSON(OQTOPUS で定義されているフォーマット) を指定、
+        circuit_fmt の定義に JSON = 4 を追加することとなった。
+
+  2.2.実装
+      - 終了
+
+3.SQC RPC Scheduler の OQTOPUS 対応
+  3.1.req_invoker の OQTOPUS 対応
+      - 終了
+
+## 検討事項
+1.コーディング支援ツール使用に関して
+  - GitHub Copilot Enterprise を使用する予定ですが問題ないでしょうか？
+
+## 次週の予定
+1.SQC RPC Scheduler の OQTOPUS 対応
+
