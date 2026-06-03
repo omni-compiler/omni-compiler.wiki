@@ -1,0 +1,75 @@
+# 2026/06/03 SRA 進捗報告
+
+## 前回(2026/05/20)議事内容
+### 今週の進捗
+1.OQTOPUS 対応
+  - 要件の検討
+    - 終了
+      資料(SQCSched_run_job_using_user-token.pptx)を作成したので確認していただきたい。(SRA)
+      - ジョブの復元、どのトークンを用いて QC にアクセスするかは
+        QC 種別を増やして対応して欲しい。(理研)
+        - 検討して対応する。(SRA)
+
+2.REX REST の OQTOPUS 対応
+  2.1.設計
+      - 終了
+        ジョブ投入時の qprogram に JSON(OQTOPUS で定義されているフォーマット) を指定、
+        circuit_fmt の定義に JSON = 4 を追加することとなった。(SRA)
+
+  2.2.実装
+      - 終了。(SRA)
+
+3.SQC RPC Scheduler の OQTOPUS 対応
+  3.1.req_invoker の OQTOPUS 対応
+      - 終了。(SRA)
+
+### 検討事項
+1.コーディング支援ツール使用に関して
+  - GitHub Copilot Enterprise を使用する予定ですが問題ないでしょうか？(SRA)
+    - 問題ない。(理研)
+
+### 次回ミーティング
+- 2026/06/03(水) 14:00 - Zoom
+
+## 今週の進捗
+1.OQTOPUS 対応
+  - 要件の検討
+    - 終了
+      資料(SQCSched_run_job_using_user-token.pptx)を作成したので確認していただきたい。
+
+2.SQC RPC Scheduler の OQTOPUS 対応
+  2.1.QC 種別にトークン種別の情報を付与
+      - 設計
+        - 終了
+
+      - 実装
+        - 終了
+
+  2.2.ジョブの実行時に QC に User Token または専用 Token を送信する。
+      - 設計
+        - 終了
+
+      - 実装
+        - 終了
+
+  2.3.ジョブの登録時に User Token を Job DB に保存する(SQLite への永続化は行わない)
+      - 設計
+        - 終了
+
+      - 実装
+        - 終了
+
+
+  2.4.ユーザトークンを使用する QC 種別の場合、ジョブを復元しないようにする
+      - 設計
+        - 終了
+
+      - 実装
+        - 終了
+
+  2.5.動作検証
+      - 作業中
+
+## 次週の予定
+1.SQC RPC Scheduler の OQTOPUS 対応
+
