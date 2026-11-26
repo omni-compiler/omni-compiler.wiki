@@ -1,0 +1,76 @@
+# 2026/11/27 SRA 進捗報告
+
+## 前回(2026/11/12)議事内容
+### 今週の進捗
+1.REX APIs のリファクタリング
+  1.1.不要な機能の削除
+      - 終了。(SRA)
+
+  1.2.汎用機能(HTTP, JSON, archive)のリファクタリング
+      - 終了。(SRA)
+
+  1.3.Slurm 機能の移植
+      - 終了。(SRA)
+
+  1.4.OQTOPUS 機能の移植
+      - OQTOPUS のジョブ結果が S3 へのリンクに変更されたようです。
+        こちら対応する必要はありますでしょうか？(SRA)
+        - result, transpile_result を取得するように変更して欲しい。(理研)
+          - 対応を検討する。(SRA)
+
+  1.5.C++ REST SDK から libcurl, nlohmann/json への移行
+      - 終了。(SRA)
+
+  1.6.C API 変更
+      - スケジューラマルチレーン対応とあわせて作業を行う。(SRA)
+
+2.スケジューラマルチレーン対応
+  2.1.IBM Direct Access 向け REX APIs 移植検討
+      - 作業中。(SRA)
+
+  2.2.IBM Direct Access 向け REX APIs 移植
+      - quantum-system-client は他のライブラリ同様に、
+        quantum-system-client 配下にインストールされている前提で良いでしょうか？(SRA)
+        - その前提で良い。(理研)
+
+3.トークンリフレッシュのためのパッチ適用
+  - 既存機能の修正とあわせて対応し、GitHub の develop ブランチにマージ済み。(SRA)
+
+#### 次回ミーティング
+- 2026/11/27(金) 10:00 - Zoom
+
+## 今週の進捗
+1.REX APIs のリファクタリング
+  1.1.OQTOPUS 機能の移植
+      - 終了
+        - ジョブの実行結果に含まれる input, result, transpile_result の
+          S3 へのリンクから Zip ファイル(中身は JSON ファイル)を取得し、
+          結果の JSON に設定した。
+          input, result, transpile_result が肥大化する場合、
+          別の対応を考える必要があります。
+
+2.スケジューラマルチレーン対応
+  2.1.IBM Direct Access 向け REX APIs 移植検討
+      - 終了
+        - 資料(SQCSched_Multi-Lane.pptx)を作成したので確認していただきたい。
+
+  2.2.IBM Direct Access 向け REX APIs 移植
+      - 終了
+
+  2.3.C API 変更
+      - 終了
+        - 変更内容の概要は下記になります。
+          a.クライアントハンドル
+            - QC ごとにクライアントを作成し、使い終わったら解放する。
+            - クライアントを作成する際に qc_type, base_url, 既定トークン,タイムアウトを渡す。
+
+          b.操作関数
+            - rexapis_submit_job / rexapis_get_job_status / rexapis_get_job_result /
+              rexapis_cancel_job / rexapis_delete_job / rexapis_get_backend_info の6つ。
+            - 全ての関数で第1引数にクライアントを渡す。
+
+          c.ジョブ状態の正規化
+            - これまで SQC スケジューラ側で行っていた状態の解釈を REX APIs 側に移行した。
+              REX APIs 側で QC ごとに違う状態文字列を共通の5値にまとめて返却する。
+              UNKNOW / RUNNING / SUCCEEDED / FAILED / CANCELLED
+
